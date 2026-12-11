@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: api
+  profiles:
+    active: local
+  jpa:
+    open-in-view: false
+
+server:
+  port: 8080
