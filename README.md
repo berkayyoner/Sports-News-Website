@@ -45,7 +45,17 @@ The API listens on `http://localhost:8080`. A quick check:
 curl http://localhost:8080/api/health
 ```
 
-The front-end apps are added in the next steps of the project and will be started with `npm install` and `npm run dev` inside their folders.
+Run the public site (keep the API running):
+
+```
+cd user-web
+npm install
+npm run dev
+```
+
+It opens on `http://localhost:3000`. The API address comes from `VITE_API_URL` (see `user-web/.env.example`) and defaults to `http://localhost:8080`. `npm run build` writes a production build to `user-web/dist`.
+
+The staff app is added later and will be started the same way inside `personnel-web`.
 
 ## Environments
 
@@ -53,4 +63,9 @@ The API reads its settings from `application-local.yml` and `application-product
 
 ## Status
 
-Work is done in small phases. The API skeleton is in place; authentication, news, the profile pages and the staff panel follow.
+Work is done in small phases. Done so far:
+
+* API skeleton, user registration, login and JWT authentication.
+* `user-web`: navigation bar (search box, login, theme and language), light/dark theme, Turkish and English texts, a "coming soon" homepage, login and sign-up pages.
+
+Next: profiles, news, comments and the staff panel.
