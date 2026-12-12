@@ -1,4 +1,11 @@
 {
+  "nav": {
+    "search": "Ara",
+    "searchPlaceholder": "Haberlerde ara",
+    "login": "Giriş yap",
+    "theme": "Açık / koyu tema",
+    "language": "Dil"
+  },
   "home": {
     "comingSoon": "Yakında Sizlerle"
   },

@@ -1,4 +1,11 @@
 {
+  "nav": {
+    "search": "Search",
+    "searchPlaceholder": "Search news",
+    "login": "Log in",
+    "theme": "Light / dark theme",
+    "language": "Language"
+  },
   "home": {
     "comingSoon": "Coming Soon"
   },

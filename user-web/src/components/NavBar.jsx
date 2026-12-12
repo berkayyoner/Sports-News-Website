@@ -1,0 +1,67 @@
+import { useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import { toggleTheme } from '../store/settingsSlice'
+import useT from '../i18n/useT'
+import LanguageMenu from './LanguageMenu'
+import { MoonIcon, SearchIcon, SunIcon, UserIcon } from './Icons'
+
+export default function NavBar() {
+  const t = useT()
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const theme = useSelector((s) => s.settings.theme)
+  const [query, setQuery] = useState('')
+
+  function search(e) {
+    e.preventDefault()
+    const q = query.trim()
+    if (q) navigate(`/search?q=${encodeURIComponent(q)}`)
+  }
+
+  return (
+    <header className="nav">
+      <div className="nav-inner">
+        <Link to="/" className="nav-logo">
+          <img src="/logo.png" alt="Sadece Beşiktaş" />
+          <span>Sadece Beşiktaş</span>
+        </Link>
+
+        <form className="nav-search" onSubmit={search} role="search">
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t('nav.searchPlaceholder')}
+            aria-label={t('nav.searchPlaceholder')}
+          />
+          <button type="submit" aria-label={t('nav.search')}>
+            <SearchIcon size={18} />
+          </button>
+        </form>
+
+        <div className="nav-actions">
+          <Link
+            to="/login"
+            state={{ from: location.pathname + location.search }}
+            className="icon-btn"
+            aria-label={t('nav.login')}
+            title={t('nav.login')}
+          >
+            <UserIcon />
+          </Link>
+          <button
+            className="icon-btn"
+            onClick={() => dispatch(toggleTheme())}
+            aria-label={t('nav.theme')}
+            title={t('nav.theme')}
+          >
+            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+          </button>
+          <LanguageMenu />
+        </div>
+      </div>
+    </header>
+  )
+}
