@@ -1,15 +1,29 @@
+import { useEffect } from 'react'
 import { Route, Routes } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import { loadMe } from './store/authSlice'
 import NavBar from './components/NavBar'
 import HomePage from './pages/HomePage'
+import LoginPage from './pages/LoginPage'
 import NotFoundPage from './pages/NotFoundPage'
 
 export default function App() {
+  const dispatch = useDispatch()
+  const token = useSelector((s) => s.auth.token)
+  const user = useSelector((s) => s.auth.user)
+
+  // a token from an earlier visit: fetch the user it belongs to
+  useEffect(() => {
+    if (token && !user) dispatch(loadMe())
+  }, [token, user, dispatch])
+
   return (
     <>
       <NavBar />
       <main className="page">
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/login" element={<LoginPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

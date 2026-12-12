@@ -1,8 +1,9 @@
 import { configureStore } from '@reduxjs/toolkit'
 import settings from './settingsSlice'
+import auth from './authSlice'
 
 const store = configureStore({
-  reducer: { settings },
+  reducer: { settings, auth },
 })
 
 // keep theme and language across visits

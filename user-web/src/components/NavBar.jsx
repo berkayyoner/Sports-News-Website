@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { toggleTheme } from '../store/settingsSlice'
+import { logout } from '../store/authSlice'
 import useT from '../i18n/useT'
 import LanguageMenu from './LanguageMenu'
 import { MoonIcon, SearchIcon, SunIcon, UserIcon } from './Icons'
@@ -12,6 +13,7 @@ export default function NavBar() {
   const navigate = useNavigate()
   const location = useLocation()
   const theme = useSelector((s) => s.settings.theme)
+  const user = useSelector((s) => s.auth.user)
   const [query, setQuery] = useState('')
 
   function search(e) {
@@ -42,15 +44,27 @@ export default function NavBar() {
         </form>
 
         <div className="nav-actions">
-          <Link
-            to="/login"
-            state={{ from: location.pathname + location.search }}
-            className="icon-btn"
-            aria-label={t('nav.login')}
-            title={t('nav.login')}
-          >
-            <UserIcon />
-          </Link>
+          {user ? (
+            <div className="dropdown">
+              <button className="avatar" aria-label={user.fullName} title={user.fullName}>
+                {initials(user.fullName)}
+              </button>
+              <div className="dropdown-menu">
+                <span className="dropdown-label">{user.fullName}</span>
+                <button onClick={() => dispatch(logout())}>{t('nav.logout')}</button>
+              </div>
+            </div>
+          ) : (
+            <Link
+              to="/login"
+              state={{ from: location.pathname + location.search }}
+              className="icon-btn"
+              aria-label={t('nav.login')}
+              title={t('nav.login')}
+            >
+              <UserIcon />
+            </Link>
+          )}
           <button
             className="icon-btn"
             onClick={() => dispatch(toggleTheme())}
@@ -64,4 +78,13 @@ export default function NavBar() {
       </div>
     </header>
   )
+}
+
+function initials(name) {
+  return name
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toLocaleUpperCase('tr'))
+    .join('')
 }

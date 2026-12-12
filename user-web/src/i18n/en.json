@@ -4,7 +4,8 @@
     "searchPlaceholder": "Search news",
     "login": "Log in",
     "theme": "Light / dark theme",
-    "language": "Language"
+    "language": "Language",
+    "logout": "Log out"
   },
   "home": {
     "comingSoon": "Coming Soon"
@@ -12,5 +13,30 @@
   "notFound": {
     "title": "Page not found",
     "back": "Back to homepage"
+  },
+  "auth": {
+    "close": "Close",
+    "loginTitle": "Log In",
+    "registerTitle": "Sign Up",
+    "fullName": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "passwordAgain": "Password (again)",
+    "login": "Log in",
+    "register": "Sign up",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "acceptTerms": "I have read and accept the terms of use.",
+    "showTerms": "Read the terms of use",
+    "hideTerms": "Hide the terms"
+  },
+  "errors": {
+    "EMAIL_TAKEN": "An account with this email already exists.",
+    "INVALID_CREDENTIALS": "Wrong email or password.",
+    "TERMS_NOT_ACCEPTED": "You need to accept the terms of use to continue.",
+    "PASSWORD_MISMATCH": "The passwords do not match.",
+    "PASSWORD_SHORT": "The password must be at least 6 characters.",
+    "NETWORK": "Could not reach the server. Please try again shortly.",
+    "UNKNOWN": "Something went wrong. Please try again."
   }
 }

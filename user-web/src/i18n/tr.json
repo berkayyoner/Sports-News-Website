@@ -4,7 +4,8 @@
     "searchPlaceholder": "Haberlerde ara",
     "login": "Giriş yap",
     "theme": "Açık / koyu tema",
-    "language": "Dil"
+    "language": "Dil",
+    "logout": "Çıkış yap"
   },
   "home": {
     "comingSoon": "Yakında Sizlerle"
@@ -12,5 +13,30 @@
   "notFound": {
     "title": "Sayfa bulunamadı",
     "back": "Ana sayfaya dön"
+  },
+  "auth": {
+    "close": "Kapat",
+    "loginTitle": "Giriş Yap",
+    "registerTitle": "Kayıt Ol",
+    "fullName": "Ad soyad",
+    "email": "E-posta",
+    "password": "Şifre",
+    "passwordAgain": "Şifre (tekrar)",
+    "login": "Giriş yap",
+    "register": "Kayıt ol",
+    "noAccount": "Hesabın yok mu?",
+    "haveAccount": "Zaten hesabın var mı?",
+    "acceptTerms": "Kullanım şartlarını okudum ve kabul ediyorum.",
+    "showTerms": "Kullanım şartlarını oku",
+    "hideTerms": "Şartları gizle"
+  },
+  "errors": {
+    "EMAIL_TAKEN": "Bu e-posta adresiyle kayıtlı bir hesap var.",
+    "INVALID_CREDENTIALS": "E-posta veya şifre hatalı.",
+    "TERMS_NOT_ACCEPTED": "Devam etmek için kullanım şartlarını kabul etmelisin.",
+    "PASSWORD_MISMATCH": "Şifreler birbiriyle aynı değil.",
+    "PASSWORD_SHORT": "Şifre en az 6 karakter olmalı.",
+    "NETWORK": "Sunucuya ulaşılamadı. Biraz sonra tekrar dene.",
+    "UNKNOWN": "Bir şeyler ters gitti. Lütfen tekrar dene."
   }
 }
