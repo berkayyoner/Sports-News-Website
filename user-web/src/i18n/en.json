@@ -1,0 +1,9 @@
+{
+  "home": {
+    "comingSoon": "Coming Soon"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to homepage"
+  }
+}
