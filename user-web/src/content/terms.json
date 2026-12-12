@@ -1,0 +1,60 @@
+{
+  "tr": {
+    "title": "Kullanım Şartları",
+    "sections": [
+      {
+        "heading": "1. Hizmet",
+        "text": "Sadece Beşiktaş, Beşiktaş taraftarları için hazırlanmış bağımsız bir haber sitesidir ve kulüple resmi bir bağı yoktur."
+      },
+      {
+        "heading": "2. Hesap",
+        "text": "Kayıt olurken verdiğin bilgilerin doğru olması gerekir. Şifrenin güvenliğinden ve hesabınla yapılan işlemlerden sen sorumlusun. Her kişi tek bir hesap açabilir."
+      },
+      {
+        "heading": "3. Davranış kuralları",
+        "text": "Hakaret, nefret söylemi, taciz, spam ve başkalarının haklarını ihlal eden içerik paylaşmak yasaktır. Bu kurallara uymayan içerikler kaldırılabilir, hesaplar kapatılabilir."
+      },
+      {
+        "heading": "4. İçerik",
+        "text": "Paylaştığın yorum ve profil bilgilerinden sen sorumlusun. Bu içeriklerin sitede gösterilmesine izin vermiş olursun."
+      },
+      {
+        "heading": "5. Gizlilik",
+        "text": "Ad, e-posta ve profil bilgilerin yalnızca hizmetin çalışması için kullanılır ve üçüncü kişilerle satılmaz ya da paylaşılmaz."
+      },
+      {
+        "heading": "6. Değişiklikler",
+        "text": "Bu şartlar zaman zaman güncellenebilir. Güncellemeden sonra siteyi kullanmaya devam etmen yeni şartları kabul ettiğin anlamına gelir."
+      }
+    ]
+  },
+  "en": {
+    "title": "Terms of Use",
+    "sections": [
+      {
+        "heading": "1. Service",
+        "text": "Sadece Beşiktaş is an independent news site made for Beşiktaş fans and has no official connection with the club."
+      },
+      {
+        "heading": "2. Account",
+        "text": "The information you give when signing up must be accurate. You are responsible for keeping your password safe and for everything done with your account. Each person may have one account."
+      },
+      {
+        "heading": "3. Conduct",
+        "text": "Insults, hate speech, harassment, spam and content that violates the rights of others are not allowed. Content that breaks these rules may be removed and accounts may be closed."
+      },
+      {
+        "heading": "4. Content",
+        "text": "You are responsible for the comments and profile details you share, and you allow them to be shown on the site."
+      },
+      {
+        "heading": "5. Privacy",
+        "text": "Your name, email and profile details are only used to run the service and are never sold or shared with third parties."
+      },
+      {
+        "heading": "6. Changes",
+        "text": "These terms may be updated from time to time. Using the site after an update means you accept the new terms."
+      }
+    ]
+  }
+}
