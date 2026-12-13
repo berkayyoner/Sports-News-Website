@@ -1,15 +1,6 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import api from '../api/client'
-
-const KNOWN_ERRORS = ['EMAIL_TAKEN', 'INVALID_CREDENTIALS', 'TERMS_NOT_ACCEPTED']
-
-// Turn an axios error into a code the pages can translate.
-// The API puts its code in `message`; validation errors look like "acceptTerms: TERMS_NOT_ACCEPTED".
-function errorCode(error) {
-  if (!error.response) return 'NETWORK'
-  const message = error.response.data?.message || ''
-  return KNOWN_ERRORS.find((code) => message.includes(code)) || 'UNKNOWN'
-}
+import errorCode from '../api/errorCode'
 
 export const login = createAsyncThunk('auth/login', async (form, { rejectWithValue }) => {
   try {
@@ -59,6 +50,12 @@ const authSlice = createSlice({
       state.token = null
       localStorage.removeItem('token')
     },
+    // the profile page changed the name or photo, keep the menu in step
+    profileSaved(state, action) {
+      if (!state.user) return
+      state.user.fullName = action.payload.fullName
+      state.user.photoUrl = action.payload.photoUrl
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -79,5 +76,5 @@ const authSlice = createSlice({
   },
 })
 
-export const { logout } = authSlice.actions
+export const { logout, profileSaved } = authSlice.actions
 export default authSlice.reducer

@@ -69,3 +69,111 @@ export function CloseIcon(props) {
     </Icon>
   )
 }
+
+export function EditIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M4 20h4L19 9l-4-4L4 16z" />
+      <path d="m13.5 6.5 4 4" />
+    </Icon>
+  )
+}
+
+export function CameraIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+      <circle cx="12" cy="13" r="3.5" />
+    </Icon>
+  )
+}
+
+export function PlusIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M12 5v14M5 12h14" />
+    </Icon>
+  )
+}
+
+export function TrashIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+    </Icon>
+  )
+}
+
+export function CalendarIcon(props) {
+  return (
+    <Icon {...props}>
+      <rect x="4" y="5" width="16" height="15" rx="2" />
+      <path d="M4 10h16M9 3v4M15 3v4" />
+    </Icon>
+  )
+}
+
+// brand marks, drawn as simple outlines to match the rest of the set
+
+export function InstagramIcon(props) {
+  return (
+    <Icon {...props}>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M17.5 6.5v.01" />
+    </Icon>
+  )
+}
+
+export function XLogoIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M4 4h4.5L20 20h-4.5z" />
+      <path d="M20 4l-6.6 7.5M4 20l6.6-7.5" />
+    </Icon>
+  )
+}
+
+export function FacebookIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V21M6 11h8" />
+    </Icon>
+  )
+}
+
+export function LinkedInIcon(props) {
+  return (
+    <Icon {...props}>
+      <rect x="3" y="3" width="18" height="18" rx="3" />
+      <path d="M8 11v6M8 7.5v.01M12 17v-6M12 13.5a2.5 2.5 0 0 1 5 0V17" />
+    </Icon>
+  )
+}
+
+export function YouTubeIcon(props) {
+  return (
+    <Icon {...props}>
+      <rect x="2" y="5" width="20" height="14" rx="4" />
+      <path d="m10 9 5 3-5 3z" />
+    </Icon>
+  )
+}
+
+export function TikTokIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" />
+      <path d="M14 3c.5 2.8 2.3 4.5 5 4.8" />
+    </Icon>
+  )
+}
+
+export function LinkIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
+      <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
+    </Icon>
+  )
+}

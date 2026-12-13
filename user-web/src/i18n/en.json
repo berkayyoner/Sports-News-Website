@@ -5,10 +5,16 @@
     "login": "Log in",
     "theme": "Light / dark theme",
     "language": "Language",
-    "logout": "Log out"
+    "logout": "Log out",
+    "profile": "Profile"
   },
   "home": {
     "comingSoon": "Coming Soon"
+  },
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel"
   },
   "notFound": {
     "title": "Page not found",
@@ -30,12 +36,33 @@
     "showTerms": "Read the terms of use",
     "hideTerms": "Hide the terms"
   },
+  "profile": {
+    "notFound": "Profile not found",
+    "joined": "Joined",
+    "edit": "Edit Profile",
+    "editTitle": "Edit Profile",
+    "changePhoto": "Upload photo",
+    "removePhoto": "Remove photo",
+    "photoHint": "JPEG, PNG or WebP, up to 2 MB.",
+    "bio": "About",
+    "socialLinks": "Social links",
+    "platform": "Platform",
+    "linkAddress": "Link address",
+    "addLink": "Add link",
+    "removeLink": "Remove link"
+  },
   "errors": {
     "EMAIL_TAKEN": "An account with this email already exists.",
     "INVALID_CREDENTIALS": "Wrong email or password.",
     "TERMS_NOT_ACCEPTED": "You need to accept the terms of use to continue.",
     "PASSWORD_MISMATCH": "The passwords do not match.",
     "PASSWORD_SHORT": "The password must be at least 6 characters.",
+    "USER_NOT_FOUND": "User not found.",
+    "DUPLICATE_PLATFORM": "You can add only one link per platform.",
+    "INVALID_URL": "Links must start with http:// or https://.",
+    "FILE_EMPTY": "Please choose a photo.",
+    "FILE_TOO_LARGE": "The photo can be at most 2 MB.",
+    "UNSUPPORTED_FILE_TYPE": "Only JPEG, PNG or WebP photos can be uploaded.",
     "NETWORK": "Could not reach the server. Please try again shortly.",
     "UNKNOWN": "Something went wrong. Please try again."
   }

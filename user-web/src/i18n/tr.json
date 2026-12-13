@@ -5,10 +5,16 @@
     "login": "Giriş yap",
     "theme": "Açık / koyu tema",
     "language": "Dil",
-    "logout": "Çıkış yap"
+    "logout": "Çıkış yap",
+    "profile": "Profil"
   },
   "home": {
     "comingSoon": "Yakında Sizlerle"
+  },
+  "common": {
+    "loading": "Yükleniyor...",
+    "save": "Kaydet",
+    "cancel": "Vazgeç"
   },
   "notFound": {
     "title": "Sayfa bulunamadı",
@@ -30,12 +36,33 @@
     "showTerms": "Kullanım şartlarını oku",
     "hideTerms": "Şartları gizle"
   },
+  "profile": {
+    "notFound": "Profil bulunamadı",
+    "joined": "Katılım:",
+    "edit": "Profili Düzenle",
+    "editTitle": "Profili Düzenle",
+    "changePhoto": "Fotoğraf yükle",
+    "removePhoto": "Fotoğrafı kaldır",
+    "photoHint": "JPEG, PNG veya WebP, en fazla 2 MB.",
+    "bio": "Açıklama",
+    "socialLinks": "Sosyal bağlantılar",
+    "platform": "Platform",
+    "linkAddress": "Bağlantı adresi",
+    "addLink": "Bağlantı ekle",
+    "removeLink": "Bağlantıyı sil"
+  },
   "errors": {
     "EMAIL_TAKEN": "Bu e-posta adresiyle kayıtlı bir hesap var.",
     "INVALID_CREDENTIALS": "E-posta veya şifre hatalı.",
     "TERMS_NOT_ACCEPTED": "Devam etmek için kullanım şartlarını kabul etmelisin.",
     "PASSWORD_MISMATCH": "Şifreler birbiriyle aynı değil.",
     "PASSWORD_SHORT": "Şifre en az 6 karakter olmalı.",
+    "USER_NOT_FOUND": "Kullanıcı bulunamadı.",
+    "DUPLICATE_PLATFORM": "Her platform için yalnızca bir bağlantı eklenebilir.",
+    "INVALID_URL": "Bağlantılar http:// veya https:// ile başlamalı.",
+    "FILE_EMPTY": "Lütfen bir fotoğraf seç.",
+    "FILE_TOO_LARGE": "Fotoğraf en fazla 2 MB olabilir.",
+    "UNSUPPORTED_FILE_TYPE": "Yalnızca JPEG, PNG veya WebP fotoğraf yüklenebilir.",
     "NETWORK": "Sunucuya ulaşılamadı. Biraz sonra tekrar dene.",
     "UNKNOWN": "Bir şeyler ters gitti. Lütfen tekrar dene."
   }

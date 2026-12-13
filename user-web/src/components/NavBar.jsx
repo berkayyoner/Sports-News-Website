@@ -5,6 +5,7 @@ import { toggleTheme } from '../store/settingsSlice'
 import { logout } from '../store/authSlice'
 import useT from '../i18n/useT'
 import LanguageMenu from './LanguageMenu'
+import Avatar from './Avatar'
 import { MoonIcon, SearchIcon, SunIcon, UserIcon } from './Icons'
 
 export default function NavBar() {
@@ -46,11 +47,12 @@ export default function NavBar() {
         <div className="nav-actions">
           {user ? (
             <div className="dropdown">
-              <button className="avatar" aria-label={user.fullName} title={user.fullName}>
-                {initials(user.fullName)}
-              </button>
+              <Link to={`/profile/${user.id}`} className="avatar-btn" title={user.fullName}>
+                <Avatar name={user.fullName} photoUrl={user.photoUrl} />
+              </Link>
               <div className="dropdown-menu">
                 <span className="dropdown-label">{user.fullName}</span>
+                <Link to={`/profile/${user.id}`}>{t('nav.profile')}</Link>
                 <button onClick={() => dispatch(logout())}>{t('nav.logout')}</button>
               </div>
             </div>
@@ -78,13 +80,4 @@ export default function NavBar() {
       </div>
     </header>
   )
-}
-
-function initials(name) {
-  return name
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0].toLocaleUpperCase('tr'))
-    .join('')
 }
