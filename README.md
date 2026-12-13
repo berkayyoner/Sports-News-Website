@@ -61,11 +61,14 @@ The staff app is added later and will be started the same way inside `personnel-
 
 The API reads its settings from `application-local.yml` and `application-production.yml`. Pick one with `SPRING_PROFILES_ACTIVE`. Secrets such as the JWT key and the database password come from environment variables in production.
 
+Profile photos are stored as files: in `api/uploads` when running locally (ignored by git) and in `UPLOAD_DIR` in production. Photos can be JPEG, PNG or WebP, up to 2 MB.
+
 ## Status
 
 Work is done in small phases. Done so far:
 
 * API skeleton, user registration, login and JWT authentication.
-* `user-web`: navigation bar (search box, login, theme and language), light/dark theme, Turkish and English texts, a "coming soon" homepage, login and sign-up pages.
+* Profiles: description, profile photo upload and social links (one per platform).
+* `user-web`: navigation bar (search box, login, theme and language), light/dark theme, Turkish and English texts, a "coming soon" homepage, login and sign-up pages, profile page and an edit profile page. The user menu shows the profile photo with "Profile" and "Log out".
 
-Next: profiles, news, comments and the staff panel.
+Next: news, comments and the staff panel.
