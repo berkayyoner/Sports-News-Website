@@ -15,3 +15,6 @@ node_modules/
 *.iml
 .DS_Store
 Thumbs.db
+
+# profile photos uploaded while running locally
+api/uploads/

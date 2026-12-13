@@ -13,3 +13,5 @@ app:
   jwt:
     secret: ${JWT_SECRET}
     hours: 12
+  uploads:
+    dir: ${UPLOAD_DIR:/var/lib/sportsnews/uploads}

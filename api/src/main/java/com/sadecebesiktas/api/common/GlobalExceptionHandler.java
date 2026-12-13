@@ -5,6 +5,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.MultipartException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 
 import com.sadecebesiktas.api.auth.InvalidCredentialsException;
 
@@ -35,5 +38,17 @@ public class GlobalExceptionHandler {
                 .findFirst()
                 .orElse("Invalid request");
         return ResponseEntity.badRequest().body(new ApiError(400, message));
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<ApiError> tooLarge(MaxUploadSizeExceededException e) {
+        return ResponseEntity.status(HttpStatus.CONTENT_TOO_LARGE)
+                .body(new ApiError(413, "FILE_TOO_LARGE"));
+    }
+
+    // no file part, or not a multipart request at all
+    @ExceptionHandler({ MissingServletRequestPartException.class, MultipartException.class })
+    public ResponseEntity<ApiError> missingFile(Exception e) {
+        return ResponseEntity.badRequest().body(new ApiError(400, "FILE_EMPTY"));
     }
 }

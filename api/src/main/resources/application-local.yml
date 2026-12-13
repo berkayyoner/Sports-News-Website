@@ -16,3 +16,5 @@ app:
   jwt:
     secret: local-development-secret-key-change-me-0123456789
     hours: 24
+  uploads:
+    dir: ./uploads

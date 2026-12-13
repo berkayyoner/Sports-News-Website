@@ -5,6 +5,13 @@ spring:
     active: local
   jpa:
     open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
 
 server:
   port: 8080
+  tomcat:
+    # read a too large upload to the end so the client gets our 413 instead of a reset
+    max-swallow-size: 10MB
