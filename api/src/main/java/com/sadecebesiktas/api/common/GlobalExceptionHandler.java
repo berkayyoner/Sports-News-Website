@@ -31,6 +31,12 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(new ApiError(400, e.getMessage()));
     }
 
+    // the request is fine but clashes with existing data, e.g. a category that still has news
+    @ExceptionHandler(IllegalStateException.class)
+    public ResponseEntity<ApiError> conflict(IllegalStateException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(new ApiError(409, e.getMessage()));
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiError> invalid(MethodArgumentNotValidException e) {
         String message = e.getBindingResult().getFieldErrors().stream()
