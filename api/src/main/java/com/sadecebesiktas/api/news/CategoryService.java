@@ -2,6 +2,7 @@ package com.sadecebesiktas.api.news;
 
 import java.util.List;
 
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -44,6 +45,7 @@ public class CategoryService {
     }
 
     @Transactional
+    @CacheEvict(cacheNames = { NewsService.PINNED_CACHE, NewsService.LATEST_CACHE }, allEntries = true)
     public CategoryForm update(Long id, CategoryRequest request) {
         Category category = find(id);
         if (!category.getSlug().equals(request.slug()) && categories.existsBySlug(request.slug())) {

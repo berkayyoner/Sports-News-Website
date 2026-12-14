@@ -5,6 +5,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 
 import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -43,6 +44,7 @@ public class NewsAdminService {
     }
 
     @Transactional
+    @CacheEvict(cacheNames = { NewsService.PINNED_CACHE, NewsService.LATEST_CACHE }, allEntries = true)
     public NewsForm create(NewsRequest request, Long authorId) {
         News item = new News();
         item.setAuthorId(authorId);
@@ -53,6 +55,7 @@ public class NewsAdminService {
     }
 
     @Transactional
+    @CacheEvict(cacheNames = { NewsService.PINNED_CACHE, NewsService.LATEST_CACHE }, allEntries = true)
     public NewsForm update(Long id, NewsRequest request) {
         News item = find(id);
         apply(item, request);
@@ -63,6 +66,7 @@ public class NewsAdminService {
     }
 
     @Transactional
+    @CacheEvict(cacheNames = { NewsService.PINNED_CACHE, NewsService.LATEST_CACHE }, allEntries = true)
     public void delete(Long id) {
         News item = find(id);
         item.setDeleted(true);
@@ -77,6 +81,7 @@ public class NewsAdminService {
 
     // replaces the whole pinned list, ids in the order they should appear
     @Transactional
+    @CacheEvict(cacheNames = NewsService.PINNED_CACHE, allEntries = true)
     public List<NewsRow> setPinned(List<Long> ids) {
         List<Long> unique = List.copyOf(new LinkedHashSet<>(ids));
         if (unique.size() > MAX_PINNED) throw new IllegalArgumentException("TOO_MANY_PINNED");

@@ -9,6 +9,7 @@ import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.cache.annotation.Cacheable;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -28,6 +29,10 @@ public class NewsService {
 
     static final int MAX_PAGE_SIZE = 50;
     static final int MAX_LATEST = 20;
+
+    // homepage lists, kept in Redis in production and cleared whenever news change
+    static final String PINNED_CACHE = "pinnedNews";
+    static final String LATEST_CACHE = "latestNews";
 
     private static final Sort NEWEST = Sort.by(Sort.Order.desc("publishedAt"), Sort.Order.desc("id"));
     private static final Sort OLDEST = Sort.by(Sort.Order.asc("publishedAt"), Sort.Order.asc("id"));
@@ -51,12 +56,14 @@ public class NewsService {
         return PageResponse.of(result, n -> NewsSummary.from(n, language));
     }
 
+    @Cacheable(PINNED_CACHE)
     public List<NewsSummary> pinned(Language language) {
         return news.findByPinOrderNotNullOrderByPinOrderAsc().stream()
                 .map(n -> NewsSummary.from(n, language))
                 .toList();
     }
 
+    @Cacheable(LATEST_CACHE)
     public List<NewsSummary> latest(Language language, int limit) {
         return news.findByStatus(NewsStatus.PUBLISHED, PageRequest.of(0, Math.clamp(limit, 1, MAX_LATEST), NEWEST))
                 .map(n -> NewsSummary.from(n, language))

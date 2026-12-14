@@ -9,6 +9,9 @@ spring:
   h2:
     console:
       enabled: true
+  # no Redis locally, @Cacheable just calls the method
+  cache:
+    type: none
 
 app:
   cors:

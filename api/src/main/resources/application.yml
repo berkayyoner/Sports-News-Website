@@ -8,6 +8,10 @@ spring:
     properties:
       # load translations of a whole page in a few queries instead of one per row
       hibernate.default_batch_fetch_size: 50
+  data:
+    redis:
+      repositories:
+        enabled: false
   servlet:
     multipart:
       max-file-size: 2MB
