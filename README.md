@@ -16,6 +16,8 @@ The interface is available in Turkish (default) and English, with a light and a 
 * **Back-end:** Java 21, Spring Boot, Spring Data JPA, Maven
 * **Database:** H2 for local development, Oracle for production
 * **Authentication:** JWT bearer tokens (Spring Security)
+* **Caching:** Redis (production only)
+* **News search:** Elasticsearch (production only), a database query everywhere else
 * **Containers:** Docker Compose
 * **API testing:** Postman
 
@@ -43,7 +45,10 @@ The API listens on `http://localhost:8080`. A quick check:
 
 ```
 curl http://localhost:8080/api/health
+curl "http://localhost:8080/api/news?lang=en"
 ```
+
+On every local start the in-memory database is filled with a few sample news, four categories and a staff account for the `/api/manage/**` endpoints: `editor@sadecebesiktas.local` / `editor1903`. This account exists only in the `local` profile.
 
 Run the public site (keep the API running):
 
@@ -61,6 +66,8 @@ The staff app is added later and will be started the same way inside `personnel-
 
 The API reads its settings from `application-local.yml` and `application-production.yml`. Pick one with `SPRING_PROFILES_ACTIVE`. Secrets such as the JWT key and the database password come from environment variables in production.
 
+Redis and Elasticsearch are off in the `local` profile, so nothing else has to run on your machine. In production the API expects `REDIS_HOST` (and `REDIS_PORT`) for the pinned and latest news cache and `ELASTICSEARCH_URL` for search. If Elasticsearch is unreachable, search falls back to the database.
+
 Profile photos are stored as files: in `api/uploads` when running locally (ignored by git) and in `UPLOAD_DIR` in production. Photos can be JPEG, PNG or WebP, up to 2 MB.
 
 ## Status
@@ -69,6 +76,7 @@ Work is done in small phases. Done so far:
 
 * API skeleton, user registration, login and JWT authentication.
 * Profiles: description, profile photo upload and social links (one per platform).
+* News API: categories and news with Turkish and English texts, drafts and publishing, soft delete, paging, up to three pinned news, latest news, sorting, and search that ignores case and Turkish accents ("besiktas" finds "BEŞİKTAŞ"). Staff endpoints live under `/api/manage`.
 * `user-web`: navigation bar (search box, login, theme and language), light/dark theme, Turkish and English texts, a "coming soon" homepage, login and sign-up pages, profile page and an edit profile page. The user menu shows the profile photo with "Profile" and "Log out".
 
-Next: news, comments and the staff panel.
+Next: news pages on the public site, comments and the staff panel.
