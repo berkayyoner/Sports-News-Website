@@ -1,6 +1,8 @@
 package com.sadecebesiktas.api.news;
 
 import java.time.Instant;
+import java.util.LinkedHashSet;
+import java.util.List;
 
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -14,6 +16,8 @@ import com.sadecebesiktas.api.common.PageResponse;
 // write side used by the staff panel, sees drafts too
 @Service
 public class NewsAdminService {
+
+    static final int MAX_PINNED = 3;
 
     private final NewsRepository news;
     private final CategoryService categories;
@@ -53,7 +57,30 @@ public class NewsAdminService {
 
     @Transactional
     public void delete(Long id) {
-        find(id).setDeleted(true);
+        News item = find(id);
+        item.setDeleted(true);
+        item.setPinOrder(null);
+    }
+
+    @Transactional(readOnly = true)
+    public List<NewsRow> pinned() {
+        return news.findByPinOrderNotNullOrderByPinOrderAsc().stream().map(NewsRow::from).toList();
+    }
+
+    // replaces the whole pinned list, ids in the order they should appear
+    @Transactional
+    public List<NewsRow> setPinned(List<Long> ids) {
+        List<Long> unique = List.copyOf(new LinkedHashSet<>(ids));
+        if (unique.size() > MAX_PINNED) throw new IllegalArgumentException("TOO_MANY_PINNED");
+
+        List<News> chosen = unique.stream().map(this::find).toList();
+        if (chosen.stream().anyMatch(n -> !n.isPublished())) throw new IllegalArgumentException("NEWS_NOT_PUBLISHED");
+
+        news.findByPinOrderNotNullOrderByPinOrderAsc().forEach(n -> n.setPinOrder(null));
+        for (int i = 0; i < chosen.size(); i++) {
+            chosen.get(i).setPinOrder(i + 1);
+        }
+        return chosen.stream().map(NewsRow::from).toList();
     }
 
     News find(Long id) {
@@ -68,6 +95,9 @@ public class NewsAdminService {
         item.setStatus(request.status());
         if (item.isPublished() && item.getPublishedAt() == null) {
             item.setPublishedAt(Instant.now());
+        }
+        if (!item.isPublished()) {
+            item.setPinOrder(null);
         }
 
         item.getTranslations().clear();

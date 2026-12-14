@@ -1,5 +1,7 @@
 package com.sadecebesiktas.api.news;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -35,6 +37,16 @@ public class NewsAdminController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
         return news.list(status, page, size);
+    }
+
+    @GetMapping("/pinned")
+    public List<NewsRow> pinned() {
+        return news.pinned();
+    }
+
+    @PutMapping("/pinned")
+    public List<NewsRow> setPinned(@Valid @RequestBody PinnedRequest request) {
+        return news.setPinned(request.ids());
     }
 
     @GetMapping("/{id}")

@@ -8,6 +8,7 @@ public record NewsRow(
         String title,
         String category,
         NewsStatus status,
+        Integer pinOrder,
         Instant publishedAt,
         Instant updatedAt) {
 
@@ -17,6 +18,7 @@ public record NewsRow(
                 news.textIn(Language.TR).getTitle(),
                 news.getCategory().nameIn(Language.TR),
                 news.getStatus(),
+                news.getPinOrder(),
                 news.getPublishedAt(),
                 news.getUpdatedAt());
     }

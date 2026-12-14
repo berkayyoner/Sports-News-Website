@@ -41,6 +41,9 @@ public class News extends BaseEntity {
     // staff member who wrote it
     private Long authorId;
 
+    // 1, 2 or 3 while pinned to the top of the homepage, null otherwise
+    private Integer pinOrder;
+
     @ElementCollection
     @CollectionTable(name = "news_translations", joinColumns = @JoinColumn(name = "news_id"))
     private List<NewsTranslation> translations = new ArrayList<>();
@@ -59,6 +62,9 @@ public class News extends BaseEntity {
 
     public Long getAuthorId() { return authorId; }
     public void setAuthorId(Long authorId) { this.authorId = authorId; }
+
+    public Integer getPinOrder() { return pinOrder; }
+    public void setPinOrder(Integer pinOrder) { this.pinOrder = pinOrder; }
 
     public List<NewsTranslation> getTranslations() { return translations; }
 
