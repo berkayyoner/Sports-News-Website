@@ -15,3 +15,6 @@ app:
     hours: 12
   uploads:
     dir: ${UPLOAD_DIR:/var/lib/sportsnews/uploads}
+  search:
+    elasticsearch: true
+    elasticsearch-url: ${ELASTICSEARCH_URL:http://localhost:9200}

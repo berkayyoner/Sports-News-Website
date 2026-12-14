@@ -4,6 +4,7 @@ import java.time.Instant;
 import java.util.LinkedHashSet;
 import java.util.List;
 
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -21,10 +22,12 @@ public class NewsAdminService {
 
     private final NewsRepository news;
     private final CategoryService categories;
+    private final ElasticNewsIndex elastic; // null unless Elasticsearch is switched on
 
-    public NewsAdminService(NewsRepository news, CategoryService categories) {
+    public NewsAdminService(NewsRepository news, CategoryService categories, ObjectProvider<ElasticNewsIndex> elastic) {
         this.news = news;
         this.categories = categories;
+        this.elastic = elastic.getIfAvailable();
     }
 
     @Transactional(readOnly = true)
@@ -44,7 +47,9 @@ public class NewsAdminService {
         News item = new News();
         item.setAuthorId(authorId);
         apply(item, request);
-        return NewsForm.from(news.save(item));
+        news.save(item);
+        reindex(item);
+        return NewsForm.from(item);
     }
 
     @Transactional
@@ -52,7 +57,9 @@ public class NewsAdminService {
         News item = find(id);
         apply(item, request);
         // flush now so updatedAt in the response is the new one
-        return NewsForm.from(news.saveAndFlush(item));
+        news.saveAndFlush(item);
+        reindex(item);
+        return NewsForm.from(item);
     }
 
     @Transactional
@@ -60,6 +67,7 @@ public class NewsAdminService {
         News item = find(id);
         item.setDeleted(true);
         item.setPinOrder(null);
+        reindex(item);
     }
 
     @Transactional(readOnly = true)
@@ -105,6 +113,10 @@ public class NewsAdminService {
             item.getTranslations().add(new NewsTranslation(
                     t.language(), t.title().trim(), blankToNull(t.summary()), t.content().trim()));
         }
+    }
+
+    private void reindex(News item) {
+        if (elastic != null) elastic.update(item);
     }
 
     private static String blankToNull(String value) {

@@ -1,5 +1,7 @@
 package com.sadecebesiktas.api.news;
 
+import java.util.Objects;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.EnumType;
@@ -23,6 +25,10 @@ public class NewsTranslation {
     @Column(nullable = false)
     private String content;
 
+    // title, summary and content folded by SearchText, what the database search looks at
+    @Lob
+    private String searchText;
+
     protected NewsTranslation() {
     }
 
@@ -31,10 +37,12 @@ public class NewsTranslation {
         this.title = title;
         this.summary = summary;
         this.content = content;
+        this.searchText = SearchText.normalize(title + " " + Objects.toString(summary, "") + " " + content);
     }
 
     public Language getLanguage() { return language; }
     public String getTitle() { return title; }
     public String getSummary() { return summary; }
     public String getContent() { return content; }
+    public String getSearchText() { return searchText; }
 }

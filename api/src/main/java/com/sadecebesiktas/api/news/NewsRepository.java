@@ -6,6 +6,8 @@ import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 public interface NewsRepository extends JpaRepository<News, Long> {
 
@@ -19,4 +21,14 @@ public interface NewsRepository extends JpaRepository<News, Long> {
     Optional<News> findByIdAndStatus(Long id, NewsStatus status);
 
     boolean existsByCategoryId(Long categoryId);
+
+    // pattern is already folded by SearchText, so this is accent and case insensitive
+    @Query("""
+            select n from News n
+            where n.status = :status
+              and n.id in (select m.id from News m join m.translations t where t.searchText like :pattern)
+            """)
+    Page<News> search(@Param("status") NewsStatus status, @Param("pattern") String pattern, Pageable pageable);
+
+    List<News> findByStatus(NewsStatus status);
 }

@@ -42,6 +42,15 @@ public class NewsController {
         return news.latest(Language.of(lang), limit);
     }
 
+    @GetMapping("/search")
+    public PageResponse<NewsSummary> search(
+            @RequestParam String q,
+            @RequestParam(required = false) String lang,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        return news.search(q, Language.of(lang), page, size);
+    }
+
     @GetMapping("/{id}")
     public NewsDetail get(@PathVariable Long id, @RequestParam(required = false) String lang) {
         return news.get(id, Language.of(lang));

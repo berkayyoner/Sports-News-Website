@@ -18,3 +18,9 @@ server:
   tomcat:
     # read a too large upload to the end so the client gets our 413 instead of a reset
     max-swallow-size: 10MB
+
+app:
+  search:
+    # production turns this on, everywhere else search runs as a database query
+    elasticsearch: false
+    elasticsearch-url: http://localhost:9200
