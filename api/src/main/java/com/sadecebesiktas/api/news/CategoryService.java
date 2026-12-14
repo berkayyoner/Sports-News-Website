@@ -11,9 +11,11 @@ import com.sadecebesiktas.api.common.NotFoundException;
 public class CategoryService {
 
     private final CategoryRepository categories;
+    private final NewsRepository news;
 
-    public CategoryService(CategoryRepository categories) {
+    public CategoryService(CategoryRepository categories, NewsRepository news) {
         this.categories = categories;
+        this.news = news;
     }
 
     @Transactional(readOnly = true)
@@ -54,6 +56,7 @@ public class CategoryService {
     @Transactional
     public void delete(Long id) {
         Category category = find(id);
+        if (news.existsByCategoryId(id)) throw new IllegalStateException("CATEGORY_IN_USE");
         category.setDeleted(true);
         // free the slug so a new category can use it again
         category.setSlug(category.getSlug() + "~" + category.getId());

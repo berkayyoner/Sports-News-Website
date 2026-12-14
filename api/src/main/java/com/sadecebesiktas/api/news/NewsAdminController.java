@@ -1,0 +1,61 @@
+package com.sadecebesiktas.api.news;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.sadecebesiktas.api.common.PageResponse;
+
+import jakarta.validation.Valid;
+
+@RestController
+@RequestMapping("/api/manage/news")
+@PreAuthorize("hasRole('PERSONNEL')")
+public class NewsAdminController {
+
+    private final NewsAdminService news;
+
+    public NewsAdminController(NewsAdminService news) {
+        this.news = news;
+    }
+
+    @GetMapping
+    public PageResponse<NewsRow> list(
+            @RequestParam(required = false) NewsStatus status,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        return news.list(status, page, size);
+    }
+
+    @GetMapping("/{id}")
+    public NewsForm get(@PathVariable Long id) {
+        return news.get(id);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public NewsForm create(Authentication auth, @Valid @RequestBody NewsRequest request) {
+        return news.create(request, Long.valueOf(auth.getName()));
+    }
+
+    @PutMapping("/{id}")
+    public NewsForm update(@PathVariable Long id, @Valid @RequestBody NewsRequest request) {
+        return news.update(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        news.delete(id);
+    }
+}
