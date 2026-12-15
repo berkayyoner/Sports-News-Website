@@ -3,6 +3,7 @@ import { useSelector } from 'react-redux'
 import useFetch from '../api/useFetch'
 import useT from '../i18n/useT'
 import formatDate from '../i18n/formatDate'
+import Comments from '../components/Comments'
 import NewsImage from '../components/NewsImage'
 
 export default function NewsPage() {
@@ -33,6 +34,7 @@ export default function NewsPage() {
       <div className="article-text">
         {news.content.split(/\n+/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}
       </div>
+      <Comments newsId={news.id} />
     </article>
   )
 }
