@@ -77,6 +77,8 @@ Work is done in small phases. Done so far:
 * API skeleton, user registration, login and JWT authentication.
 * Profiles: description, profile photo upload and social links (one per platform).
 * News API: categories and news with Turkish and English texts, drafts and publishing, soft delete, paging, up to three pinned news, latest news, sorting, and search that ignores case and Turkish accents ("besiktas" finds "BEŞİKTAŞ"). Staff endpoints live under `/api/manage`.
-* `user-web`: navigation bar (search box, login, theme and language), light/dark theme, Turkish and English texts, a "coming soon" homepage, login and sign-up pages, profile page and an edit profile page. The user menu shows the profile photo with "Profile" and "Log out".
+* Comments API: anyone can read the comments of a news item (`/api/news/{id}/comments`), signed-in users write comments and delete their own.
+* `user-web`: navigation bar (search box, login, theme and language), light/dark theme, Turkish and English texts, login and sign-up pages, profile page and an edit profile page. The user menu shows the profile photo with "Profile" and "Log out".
+* `user-web` news pages: homepage with a pinned news slider, category filter and the latest 20 news, news detail page with comments, and a paged search page that also lists all news. News without a photo show the logo instead.
 
-Next: news pages on the public site, comments and the staff panel.
+Next: staff permissions and the staff panel.
