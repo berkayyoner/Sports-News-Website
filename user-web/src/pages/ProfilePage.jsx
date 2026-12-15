@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux'
 import api from '../api/client'
 import errorCode from '../api/errorCode'
 import useT from '../i18n/useT'
+import formatDate from '../i18n/formatDate'
 import Avatar from '../components/Avatar'
 import { CalendarIcon, EditIcon } from '../components/Icons'
 import { PLATFORMS } from '../components/socialPlatforms'
@@ -39,10 +40,7 @@ export default function ProfilePage() {
   if (!profile) return <p className="loading">{t('common.loading')}</p>
 
   const isMine = me?.id === profile.id
-  const joined = new Date(profile.joinedAt).toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-GB', {
-    month: 'long',
-    year: 'numeric',
-  })
+  const joined = formatDate(profile.joinedAt, lang, { month: 'long', year: 'numeric' })
 
   return (
     <section className="profile">

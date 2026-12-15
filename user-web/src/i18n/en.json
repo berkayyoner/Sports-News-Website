@@ -9,7 +9,12 @@
     "profile": "Profile"
   },
   "home": {
-    "comingSoon": "Coming Soon"
+    "pinned": "Featured news",
+    "previous": "Previous news",
+    "next": "Next news",
+    "all": "All",
+    "empty": "There is no news in this category yet.",
+    "seeAll": "See all news"
   },
   "common": {
     "loading": "Loading...",
@@ -58,6 +63,7 @@
     "PASSWORD_MISMATCH": "The passwords do not match.",
     "PASSWORD_SHORT": "The password must be at least 6 characters.",
     "USER_NOT_FOUND": "User not found.",
+    "NEWS_NOT_FOUND": "News not found.",
     "DUPLICATE_PLATFORM": "You can add only one link per platform.",
     "INVALID_URL": "Links must start with http:// or https://.",
     "FILE_EMPTY": "Please choose a photo.",

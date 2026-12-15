@@ -9,7 +9,12 @@
     "profile": "Profil"
   },
   "home": {
-    "comingSoon": "Yakında Sizlerle"
+    "pinned": "Öne çıkan haberler",
+    "previous": "Önceki haber",
+    "next": "Sonraki haber",
+    "all": "Tümü",
+    "empty": "Bu kategoride henüz haber yok.",
+    "seeAll": "Tüm haberleri gör"
   },
   "common": {
     "loading": "Yükleniyor...",
@@ -58,6 +63,7 @@
     "PASSWORD_MISMATCH": "Şifreler birbiriyle aynı değil.",
     "PASSWORD_SHORT": "Şifre en az 6 karakter olmalı.",
     "USER_NOT_FOUND": "Kullanıcı bulunamadı.",
+    "NEWS_NOT_FOUND": "Haber bulunamadı.",
     "DUPLICATE_PLATFORM": "Her platform için yalnızca bir bağlantı eklenebilir.",
     "INVALID_URL": "Bağlantılar http:// veya https:// ile başlamalı.",
     "FILE_EMPTY": "Lütfen bir fotoğraf seç.",

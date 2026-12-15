@@ -113,6 +113,22 @@ export function CalendarIcon(props) {
   )
 }
 
+export function ChevronLeftIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="m15 5-7 7 7 7" />
+    </Icon>
+  )
+}
+
+export function ChevronRightIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="m9 5 7 7-7 7" />
+    </Icon>
+  )
+}
+
 // brand marks, drawn as simple outlines to match the rest of the set
 
 export function InstagramIcon(props) {
