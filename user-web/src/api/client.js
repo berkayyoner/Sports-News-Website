@@ -10,9 +10,22 @@ api.interceptors.request.use((config) => {
   return config
 })
 
+// The API answers 401 to an expired token even on public pages.
+// Drop the token and repeat the request as a visitor.
+api.interceptors.response.use(null, (error) => {
+  const { config, response } = error
+  if (response?.status === 401 && config.headers.Authorization) {
+    localStorage.removeItem('token')
+    delete config.headers.Authorization
+    return api.request(config)
+  }
+  return Promise.reject(error)
+})
+
 // the API returns uploaded files as paths like /api/uploads/..., so prefix them with its address
 export function fileUrl(path) {
-  return path ? baseURL + path : null
+  if (!path) return null
+  return path.startsWith('/') ? baseURL + path : path
 }
 
 export default api
