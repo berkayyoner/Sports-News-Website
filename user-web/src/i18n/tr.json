@@ -16,6 +16,26 @@
     "empty": "Bu kategoride henüz haber yok.",
     "seeAll": "Tüm haberleri gör"
   },
+  "search": {
+    "results": "Arama sonuçları",
+    "allNews": "Tüm haberler",
+    "count": "haber",
+    "empty": "Aramana uygun haber bulunamadı."
+  },
+  "comments": {
+    "title": "Yorumlar",
+    "placeholder": "Yorumunu yaz",
+    "send": "Gönder",
+    "loginHint": "Yorum yazmak için giriş yapmalısın.",
+    "empty": "Henüz yorum yok.",
+    "delete": "Yorumu sil",
+    "confirmDelete": "Bu yorum silinsin mi?"
+  },
+  "pager": {
+    "label": "Sayfalar",
+    "previous": "Önceki sayfa",
+    "next": "Sonraki sayfa"
+  },
   "common": {
     "loading": "Yükleniyor...",
     "save": "Kaydet",
@@ -64,6 +84,9 @@
     "PASSWORD_SHORT": "Şifre en az 6 karakter olmalı.",
     "USER_NOT_FOUND": "Kullanıcı bulunamadı.",
     "NEWS_NOT_FOUND": "Haber bulunamadı.",
+    "COMMENT_NOT_FOUND": "Yorum bulunamadı.",
+    "QUERY_TOO_SHORT": "Aramak için en az 2 harf yaz.",
+    "SESSION_EXPIRED": "Oturumun sona erdi. Lütfen tekrar giriş yap.",
     "DUPLICATE_PLATFORM": "Her platform için yalnızca bir bağlantı eklenebilir.",
     "INVALID_URL": "Bağlantılar http:// veya https:// ile başlamalı.",
     "FILE_EMPTY": "Lütfen bir fotoğraf seç.",

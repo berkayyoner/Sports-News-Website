@@ -310,6 +310,34 @@ textarea {
   text-align: center;
 }
 
+/* search */
+.search-title {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.search-count {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pager button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
 /* news detail */
 .article {
   max-width: 760px;

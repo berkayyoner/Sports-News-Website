@@ -16,6 +16,26 @@
     "empty": "There is no news in this category yet.",
     "seeAll": "See all news"
   },
+  "search": {
+    "results": "Search results",
+    "allNews": "All news",
+    "count": "found",
+    "empty": "No news matched your search."
+  },
+  "comments": {
+    "title": "Comments",
+    "placeholder": "Write a comment",
+    "send": "Send",
+    "loginHint": "You need to log in to comment.",
+    "empty": "No comments yet.",
+    "delete": "Delete comment",
+    "confirmDelete": "Delete this comment?"
+  },
+  "pager": {
+    "label": "Pages",
+    "previous": "Previous page",
+    "next": "Next page"
+  },
   "common": {
     "loading": "Loading...",
     "save": "Save",
@@ -64,6 +84,9 @@
     "PASSWORD_SHORT": "The password must be at least 6 characters.",
     "USER_NOT_FOUND": "User not found.",
     "NEWS_NOT_FOUND": "News not found.",
+    "COMMENT_NOT_FOUND": "Comment not found.",
+    "QUERY_TOO_SHORT": "Type at least 2 letters to search.",
+    "SESSION_EXPIRED": "Your session has ended. Please log in again.",
     "DUPLICATE_PLATFORM": "You can add only one link per platform.",
     "INVALID_URL": "Links must start with http:// or https://.",
     "FILE_EMPTY": "Please choose a photo.",

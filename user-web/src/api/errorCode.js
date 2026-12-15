@@ -5,6 +5,8 @@ const KNOWN_ERRORS = [
   'TERMS_NOT_ACCEPTED',
   'USER_NOT_FOUND',
   'NEWS_NOT_FOUND',
+  'COMMENT_NOT_FOUND',
+  'QUERY_TOO_SHORT',
   'DUPLICATE_PLATFORM',
   'INVALID_URL',
   'FILE_EMPTY',
@@ -18,5 +20,8 @@ export default function errorCode(error) {
   if (!error.response) return 'NETWORK'
   if (error.response.status === 413) return 'FILE_TOO_LARGE'
   const message = error.response.data?.message || ''
-  return KNOWN_ERRORS.find((code) => message.includes(code)) || 'UNKNOWN'
+  const known = KNOWN_ERRORS.find((code) => message.includes(code))
+  if (known) return known
+  // a 401 without one of our codes comes from the token check
+  return error.response.status === 401 ? 'SESSION_EXPIRED' : 'UNKNOWN'
 }
