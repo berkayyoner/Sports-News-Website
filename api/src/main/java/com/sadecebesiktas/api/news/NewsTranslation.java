@@ -2,6 +2,8 @@ package com.sadecebesiktas.api.news;
 
 import java.util.Objects;
 
+import com.sadecebesiktas.api.common.SearchText;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.EnumType;

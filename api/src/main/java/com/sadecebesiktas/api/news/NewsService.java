@@ -21,6 +21,7 @@ import org.springframework.web.client.RestClientException;
 
 import com.sadecebesiktas.api.common.NotFoundException;
 import com.sadecebesiktas.api.common.PageResponse;
+import com.sadecebesiktas.api.common.SearchText;
 
 // read side of the public site: only published news
 @Service

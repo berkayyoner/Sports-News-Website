@@ -1,17 +1,17 @@
-package com.sadecebesiktas.api.news;
+package com.sadecebesiktas.api.common;
 
 import java.text.Normalizer;
 import java.util.Locale;
 
 // folds text so "BEŞİKTAŞ", "Beşiktaş" and "besiktas" all look the same to search
-final class SearchText {
+public final class SearchText {
 
     private static final Locale TURKISH = Locale.forLanguageTag("tr");
 
     private SearchText() {
     }
 
-    static String normalize(String text) {
+    public static String normalize(String text) {
         if (text == null) return "";
         String plain = text.replaceAll("<[^>]*>", " ")      // content may hold html later
                 .toLowerCase(TURKISH)
