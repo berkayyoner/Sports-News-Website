@@ -1,0 +1,107 @@
+// Small line icons. They use currentColor, so they follow the text color of the theme.
+
+function Icon({ children, size = 20 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {children}
+    </svg>
+  )
+}
+
+export function SunIcon(props) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </Icon>
+  )
+}
+
+export function MoonIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+    </Icon>
+  )
+}
+
+export function GlobeIcon(props) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+    </Icon>
+  )
+}
+
+export function ChevronLeftIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="m15 5-7 7 7 7" />
+    </Icon>
+  )
+}
+
+export function HomeIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" />
+    </Icon>
+  )
+}
+
+export function NewsIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1" />
+      <path d="M8 9h5M8 13h5" />
+    </Icon>
+  )
+}
+
+export function TagIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M4 4h8l8 8-8 8-8-8z" />
+      <path d="M8.5 8.5v.01" />
+    </Icon>
+  )
+}
+
+export function UsersIcon(props) {
+  return (
+    <Icon {...props}>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.3a6.5 6.5 0 0 1 3.5 5.7" />
+    </Icon>
+  )
+}
+
+export function BadgeIcon(props) {
+  return (
+    <Icon {...props}>
+      <rect x="5" y="6" width="14" height="15" rx="2" />
+      <path d="M10 3h4v5h-4zM9 18a3 3 0 0 1 6 0" />
+      <circle cx="12" cy="13" r="1.5" />
+    </Icon>
+  )
+}
+
+export function ShieldIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6z" />
+      <path d="m9 12 2 2 4-4" />
+    </Icon>
+  )
+}

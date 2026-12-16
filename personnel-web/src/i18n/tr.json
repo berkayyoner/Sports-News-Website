@@ -1,0 +1,57 @@
+{
+  "nav": {
+    "staff": "Personel",
+    "theme": "Açık / koyu tema",
+    "language": "Dil",
+    "logout": "Çıkış yap"
+  },
+  "sidebar": {
+    "title": "Menü",
+    "home": "Ana sayfa",
+    "open": "Menüyü aç",
+    "close": "Menüyü kapat"
+  },
+  "sections": {
+    "news": "Haberler",
+    "categories": "Kategoriler",
+    "users": "Kullanıcı hesapları",
+    "staff": "Personel hesapları",
+    "groups": "Yetki grupları"
+  },
+  "sectionHints": {
+    "news": "Haber yaz, düzenle ve öne çıkar.",
+    "categories": "Kategorileri ve çevirilerini yönet.",
+    "users": "Siteye kayıtlı kullanıcıları gör.",
+    "staff": "Personel hesabı aç ve düzenle.",
+    "groups": "Kimin neyi yapabileceğini belirle."
+  },
+  "home": {
+    "welcome": "Hoş geldin",
+    "pick": "Çalışmak istediğin bölümü seç.",
+    "noPermission": "Hesabına henüz yetki verilmemiş. Yöneticinden yetki grubu iste."
+  },
+  "common": {
+    "loading": "Yükleniyor...",
+    "retry": "Tekrar dene",
+    "comingSoon": "Bu ekran hazırlanıyor."
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "hint": "Sayfa yok ya da bu bölüm için yetkin bulunmuyor.",
+    "back": "Ana sayfaya dön"
+  },
+  "auth": {
+    "title": "Personel Girişi",
+    "email": "E-posta",
+    "password": "Şifre",
+    "login": "Giriş yap"
+  },
+  "errors": {
+    "INVALID_CREDENTIALS": "E-posta veya şifre hatalı.",
+    "NOT_STAFF": "Bu hesap personel hesabı değil.",
+    "SESSION_EXPIRED": "Oturumun sona erdi. Lütfen tekrar giriş yap.",
+    "FORBIDDEN": "Bu işlem için yetkin yok.",
+    "NETWORK": "Sunucuya ulaşılamadı. Biraz sonra tekrar dene.",
+    "UNKNOWN": "Bir şeyler ters gitti. Lütfen tekrar dene."
+  }
+}

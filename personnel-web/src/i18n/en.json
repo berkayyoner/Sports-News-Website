@@ -1,0 +1,57 @@
+{
+  "nav": {
+    "staff": "Staff",
+    "theme": "Light / dark theme",
+    "language": "Language",
+    "logout": "Log out"
+  },
+  "sidebar": {
+    "title": "Menu",
+    "home": "Home",
+    "open": "Open menu",
+    "close": "Close menu"
+  },
+  "sections": {
+    "news": "News",
+    "categories": "Categories",
+    "users": "User accounts",
+    "staff": "Staff accounts",
+    "groups": "Permission groups"
+  },
+  "sectionHints": {
+    "news": "Write, edit and pin news.",
+    "categories": "Manage categories and their translations.",
+    "users": "See the people registered on the site.",
+    "staff": "Create and edit staff accounts.",
+    "groups": "Decide who can do what."
+  },
+  "home": {
+    "welcome": "Welcome",
+    "pick": "Pick a section to work on.",
+    "noPermission": "Your account has no permissions yet. Ask your manager for a permission group."
+  },
+  "common": {
+    "loading": "Loading...",
+    "retry": "Try again",
+    "comingSoon": "This screen is being prepared."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "hint": "The page does not exist or you have no permission for this section.",
+    "back": "Back to home"
+  },
+  "auth": {
+    "title": "Staff Login",
+    "email": "Email",
+    "password": "Password",
+    "login": "Log in"
+  },
+  "errors": {
+    "INVALID_CREDENTIALS": "Wrong email or password.",
+    "NOT_STAFF": "This is not a staff account.",
+    "SESSION_EXPIRED": "Your session has ended. Please log in again.",
+    "FORBIDDEN": "You do not have permission to do this.",
+    "NETWORK": "Could not reach the server. Please try again shortly.",
+    "UNKNOWN": "Something went wrong. Please try again."
+  }
+}
