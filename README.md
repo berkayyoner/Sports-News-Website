@@ -48,7 +48,14 @@ curl http://localhost:8080/api/health
 curl "http://localhost:8080/api/news?lang=en"
 ```
 
-On every local start the in-memory database is filled with a few sample news, four categories and a staff account for the `/api/manage/**` endpoints: `editor@sadecebesiktas.local` / `editor1903`. This account exists only in the `local` profile.
+On every local start the in-memory database is filled with a few sample news, four categories and two staff accounts:
+
+| Account | Password | Can do |
+|---------|----------|--------|
+| `admin@sadecebesiktas.local` | `admin1903` | everything (super user) |
+| `editor@sadecebesiktas.local` | `editor1903` | manage news, read categories |
+
+These accounts exist only in the `local` profile.
 
 Run the public site (keep the API running):
 
@@ -60,13 +67,15 @@ npm run dev
 
 It opens on `http://localhost:3000`. The API address comes from `VITE_API_URL` (see `user-web/.env.example`) and defaults to `http://localhost:8080`. `npm run build` writes a production build to `user-web/dist`.
 
-The staff app is added later and will be started the same way inside `personnel-web`.
+The staff panel starts the same way inside `personnel-web` and opens on `http://localhost:3001`. Log in with one of the staff accounts above.
 
 ## Environments
 
 The API reads its settings from `application-local.yml` and `application-production.yml`. Pick one with `SPRING_PROFILES_ACTIVE`. Secrets such as the JWT key and the database password come from environment variables in production.
 
 Redis and Elasticsearch are off in the `local` profile, so nothing else has to run on your machine. In production the API expects `REDIS_HOST` (and `REDIS_PORT`) for the pinned and latest news cache and `ELASTICSEARCH_URL` for search. If Elasticsearch is unreachable, search falls back to the database.
+
+The staff panel has no sign-up. In production the first account is created on startup from `SUPER_USER_EMAIL` and `SUPER_USER_PASSWORD`, as long as there is no super user yet.
 
 Profile photos are stored as files: in `api/uploads` when running locally (ignored by git) and in `UPLOAD_DIR` in production. Photos can be JPEG, PNG or WebP, up to 2 MB.
 
@@ -80,5 +89,7 @@ Work is done in small phases. Done so far:
 * Comments API: anyone can read the comments of a news item (`/api/news/{id}/comments`), signed-in users write comments and delete their own.
 * `user-web`: navigation bar (search box, login, theme and language), light/dark theme, Turkish and English texts, login and sign-up pages, profile page and an edit profile page. The user menu shows the profile photo with "Profile" and "Log out".
 * `user-web` news pages: homepage with a pinned news slider, category filter and the latest 20 news, news detail page with comments, and a paged search page that also lists all news. News without a photo show the logo instead.
+* Staff API: permission groups with separate read, add, edit and delete permissions, staff accounts, and user accounts (search, VIP role, delete). Permissions are read from the database on every request, so changes apply right away. Staff can only hand out permissions they have themselves.
+* `personnel-web`: staff login, navigation bar, a sidebar that opens and closes and lists only the sections the account may read, light/dark theme, Turkish and English texts.
 
-Next: staff permissions and the staff panel.
+Next: the management screens of the staff panel.
