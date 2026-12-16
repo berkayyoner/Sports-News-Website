@@ -21,7 +21,11 @@ app:
     hours: 24
   uploads:
     dir: ./uploads
-  # staff account created on startup so the panel can be tried locally
+  # full access account for the staff panel, created on startup
+  super-user:
+    email: admin@sadecebesiktas.local
+    password: admin1903
+  # staff account that can only work on news
   seed:
     editor-email: editor@sadecebesiktas.local
     editor-password: editor1903

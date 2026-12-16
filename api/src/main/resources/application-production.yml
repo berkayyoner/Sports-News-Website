@@ -21,6 +21,10 @@ app:
   jwt:
     secret: ${JWT_SECRET}
     hours: 12
+  # first staff account, created on startup while there is no super user yet
+  super-user:
+    email: ${SUPER_USER_EMAIL:}
+    password: ${SUPER_USER_PASSWORD:}
   uploads:
     dir: ${UPLOAD_DIR:/var/lib/sportsnews/uploads}
   search:

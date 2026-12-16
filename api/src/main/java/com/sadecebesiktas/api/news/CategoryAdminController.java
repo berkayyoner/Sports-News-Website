@@ -18,7 +18,6 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/manage/categories")
-@PreAuthorize("hasRole('PERSONNEL')")
 public class CategoryAdminController {
 
     private final CategoryService categories;
@@ -28,27 +27,32 @@ public class CategoryAdminController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAuthority('CATEGORIES_READ')")
     public List<CategoryForm> list() {
         return categories.listForms();
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority('CATEGORIES_READ')")
     public CategoryForm get(@PathVariable Long id) {
         return categories.get(id);
     }
 
     @PostMapping
+    @PreAuthorize("hasAuthority('CATEGORIES_ADD')")
     @ResponseStatus(HttpStatus.CREATED)
     public CategoryForm create(@Valid @RequestBody CategoryRequest request) {
         return categories.create(request);
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority('CATEGORIES_EDIT')")
     public CategoryForm update(@PathVariable Long id, @Valid @RequestBody CategoryRequest request) {
         return categories.update(id, request);
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('CATEGORIES_DELETE')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         categories.delete(id);

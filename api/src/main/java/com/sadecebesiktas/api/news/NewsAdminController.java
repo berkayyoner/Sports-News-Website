@@ -22,7 +22,6 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/manage/news")
-@PreAuthorize("hasRole('PERSONNEL')")
 public class NewsAdminController {
 
     private final NewsAdminService news;
@@ -32,6 +31,7 @@ public class NewsAdminController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAuthority('NEWS_READ')")
     public PageResponse<NewsRow> list(
             @RequestParam(required = false) NewsStatus status,
             @RequestParam(defaultValue = "0") int page,
@@ -40,32 +40,38 @@ public class NewsAdminController {
     }
 
     @GetMapping("/pinned")
+    @PreAuthorize("hasAuthority('NEWS_READ')")
     public List<NewsRow> pinned() {
         return news.pinned();
     }
 
     @PutMapping("/pinned")
+    @PreAuthorize("hasAuthority('NEWS_EDIT')")
     public List<NewsRow> setPinned(@Valid @RequestBody PinnedRequest request) {
         return news.setPinned(request.ids());
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority('NEWS_READ')")
     public NewsForm get(@PathVariable Long id) {
         return news.get(id);
     }
 
     @PostMapping
+    @PreAuthorize("hasAuthority('NEWS_ADD')")
     @ResponseStatus(HttpStatus.CREATED)
     public NewsForm create(Authentication auth, @Valid @RequestBody NewsRequest request) {
         return news.create(request, Long.valueOf(auth.getName()));
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority('NEWS_EDIT')")
     public NewsForm update(@PathVariable Long id, @Valid @RequestBody NewsRequest request) {
         return news.update(id, request);
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('NEWS_DELETE')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         news.delete(id);

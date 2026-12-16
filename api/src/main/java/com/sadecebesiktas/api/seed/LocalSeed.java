@@ -3,6 +3,7 @@ package com.sadecebesiktas.api.seed;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
+import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
@@ -20,6 +21,9 @@ import com.sadecebesiktas.api.news.News;
 import com.sadecebesiktas.api.news.NewsRepository;
 import com.sadecebesiktas.api.news.NewsStatus;
 import com.sadecebesiktas.api.news.NewsTranslation;
+import com.sadecebesiktas.api.staff.Permission;
+import com.sadecebesiktas.api.staff.PermissionGroup;
+import com.sadecebesiktas.api.staff.PermissionGroupRepository;
 import com.sadecebesiktas.api.user.Role;
 import com.sadecebesiktas.api.user.User;
 import com.sadecebesiktas.api.user.UserRepository;
@@ -33,6 +37,7 @@ public class LocalSeed implements ApplicationRunner {
     private final PasswordEncoder encoder;
     private final CategoryRepository categories;
     private final NewsRepository news;
+    private final PermissionGroupRepository groups;
 
     @Value("${app.seed.editor-email}")
     private String editorEmail;
@@ -40,11 +45,13 @@ public class LocalSeed implements ApplicationRunner {
     @Value("${app.seed.editor-password}")
     private String editorPassword;
 
-    public LocalSeed(UserRepository users, PasswordEncoder encoder, CategoryRepository categories, NewsRepository news) {
+    public LocalSeed(UserRepository users, PasswordEncoder encoder, CategoryRepository categories, NewsRepository news,
+            PermissionGroupRepository groups) {
         this.users = users;
         this.encoder = encoder;
         this.categories = categories;
         this.news = news;
+        this.groups = groups;
     }
 
     @Override
@@ -55,11 +62,19 @@ public class LocalSeed implements ApplicationRunner {
     }
 
     private User createEditor() {
+        PermissionGroup editors = new PermissionGroup();
+        editors.setName("Editörler");
+        editors.setPermissions(Set.of(
+                Permission.NEWS_READ, Permission.NEWS_ADD, Permission.NEWS_EDIT, Permission.NEWS_DELETE,
+                Permission.CATEGORIES_READ));
+        groups.save(editors);
+
         User editor = new User();
         editor.setFullName("Yerel Editör");
         editor.setEmail(editorEmail);
         editor.setPasswordHash(encoder.encode(editorPassword));
         editor.setRole(Role.PERSONNEL);
+        editor.getGroups().add(editors);
         return users.save(editor);
     }
 
