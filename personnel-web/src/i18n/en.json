@@ -33,7 +33,6 @@
   "common": {
     "loading": "Loading...",
     "retry": "Try again",
-    "comingSoon": "This screen is being prepared.",
     "cancel": "Cancel",
     "save": "Save",
     "delete": "Delete",
@@ -150,5 +149,37 @@
     "slug": "Address (slug)",
     "slugHint": "Lowercase letters, digits and dashes. Made from the Turkish name.",
     "confirmDelete": "The category \"{name}\" will be deleted."
+  },
+  "news": {
+    "add": "New article",
+    "edit": "Edit article",
+    "title": "Title",
+    "summary": "Summary",
+    "content": "Text",
+    "contentHint": "Every line becomes a separate paragraph on the site.",
+    "category": "Category",
+    "pickCategory": "Pick a category",
+    "status": "Status",
+    "updated": "Last change",
+    "statuses": {
+      "DRAFT": "Draft",
+      "PUBLISHED": "Published"
+    },
+    "filters": {
+      "ALL": "All",
+      "PUBLISHED": "Published",
+      "DRAFT": "Drafts"
+    },
+    "imageUrl": "Photo address",
+    "imageHint": "Optional. Without a photo the site shows the logo.",
+    "turkish": "Turkish",
+    "english": "English (optional)",
+    "pinned": "Pinned",
+    "noPinned": "No pinned news. Use the pin icon in the list to pick some.",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "confirmDelete": "The article \"{title}\" will be deleted."
   }
 }

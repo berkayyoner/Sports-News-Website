@@ -33,7 +33,6 @@
   "common": {
     "loading": "Yükleniyor...",
     "retry": "Tekrar dene",
-    "comingSoon": "Bu ekran hazırlanıyor.",
     "cancel": "Vazgeç",
     "save": "Kaydet",
     "delete": "Sil",
@@ -150,5 +149,37 @@
     "slug": "Adres (slug)",
     "slugHint": "Küçük harf, rakam ve tire. Türkçe addan otomatik oluşur.",
     "confirmDelete": "\"{name}\" kategorisi silinecek."
+  },
+  "news": {
+    "add": "Yeni haber",
+    "edit": "Haberi düzenle",
+    "title": "Başlık",
+    "summary": "Özet",
+    "content": "Metin",
+    "contentHint": "Her satır sitede ayrı bir paragraf olur.",
+    "category": "Kategori",
+    "pickCategory": "Kategori seç",
+    "status": "Durum",
+    "updated": "Son değişiklik",
+    "statuses": {
+      "DRAFT": "Taslak",
+      "PUBLISHED": "Yayında"
+    },
+    "filters": {
+      "ALL": "Tümü",
+      "PUBLISHED": "Yayında",
+      "DRAFT": "Taslak"
+    },
+    "imageUrl": "Fotoğraf adresi",
+    "imageHint": "İsteğe bağlı. Boş kalırsa sitede logo gösterilir.",
+    "turkish": "Türkçe",
+    "english": "İngilizce (isteğe bağlı)",
+    "pinned": "Öne çıkanlar",
+    "noPinned": "Öne çıkarılmış haber yok. Listede raptiye ikonuyla seçebilirsin.",
+    "pin": "Öne çıkar",
+    "unpin": "Kaldır",
+    "moveUp": "Yukarı taşı",
+    "moveDown": "Aşağı taşı",
+    "confirmDelete": "\"{title}\" haberi silinecek."
   }
 }

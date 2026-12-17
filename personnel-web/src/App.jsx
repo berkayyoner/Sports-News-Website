@@ -8,7 +8,6 @@ import NavBar from './components/NavBar'
 import Sidebar from './components/Sidebar'
 import LoginPage from './pages/LoginPage'
 import HomePage from './pages/HomePage'
-import SectionPage from './pages/SectionPage'
 import NotFoundPage from './pages/NotFoundPage'
 
 export default function App() {
@@ -54,7 +53,7 @@ function Panel({ user }) {
         <Routes>
           <Route path="/" element={<HomePage user={user} sections={sections} />} />
           {sections.map(({ key, path, Page }) => (
-            <Route key={key} path={`${path}/*`} element={Page ? <Page /> : <SectionPage section={{ key }} />} />
+            <Route key={key} path={`${path}/*`} element={<Page />} />
           ))}
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

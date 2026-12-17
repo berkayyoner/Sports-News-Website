@@ -772,6 +772,128 @@ input[type='checkbox'] {
   line-height: 1.6;
 }
 
+/* news */
+.pinned-box {
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--red);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.pinned-box h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.pinned-box h2 .muted {
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.pinned-box ol {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.pinned-box li {
+  padding: 4px 0;
+  font-size: 0.9rem;
+}
+
+.pinned-box li > span:first-child {
+  font-weight: 600;
+}
+
+.pinned-actions {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+.pinned-actions .icon-btn {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  font-size: 0.8rem;
+}
+
+.pinned-actions .icon-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.pinned-box .form-error {
+  margin: 10px 0 0;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.tabs button {
+  padding: 7px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  border-color: var(--btn-bg);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-weight: 600;
+}
+
+.news-title {
+  min-width: 220px;
+  font-weight: 600;
+}
+
+.news-title svg {
+  margin-right: 6px;
+  color: var(--red);
+  vertical-align: -2px;
+}
+
+.table .actions .icon-btn.pinned {
+  color: var(--red);
+}
+
+.form-wide {
+  max-width: 860px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.form .lang-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.form .lang-fields legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0;
+  font-size: 1rem;
+}
+
 /* confirmation dialog */
 .dialog {
   width: min(420px, calc(100vw - 32px));
