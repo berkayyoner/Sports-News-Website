@@ -140,5 +140,15 @@
     "permissionCount": "{count} permissions",
     "locked": "Your permissions are not enough to change this account.",
     "confirmDelete": "The account of {name} will be closed."
+  },
+  "categories": {
+    "add": "New category",
+    "edit": "Edit category",
+    "nameTr": "Turkish name",
+    "nameEn": "English name",
+    "enHint": "If left empty, the English site shows the Turkish name.",
+    "slug": "Address (slug)",
+    "slugHint": "Lowercase letters, digits and dashes. Made from the Turkish name.",
+    "confirmDelete": "The category \"{name}\" will be deleted."
   }
 }

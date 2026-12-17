@@ -140,5 +140,15 @@
     "permissionCount": "{count} yetki",
     "locked": "Bu hesabı değiştirmek için yetkin yetmiyor.",
     "confirmDelete": "{name} adlı personelin hesabı kapatılacak."
+  },
+  "categories": {
+    "add": "Yeni kategori",
+    "edit": "Kategoriyi düzenle",
+    "nameTr": "Türkçe adı",
+    "nameEn": "İngilizce adı",
+    "enHint": "Boş bırakılırsa İngilizce sitede Türkçe adı görünür.",
+    "slug": "Adres (slug)",
+    "slugHint": "Küçük harf, rakam ve tire. Türkçe addan otomatik oluşur.",
+    "confirmDelete": "\"{name}\" kategorisi silinecek."
   }
 }

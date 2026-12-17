@@ -583,6 +583,11 @@ h1 {
   white-space: nowrap;
 }
 
+.table code {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
 .table .date {
   color: var(--muted);
   white-space: nowrap;
