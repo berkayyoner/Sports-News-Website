@@ -33,7 +33,18 @@
   "common": {
     "loading": "Yükleniyor...",
     "retry": "Tekrar dene",
-    "comingSoon": "Bu ekran hazırlanıyor."
+    "comingSoon": "Bu ekran hazırlanıyor.",
+    "cancel": "Vazgeç",
+    "save": "Kaydet",
+    "delete": "Sil",
+    "edit": "Düzenle",
+    "search": "Ara",
+    "actions": "İşlemler",
+    "empty": "Gösterilecek kayıt yok.",
+    "total": "Toplam {count}",
+    "pages": "Sayfalar",
+    "previous": "Önceki sayfa",
+    "next": "Sonraki sayfa"
   },
   "notFound": {
     "title": "Sayfa bulunamadı",
@@ -52,6 +63,42 @@
     "SESSION_EXPIRED": "Oturumun sona erdi. Lütfen tekrar giriş yap.",
     "FORBIDDEN": "Bu işlem için yetkin yok.",
     "NETWORK": "Sunucuya ulaşılamadı. Biraz sonra tekrar dene.",
-    "UNKNOWN": "Bir şeyler ters gitti. Lütfen tekrar dene."
+    "UNKNOWN": "Bir şeyler ters gitti. Lütfen tekrar dene.",
+    "NOT_FOUND": "Kayıt bulunamadı, silinmiş olabilir.",
+    "INVALID": "Bazı alanlar geçersiz. Lütfen kontrol et.",
+    "USER_NOT_FOUND": "Kullanıcı bulunamadı, silinmiş olabilir.",
+    "INVALID_ROLE": "Bu rol bir site üyesine verilemez.",
+    "EMAIL_TAKEN": "Bu e-posta adresi başka bir hesapta kullanılıyor.",
+    "PASSWORD_REQUIRED": "Yeni hesap için şifre gerekli.",
+    "CANNOT_DELETE_SELF": "Kendi hesabını silemezsin.",
+    "STAFF_NOT_FOUND": "Personel bulunamadı, silinmiş olabilir.",
+    "GROUP_NAME_TAKEN": "Bu isimde bir yetki grubu zaten var.",
+    "GROUP_IN_USE": "Bu grupta hâlâ personel var. Önce personeli gruptan çıkar.",
+    "GROUP_NOT_FOUND": "Yetki grubu bulunamadı, silinmiş olabilir.",
+    "SLUG_TAKEN": "Bu adres (slug) başka bir kategoride kullanılıyor.",
+    "INVALID_SLUG": "Adres yalnızca küçük harf, rakam ve tire içerebilir.",
+    "CATEGORY_IN_USE": "Bu kategoride haber var. Önce haberleri başka kategoriye taşı.",
+    "CATEGORY_NOT_FOUND": "Kategori bulunamadı, silinmiş olabilir.",
+    "TURKISH_REQUIRED": "Türkçe metin zorunlu.",
+    "DUPLICATE_LANGUAGE": "Bir dil yalnızca bir kez eklenebilir.",
+    "NEWS_NOT_FOUND": "Haber bulunamadı, silinmiş olabilir.",
+    "NEWS_NOT_PUBLISHED": "Yalnızca yayındaki haberler öne çıkarılabilir.",
+    "TOO_MANY_PINNED": "En fazla 3 haber öne çıkarılabilir."
+  },
+  "confirm": {
+    "title": "Emin misin?",
+    "yes": "Evet, devam et"
+  },
+  "users": {
+    "search": "Ad veya e-posta ile ara",
+    "name": "Ad soyad",
+    "email": "E-posta",
+    "role": "Rol",
+    "joined": "Katılım",
+    "roles": {
+      "USER": "Üye",
+      "VIP": "VIP"
+    },
+    "confirmDelete": "{name} adlı kullanıcının hesabı kapatılacak."
   }
 }

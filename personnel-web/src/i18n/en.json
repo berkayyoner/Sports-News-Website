@@ -33,7 +33,18 @@
   "common": {
     "loading": "Loading...",
     "retry": "Try again",
-    "comingSoon": "This screen is being prepared."
+    "comingSoon": "This screen is being prepared.",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "search": "Search",
+    "actions": "Actions",
+    "empty": "Nothing to show.",
+    "total": "{count} in total",
+    "pages": "Pages",
+    "previous": "Previous page",
+    "next": "Next page"
   },
   "notFound": {
     "title": "Page not found",
@@ -52,6 +63,42 @@
     "SESSION_EXPIRED": "Your session has ended. Please log in again.",
     "FORBIDDEN": "You do not have permission to do this.",
     "NETWORK": "Could not reach the server. Please try again shortly.",
-    "UNKNOWN": "Something went wrong. Please try again."
+    "UNKNOWN": "Something went wrong. Please try again.",
+    "NOT_FOUND": "Not found, it may have been deleted.",
+    "INVALID": "Some fields are not valid. Please check them.",
+    "USER_NOT_FOUND": "User not found, it may have been deleted.",
+    "INVALID_ROLE": "This role cannot be given to a site member.",
+    "EMAIL_TAKEN": "This email address is used by another account.",
+    "PASSWORD_REQUIRED": "A password is required for a new account.",
+    "CANNOT_DELETE_SELF": "You cannot delete your own account.",
+    "STAFF_NOT_FOUND": "Staff member not found, it may have been deleted.",
+    "GROUP_NAME_TAKEN": "A permission group with this name already exists.",
+    "GROUP_IN_USE": "There are still staff in this group. Remove them from the group first.",
+    "GROUP_NOT_FOUND": "Permission group not found, it may have been deleted.",
+    "SLUG_TAKEN": "This address (slug) is used by another category.",
+    "INVALID_SLUG": "The address may only contain lowercase letters, digits and dashes.",
+    "CATEGORY_IN_USE": "This category has news. Move them to another category first.",
+    "CATEGORY_NOT_FOUND": "Category not found, it may have been deleted.",
+    "TURKISH_REQUIRED": "The Turkish text is required.",
+    "DUPLICATE_LANGUAGE": "A language can only be added once.",
+    "NEWS_NOT_FOUND": "News not found, it may have been deleted.",
+    "NEWS_NOT_PUBLISHED": "Only published news can be pinned.",
+    "TOO_MANY_PINNED": "At most 3 news can be pinned."
+  },
+  "confirm": {
+    "title": "Are you sure?",
+    "yes": "Yes, go ahead"
+  },
+  "users": {
+    "search": "Search by name or email",
+    "name": "Full name",
+    "email": "Email",
+    "role": "Role",
+    "joined": "Joined",
+    "roles": {
+      "USER": "Member",
+      "VIP": "VIP"
+    },
+    "confirmDelete": "The account of {name} will be closed."
   }
 }

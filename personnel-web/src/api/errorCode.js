@@ -1,5 +1,25 @@
 // Error codes the API sends that have a translation under "errors" in the i18n files.
-const KNOWN_ERRORS = ['INVALID_CREDENTIALS']
+const KNOWN_ERRORS = [
+  'INVALID_CREDENTIALS',
+  'EMAIL_TAKEN',
+  'PASSWORD_REQUIRED',
+  'CANNOT_DELETE_SELF',
+  'STAFF_NOT_FOUND',
+  'USER_NOT_FOUND',
+  'INVALID_ROLE',
+  'GROUP_NAME_TAKEN',
+  'GROUP_IN_USE',
+  'GROUP_NOT_FOUND',
+  'SLUG_TAKEN',
+  'INVALID_SLUG',
+  'CATEGORY_IN_USE',
+  'CATEGORY_NOT_FOUND',
+  'TURKISH_REQUIRED',
+  'DUPLICATE_LANGUAGE',
+  'NEWS_NOT_FOUND',
+  'NEWS_NOT_PUBLISHED',
+  'TOO_MANY_PINNED',
+]
 
 // Turn an axios error into a code the pages can translate.
 export default function errorCode(error) {
@@ -9,5 +29,8 @@ export default function errorCode(error) {
   if (known) return known
   if (error.response.status === 401) return 'SESSION_EXPIRED'
   if (error.response.status === 403) return 'FORBIDDEN'
+  if (error.response.status === 404) return 'NOT_FOUND'
+  // field validation, the forms check the same rules so this is rare
+  if (error.response.status === 400) return 'INVALID'
   return 'UNKNOWN'
 }

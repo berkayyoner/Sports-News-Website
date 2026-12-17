@@ -53,8 +53,8 @@ function Panel({ user }) {
       <main className="page">
         <Routes>
           <Route path="/" element={<HomePage user={user} sections={sections} />} />
-          {sections.map((s) => (
-            <Route key={s.key} path={s.path} element={<SectionPage section={s} />} />
+          {sections.map(({ key, path, Page }) => (
+            <Route key={key} path={`${path}/*`} element={Page ? <Page /> : <SectionPage section={{ key }} />} />
           ))}
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
