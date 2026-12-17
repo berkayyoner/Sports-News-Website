@@ -105,7 +105,7 @@ export default function UsersPage() {
                       <span className={user.role === 'VIP' ? 'badge badge-red' : 'badge'}>{t(`users.roles.${user.role}`)}</span>
                     )}
                   </td>
-                  <td>{formatDate(user.createdAt)}</td>
+                  <td className="date">{formatDate(user.createdAt)}</td>
                   {can('USERS_DELETE') && (
                     <td className="actions">
                       <button className="icon-btn" onClick={() => askDelete(user)} title={t('common.delete')} aria-label={t('common.delete')}>

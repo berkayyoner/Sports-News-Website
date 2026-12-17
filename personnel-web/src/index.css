@@ -580,6 +580,12 @@ h1 {
   align-items: center;
   gap: 10px;
   font-weight: 600;
+  white-space: nowrap;
+}
+
+.table .date {
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 .badge {
@@ -638,6 +644,127 @@ h1 {
 .btn-danger {
   background: var(--red);
   color: #ffffff;
+}
+
+/* add and edit forms */
+.form-card {
+  max-width: 680px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.form select,
+.form textarea {
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  font: inherit;
+  font-weight: 400;
+  color: inherit;
+  outline: none;
+}
+
+.form select {
+  height: 44px;
+}
+
+.form textarea {
+  min-height: 90px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.form select:focus,
+.form textarea:focus {
+  border-color: var(--text);
+}
+
+.form small {
+  font-weight: 400;
+}
+
+.form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.form legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hint {
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.form .form-actions .btn {
+  margin-top: 0;
+}
+
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.form .check {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.form .check small {
+  margin-left: auto;
+}
+
+.form .check.disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--red);
+}
+
+.perm-table th[scope='row'] {
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.perm-table td {
+  text-align: center;
+}
+
+.perm-summary {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.82rem;
+  line-height: 1.6;
 }
 
 /* confirmation dialog */

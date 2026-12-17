@@ -100,5 +100,45 @@
       "VIP": "VIP"
     },
     "confirmDelete": "The account of {name} will be closed."
+  },
+  "permissions": {
+    "areas": {
+      "NEWS": "News",
+      "CATEGORIES": "Categories",
+      "USERS": "User accounts",
+      "STAFF": "Staff accounts",
+      "GROUPS": "Permission groups"
+    },
+    "actions": {
+      "READ": "Read",
+      "ADD": "Add",
+      "EDIT": "Edit",
+      "DELETE": "Delete"
+    }
+  },
+  "groups": {
+    "add": "New group",
+    "edit": "Edit group",
+    "name": "Group name",
+    "permissions": "Permissions",
+    "none": "No permissions",
+    "onlyOwn": "You can only give permissions you have yourself. Picking add, edit or delete also picks read.",
+    "locked": "You do not have every permission in this group.",
+    "confirmDelete": "The permission group \"{name}\" will be deleted."
+  },
+  "staff": {
+    "add": "New staff member",
+    "edit": "Edit staff member",
+    "groups": "Permission groups",
+    "created": "Added",
+    "password": "Password",
+    "passwordHint": "At least 6 characters.",
+    "passwordKeep": "Leave it empty to keep the current password.",
+    "superUser": "Super user",
+    "superUserHint": "The super user has every permission and is not added to groups.",
+    "noGroups": "There are no permission groups yet.",
+    "permissionCount": "{count} permissions",
+    "locked": "Your permissions are not enough to change this account.",
+    "confirmDelete": "The account of {name} will be closed."
   }
 }

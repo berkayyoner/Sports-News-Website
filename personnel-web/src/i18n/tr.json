@@ -100,5 +100,45 @@
       "VIP": "VIP"
     },
     "confirmDelete": "{name} adlı kullanıcının hesabı kapatılacak."
+  },
+  "permissions": {
+    "areas": {
+      "NEWS": "Haberler",
+      "CATEGORIES": "Kategoriler",
+      "USERS": "Kullanıcı hesapları",
+      "STAFF": "Personel hesapları",
+      "GROUPS": "Yetki grupları"
+    },
+    "actions": {
+      "READ": "Okuma",
+      "ADD": "Ekleme",
+      "EDIT": "Düzenleme",
+      "DELETE": "Silme"
+    }
+  },
+  "groups": {
+    "add": "Yeni grup",
+    "edit": "Grubu düzenle",
+    "name": "Grup adı",
+    "permissions": "Yetkiler",
+    "none": "Yetki yok",
+    "onlyOwn": "Yalnızca kendinde olan yetkileri verebilirsin. Ekleme, düzenleme ya da silme seçilince okuma da seçilir.",
+    "locked": "Bu gruptaki tüm yetkilere sahip değilsin.",
+    "confirmDelete": "\"{name}\" yetki grubu silinecek."
+  },
+  "staff": {
+    "add": "Yeni personel",
+    "edit": "Personeli düzenle",
+    "groups": "Yetki grupları",
+    "created": "Eklenme",
+    "password": "Şifre",
+    "passwordHint": "En az 6 karakter.",
+    "passwordKeep": "Boş bırakırsan şifre değişmez.",
+    "superUser": "Süper kullanıcı",
+    "superUserHint": "Süper kullanıcı tüm yetkilere sahiptir, gruba eklenmez.",
+    "noGroups": "Henüz yetki grubu yok.",
+    "permissionCount": "{count} yetki",
+    "locked": "Bu hesabı değiştirmek için yetkin yetmiyor.",
+    "confirmDelete": "{name} adlı personelin hesabı kapatılacak."
   }
 }
