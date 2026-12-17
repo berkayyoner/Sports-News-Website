@@ -91,5 +91,6 @@ Work is done in small phases. Done so far:
 * `user-web` news pages: homepage with a pinned news slider, category filter and the latest 20 news, news detail page with comments, and a paged search page that also lists all news. News without a photo show the logo instead.
 * Staff API: permission groups with separate read, add, edit and delete permissions, staff accounts, and user accounts (search, VIP role, delete). Permissions are read from the database on every request, so changes apply right away. Staff can only hand out permissions they have themselves.
 * `personnel-web`: staff login, navigation bar, a sidebar that opens and closes and lists only the sections the account may read, light/dark theme, Turkish and English texts.
+* `personnel-web` management screens: news (status filter, Turkish and English texts, pinning and ordering up to three news), categories, user accounts (search, VIP role, delete), staff accounts and permission groups. Buttons follow the permissions of the account, and deleting always asks for confirmation first.
 
-Next: the management screens of the staff panel.
+Next: match calendar, footer and info pages, Docker Compose and the Postman collection.
