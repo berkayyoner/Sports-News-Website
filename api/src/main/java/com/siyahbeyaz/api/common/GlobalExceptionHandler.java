@@ -2,6 +2,7 @@ package com.siyahbeyaz.api.common;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -24,6 +25,13 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError> unauthorized(InvalidCredentialsException e) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                 .body(new ApiError(401, e.getMessage()));
+    }
+
+    // thrown by @PreAuthorize (message "Access Denied") and by the ownership rules in the services
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ApiError> forbidden(AccessDeniedException e) {
+        String code = "Access Denied".equals(e.getMessage()) ? "FORBIDDEN" : e.getMessage();
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(new ApiError(403, code));
     }
 
     @ExceptionHandler(IllegalArgumentException.class)

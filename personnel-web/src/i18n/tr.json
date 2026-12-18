@@ -101,7 +101,9 @@
     "ALBUM_NOT_FOUND": "Albüm bulunamadı.",
     "FILE_EMPTY": "Lütfen bir fotoğraf seç.",
     "FILE_TOO_LARGE": "Fotoğraf en fazla 6 MB olabilir.",
-    "UNSUPPORTED_FILE_TYPE": "Yalnızca JPEG, PNG veya WebP fotoğraf yüklenebilir."
+    "UNSUPPORTED_FILE_TYPE": "Yalnızca JPEG, PNG veya WebP fotoğraf yüklenebilir.",
+    "NOT_YOUR_PERMISSION": "Sahip olmadığın bir yetkiyi veremez ya da böyle bir yetkisi olan kaydı değiştiremezsin.",
+    "SUPER_USER": "Süper kullanıcı hesabını yalnızca bir süper kullanıcı değiştirebilir."
   },
   "confirm": {
     "title": "Emin misin?",

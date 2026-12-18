@@ -24,11 +24,20 @@ const KNOWN_ERRORS = [
   'TEAM_NOT_FOUND',
   'MATCH_NOT_FOUND',
   'SAME_TEAMS',
+  'WRITER_NOT_FOUND',
+  'WRITER_IN_USE',
+  'ALBUM_NOT_FOUND',
+  'FILE_EMPTY',
+  'FILE_TOO_LARGE',
+  'UNSUPPORTED_FILE_TYPE',
+  'NOT_YOUR_PERMISSION',
+  'SUPER_USER',
 ]
 
 // Turn an axios error into a code the pages can translate.
 export default function errorCode(error) {
   if (!error.response) return 'NETWORK'
+  if (error.response.status === 413) return 'FILE_TOO_LARGE'
   const message = error.response.data?.message || ''
   const known = KNOWN_ERRORS.find((code) => message.includes(code))
   if (known) return known

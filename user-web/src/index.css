@@ -1652,3 +1652,8 @@ textarea {
 .contact-list a {
   color: var(--red);
 }
+
+.album-card,
+.writer-card {
+  text-decoration: none;
+}

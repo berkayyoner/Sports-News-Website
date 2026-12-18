@@ -101,7 +101,9 @@
     "ALBUM_NOT_FOUND": "Album not found.",
     "FILE_EMPTY": "Please choose a picture.",
     "FILE_TOO_LARGE": "A picture can be 6 MB at most.",
-    "UNSUPPORTED_FILE_TYPE": "Only JPEG, PNG or WebP pictures can be uploaded."
+    "UNSUPPORTED_FILE_TYPE": "Only JPEG, PNG or WebP pictures can be uploaded.",
+    "NOT_YOUR_PERMISSION": "You cannot hand out a permission you do not have, or change a record that holds one.",
+    "SUPER_USER": "Only a super user can change a super user account."
   },
   "confirm": {
     "title": "Are you sure?",

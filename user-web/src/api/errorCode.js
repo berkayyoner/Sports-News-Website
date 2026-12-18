@@ -12,6 +12,8 @@ const KNOWN_ERRORS = [
   'FILE_EMPTY',
   'FILE_TOO_LARGE',
   'UNSUPPORTED_FILE_TYPE',
+  'ALBUM_NOT_FOUND',
+  'WRITER_NOT_FOUND',
 ]
 
 // Turn an axios error into a code the pages can translate.
