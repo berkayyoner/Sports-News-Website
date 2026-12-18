@@ -3,8 +3,14 @@ spring:
     name: api
   profiles:
     active: local
+  flyway:
+    # one script folder per database, plus the scripts that run the same everywhere
+    locations: classpath:db/migration/{vendor},classpath:db/migration/common
   jpa:
     open-in-view: false
+    hibernate:
+      # the tables come from the migrations, Hibernate only checks them
+      ddl-auto: validate
     properties:
       # load translations of a whole page in a few queries instead of one per row
       hibernate.default_batch_fetch_size: 50
@@ -14,8 +20,8 @@ spring:
         enabled: false
   servlet:
     multipart:
-      max-file-size: 2MB
-      max-request-size: 3MB
+      max-file-size: 6MB
+      max-request-size: 7MB
 
 server:
   port: 8080

@@ -4,8 +4,11 @@ spring:
     username: ${DB_USER}
     password: ${DB_PASSWORD}
   jpa:
-    hibernate:
-      ddl-auto: validate
+    properties:
+      # The migration scripts are written for Oracle 19 style columns (number(1) for booleans).
+      # Pinning the dialect keeps Hibernate on the same types when the server is 21c or 23ai.
+      jakarta.persistence.database-product-name: Oracle
+      jakarta.persistence.database-major-version: 19
   cache:
     type: redis
     redis:

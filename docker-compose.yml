@@ -49,8 +49,6 @@ services:
       DB_SERVICE: FREEPDB1
       DB_USER: ${DB_USER:-siyahbeyaz}
       DB_PASSWORD: ${DB_PASSWORD:-sportsnews1903}
-      # production validates the schema; an empty database needs the tables created once
-      SPRING_JPA_HIBERNATE_DDL_AUTO: ${DDL_AUTO:-update}
       REDIS_HOST: redis
       ELASTICSEARCH_URL: http://elasticsearch:9200
       JWT_SECRET: ${JWT_SECRET:-compose-secret-key-change-me-0123456789abcdef}
