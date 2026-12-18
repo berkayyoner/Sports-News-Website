@@ -193,3 +193,20 @@ export function LinkIcon(props) {
     </Icon>
   )
 }
+
+export function ShirtIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M9 3 4 5.5 2.5 10l3 1.2V21h13v-9.8l3-1.2L20 5.5 15 3a3 3 0 0 1-6 0z" />
+    </Icon>
+  )
+}
+
+export function PinIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" />
+      <circle cx="12" cy="10" r="2.3" />
+    </Icon>
+  )
+}

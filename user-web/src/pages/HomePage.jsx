@@ -5,6 +5,8 @@ import useFetch from '../api/useFetch'
 import useT from '../i18n/useT'
 import NewsCard from '../components/NewsCard'
 import PinnedSlider from '../components/PinnedSlider'
+import NextMatch from '../components/NextMatch'
+import MatchCalendar from '../components/MatchCalendar'
 
 const LATEST_COUNT = 20
 
@@ -27,6 +29,11 @@ export default function HomePage() {
     <>
       <h1 className="visually-hidden">Sadece Beşiktaş</h1>
       {pinned.data?.length > 0 && <PinnedSlider news={pinned.data} />}
+
+      <section className="fixtures" aria-label={t('matches.title')}>
+        <NextMatch />
+        <MatchCalendar />
+      </section>
 
       {categories.data && (
         <div className="category-bar">

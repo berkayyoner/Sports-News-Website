@@ -94,5 +94,13 @@
     "UNSUPPORTED_FILE_TYPE": "Yalnızca JPEG, PNG veya WebP fotoğraf yüklenebilir.",
     "NETWORK": "Sunucuya ulaşılamadı. Biraz sonra tekrar dene.",
     "UNKNOWN": "Bir şeyler ters gitti. Lütfen tekrar dene."
+  },
+  "matches": {
+    "title": "Maç takvimi",
+    "next": "Sıradaki maç",
+    "live": "Şu an oynanıyor",
+    "none": "Takvimde planlanmış maç yok.",
+    "prevMonth": "Önceki ay",
+    "nextMonth": "Sonraki ay"
   }
 }

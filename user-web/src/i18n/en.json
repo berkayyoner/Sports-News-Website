@@ -94,5 +94,13 @@
     "UNSUPPORTED_FILE_TYPE": "Only JPEG, PNG or WebP photos can be uploaded.",
     "NETWORK": "Could not reach the server. Please try again shortly.",
     "UNKNOWN": "Something went wrong. Please try again."
+  },
+  "matches": {
+    "title": "Match calendar",
+    "next": "Next match",
+    "live": "Playing now",
+    "none": "No matches planned yet.",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month"
   }
 }
