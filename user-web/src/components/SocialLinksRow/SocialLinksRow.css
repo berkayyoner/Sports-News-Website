@@ -1,0 +1,35 @@
+/* Phase 139: renamed from the generic .social-links-row/.social-link-round -
+   CRA doesn't scope CSS per-component, and SocialLinksBox.css (the homepage's
+   unrelated "Bizi Takip Edin" box) happened to define the exact same class
+   names with justify-content:center, which silently bled into this
+   component's left-aligned profile layout and pushed its icons ~160px off
+   from the text column above them. */
+.profile-social-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.profile-social-link-round {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  transition: all 0.2s ease;
+}
+
+.profile-social-link-round:hover {
+  border-color: var(--color-accent-red);
+  color: var(--color-accent-red);
+  background-color: rgba(218, 31, 38, 0.08);
+}
+
+.profile-social-link-round-icon {
+  width: 18px;
+  height: 18px;
+}

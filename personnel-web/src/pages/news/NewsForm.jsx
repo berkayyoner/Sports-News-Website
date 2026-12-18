@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { useSelector } from 'react-redux'
-import api from '../../api/client'
+import api, { fileUrl } from '../../api/client'
 import errorCode from '../../api/errorCode'
 import { useLoad } from '../../hooks'
 import useT from '../../i18n/useT'
-import ImageUpload, { Thumb } from '../../components/ImageUpload'
+import ImageUpload from '../../components/ImageUpload/ImageUpload'
+import AddLanguageButtons, { RemoveLanguageButton } from '../../components/AddLanguageButtons/AddLanguageButtons'
 
 const EMPTY_TEXT = { title: '', summary: '', content: '' }
 
@@ -24,6 +25,8 @@ export default function NewsForm() {
   const lang = useSelector((s) => s.settings.lang)
   const [form, setForm] = useState({ categoryId: '', writerId: '', status: 'DRAFT', imageUrl: '', publishedAt: '' })
   const [texts, setTexts] = useState({ tr: EMPTY_TEXT, en: EMPTY_TEXT })
+  // the English text is optional, its box opens with a button
+  const [enOpen, setEnOpen] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState(null)
 
@@ -45,6 +48,7 @@ export default function NewsForm() {
       byLang[x.language] = { title: x.title, summary: x.summary ?? '', content: x.content }
     })
     setTexts(byLang)
+    setEnOpen(Object.values(byLang.en).some((v) => v.trim()))
   }, [existing.data])
 
   function change(e) {
@@ -53,6 +57,11 @@ export default function NewsForm() {
 
   function changeText(language, e) {
     setTexts({ ...texts, [language]: { ...texts[language], [e.target.name]: e.target.value } })
+  }
+
+  function closeEnglish() {
+    setTexts({ ...texts, en: EMPTY_TEXT })
+    setEnOpen(false)
   }
 
   // English is optional, but once something is written there title and text are needed
@@ -77,92 +86,127 @@ export default function NewsForm() {
   }
 
   const loadError = existing.error || categories.error
-  if (existing.loading || (categories.loading && !categories.data)) return <p className="loading">{t('common.loading')}</p>
-  if (loadError) return <p className="form-error" role="alert">{t(`errors.${loadError}`)}</p>
+  if (existing.loading || (categories.loading && !categories.data)) {
+    return (
+      <div className="form-container">
+        <div className="loading">{t('common.loading')}</div>
+      </div>
+    )
+  }
+  if (loadError) {
+    return (
+      <div className="form-container">
+        <div className="error-message">{t(`errors.${loadError}`)}</div>
+      </div>
+    )
+  }
 
   return (
-    <section>
-      <header className="page-head">
+    <div className="form-container">
+      <div className="form-header">
         <h1>{t(id ? 'news.edit' : 'news.add')}</h1>
-      </header>
+      </div>
 
-      <form className="form form-card form-wide" onSubmit={submit}>
-        <div className="form-row">
-          <label>
-            {t('news.category')}
-            <select name="categoryId" value={form.categoryId} onChange={change} required>
+      {error && <div className="error-message">{t(`errors.${error}`)}</div>}
+
+      <form className="news-form" onSubmit={submit}>
+        <div className="translations-section">
+          <h2>{t('news.translations')}</h2>
+          <TextBlock code="tr" value={texts.tr} onChange={(e) => changeText('tr', e)} required />
+          {enOpen && <TextBlock code="en" value={texts.en} onChange={(e) => changeText('en', e)} required={enUsed} onRemove={closeEnglish} />}
+          <AddLanguageButtons optionalLanguages={['en']} active={enOpen ? ['en'] : []} onAdd={() => setEnOpen(true)} />
+        </div>
+
+        <div className="category-section">
+          <h2>{t('news.category')}</h2>
+          <div className="form-group">
+            <label htmlFor="news-category">{t('news.category')} *</label>
+            <select id="news-category" name="categoryId" value={form.categoryId} onChange={change} required>
               <option value="" disabled>{t('news.pickCategory')}</option>
               {categories.data.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
-          </label>
-          <label>
-            {t('news.status')}
-            <select name="status" value={form.status} onChange={change}>
+          </div>
+        </div>
+
+        <div className="category-section">
+          <h2>{t('news.publishing')}</h2>
+          <div className="form-group">
+            <label htmlFor="news-status">{t('news.status')}</label>
+            <select id="news-status" name="status" value={form.status} onChange={change}>
               <option value="DRAFT">{t('news.statuses.DRAFT')}</option>
               <option value="PUBLISHED">{t('news.statuses.PUBLISHED')}</option>
             </select>
-          </label>
+          </div>
+          {form.status === 'PUBLISHED' && (
+            <div className="form-group">
+              <label htmlFor="news-published-at">{t('news.publishedAt')}</label>
+              <input id="news-published-at" type="datetime-local" name="publishedAt" value={form.publishedAt} onChange={change} />
+              <span className="field-hint">{t('news.publishedAtHint')}</span>
+            </div>
+          )}
+          {writers.data?.length > 0 && (
+            <div className="form-group">
+              <label htmlFor="news-writer">{t('writers.label')}</label>
+              <select id="news-writer" name="writerId" value={form.writerId} onChange={change}>
+                <option value="">{t('writers.none')}</option>
+                {writers.data.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
+              </select>
+              <span className="field-hint">{t('writers.hint')}</span>
+            </div>
+          )}
         </div>
-        {form.status === 'PUBLISHED' && (
-          <label>
-            {t('news.publishedAt')}
-            <input type="datetime-local" name="publishedAt" value={form.publishedAt} onChange={change} />
-            <small className="muted">{t('news.publishedAtHint')}</small>
-          </label>
-        )}
-        {writers.data?.length > 0 && (
-          <label>
-            {t('writers.label')}
-            <select name="writerId" value={form.writerId} onChange={change}>
-              <option value="">{t('writers.none')}</option>
-              {writers.data.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
-            </select>
-            <small className="muted">{t('writers.hint')}</small>
-          </label>
-        )}
-        <label>
-          {t('news.imageUrl')}
-          <span className="logo-field">
-            <Thumb url={form.imageUrl} />
-            <input type="text" name="imageUrl" value={form.imageUrl} onChange={change} maxLength={500} placeholder="https://" />
-            <ImageUpload onUploaded={(url) => setForm((f) => ({ ...f, imageUrl: url }))} />
-          </span>
-          <small className="muted">{t('news.imageHint')}</small>
-        </label>
 
-        <TextFields legend={t('news.turkish')} value={texts.tr} onChange={(e) => changeText('tr', e)} required />
-        <TextFields legend={t('news.english')} value={texts.en} onChange={(e) => changeText('en', e)} required={enUsed} />
-
-        {error && <p className="form-error" role="alert">{t(`errors.${error}`)}</p>}
+        <div className="category-section">
+          <h2>{t('news.photo')}</h2>
+          <div className="form-group">
+            <label htmlFor="news-image">{t('news.imageHint')}</label>
+            <div className="image-upload-section">
+              <ImageUpload id="news-image" onUploaded={(url) => setForm((f) => ({ ...f, imageUrl: url }))} />
+              {form.imageUrl && (
+                <div className="image-preview">
+                  <img src={fileUrl(form.imageUrl)} alt="" />
+                  <button type="button" className="btn-secondary" onClick={() => setForm({ ...form, imageUrl: '' })}>
+                    {t('upload.remove')}
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
 
         <div className="form-actions">
-          <Link className="btn btn-ghost" to="/news">{t('common.cancel')}</Link>
-          <button className="btn" type="submit" disabled={saving}>{t('common.save')}</button>
+          <button type="button" className="btn-secondary" onClick={() => navigate('/news')} disabled={saving}>
+            {t('common.cancel')}
+          </button>
+          <button type="submit" className="btn-primary" disabled={saving}>{t('common.save')}</button>
         </div>
       </form>
-    </section>
+    </div>
   )
 }
 
 // title, summary and text of one language
-function TextFields({ legend, value, onChange, required }) {
+function TextBlock({ code, value, onChange, required, onRemove }) {
   const t = useT()
   return (
-    <fieldset className="lang-fields">
-      <legend>{legend}</legend>
-      <label>
-        {t('news.title')}
-        <input name="title" value={value.title} onChange={onChange} required={required} maxLength={200} />
-      </label>
-      <label>
-        {t('news.summary')}
-        <textarea name="summary" value={value.summary} onChange={onChange} maxLength={500} rows={2} />
-      </label>
-      <label>
-        {t('news.content')}
-        <textarea name="content" value={value.content} onChange={onChange} required={required} maxLength={20000} rows={10} />
-        <small className="muted">{t('news.contentHint')}</small>
-      </label>
-    </fieldset>
+    <div className="translation-block">
+      <div className="translation-block-header">
+        <h3>{t(`languages.${code}`)}</h3>
+        {onRemove && <RemoveLanguageButton langCode={code} onRemove={onRemove} />}
+      </div>
+      <div className="form-group">
+        <label htmlFor={`title-${code}`}>{t('news.title')}{required ? ' *' : ''}</label>
+        <input id={`title-${code}`} type="text" name="title" value={value.title} onChange={onChange} required={required} maxLength="200" />
+      </div>
+      <div className="form-group">
+        <label htmlFor={`summary-${code}`}>{t('news.summary')}</label>
+        <textarea id={`summary-${code}`} name="summary" value={value.summary} onChange={onChange} maxLength="500" rows="2" />
+      </div>
+      <div className="form-group">
+        <label htmlFor={`content-${code}`}>{t('news.content')}{required ? ' *' : ''}</label>
+        <textarea id={`content-${code}`} name="content" value={value.content} onChange={onChange} required={required} maxLength="20000" rows="10" />
+        <span className="field-hint">{t('news.contentHint')}</span>
+      </div>
+    </div>
   )
 }

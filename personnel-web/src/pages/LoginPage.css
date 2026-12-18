@@ -1,0 +1,288 @@
+/* ---------- Page: two columns on desktop, stacked on mobile ----------
+   Desktop (>= 900px): 50/50 grid, brand panel left, sign-in panel right.
+   Mobile/tablet (< 900px): brand header band on top, form below. Heights
+   use min-height only (100dvh tracks the on-screen keyboard), never fixed. */
+.login-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+/* Brand panel: stays dark in BOTH color modes (fixed colours, not tokens). */
+.login-brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+  overflow: hidden;
+  background-color: #0a0a0a;
+  color: #ffffff;
+}
+
+/* Subtle red accent: a soft glow in the lower-left and a faint diagonal wash. */
+.login-brand::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 88%, rgba(218, 31, 38, 0.32), transparent 55%),
+    linear-gradient(160deg, transparent 62%, rgba(218, 31, 38, 0.1) 100%);
+}
+
+.login-brand-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 480px;
+  width: 100%;
+}
+
+.login-brand-logo {
+  display: block;
+  width: min(300px, 62%);
+  height: auto;
+  max-width: 100%;
+}
+
+.login-brand-name {
+  margin: 28px 0 0;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.login-brand-subtitle {
+  margin: 10px 0 0;
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.login-brand-rule {
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin-top: 22px;
+  border-radius: 2px;
+  background-color: var(--color-accent-red);
+}
+
+/* Sign-in panel: a plain surface panel, no card, no border, no shadow. */
+.login-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background-color: var(--color-surface);
+}
+
+.login-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 20px 28px 0;
+}
+
+.login-form-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 40px 56px;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 420px;
+}
+
+.login-title {
+  text-align: center;
+  margin: 0 0 30px;
+  font-size: 24px;
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-weight: 500;
+  color: var(--color-text-primary);
+  font-size: 14px;
+}
+
+.form-input {
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-accent-red);
+  box-shadow: 0 0 0 3px rgba(218, 31, 38, 0.1);
+}
+
+.form-input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+/* RULES.md: "email and password texts in login box are unreadable... in
+   dark color mode." The theme's own CSS variables are already correctly
+   themed - the actual cause is the browser's autofill styling, which
+   forces its own background/text colors (typically a light background
+   with dark text) regardless of the page's CSS, once a browser has ever
+   remembered these fields. The long transition-delay is the standard
+   trick to defeat the browser's own !important-equivalent autofill
+   background without a visible flash. */
+.form-input:-webkit-autofill,
+.form-input:-webkit-autofill:hover,
+.form-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-text-primary);
+  caret-color: var(--color-text-primary);
+  -webkit-box-shadow: 0 0 0px 1000px var(--color-background) inset;
+  box-shadow: 0 0 0px 1000px var(--color-background) inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.form-error {
+  font-size: 12px;
+  color: var(--color-accent-red);
+}
+
+.login-button {
+  display: block;
+  width: 100%;
+  padding: 12px 24px;
+  background-color: var(--color-button-bg);
+  color: var(--color-button-text);
+  border: none;
+  border-radius: 18px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.login-button:hover {
+  background-color: var(--color-accent-red);
+  color: white;
+}
+
+.login-button:active {
+  transform: scale(0.98);
+}
+
+.login-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Mobile / tablet (< 900px): single column ---------- */
+@media (max-width: 899px) {
+  .login-page {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Compact brand band: smaller logo, two centred text lines, rounded bottom. */
+  .login-brand {
+    flex: 0 0 auto;
+    padding: 28px 16px 30px;
+    border-radius: 0 0 24px 24px;
+  }
+
+  .login-brand-content {
+    max-width: 100%;
+  }
+
+  .login-brand-logo {
+    width: auto;
+    height: 96px;
+  }
+
+  .login-brand-name {
+    margin-top: 16px;
+    font-size: 1.4rem;
+  }
+
+  .login-brand-subtitle {
+    margin-top: 6px;
+    font-size: 0.85rem;
+  }
+
+  .login-brand-rule {
+    width: 48px;
+    height: 2px;
+    margin-top: 14px;
+  }
+
+  /* The sign-in part uses the normal page background on phones. */
+  .login-main {
+    flex: 1 0 auto;
+    background-color: var(--color-background);
+  }
+
+  .login-toolbar {
+    padding: 14px 16px 0;
+  }
+
+  .login-form-area {
+    align-items: flex-start;
+    padding: 20px 16px 32px;
+  }
+
+  .login-box {
+    max-width: 100%;
+  }
+
+  .login-title {
+    font-size: 20px;
+    margin-bottom: 24px;
+  }
+
+  /* 16px inputs so iOS does not zoom the page when a field is focused. */
+  .form-input {
+    font-size: 16px;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .login-button {
+    min-height: 48px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .login-brand-logo {
+    height: 80px;
+  }
+
+  .login-brand-name {
+    font-size: 1.25rem;
+  }
+}

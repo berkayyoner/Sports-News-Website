@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import api, { fileUrl } from '../../api/client'
 import errorCode from '../../api/errorCode'
 import { useLoad } from '../../hooks'
 import useT from '../../i18n/useT'
-import ImageUpload from '../../components/ImageUpload'
-import { ArrowDownIcon, ArrowUpIcon, TrashIcon } from '../../components/Icons'
+import ImageUpload from '../../components/ImageUpload/ImageUpload'
+
+const MAX_PICTURES = 40
 
 export default function AlbumForm() {
   const t = useT()
@@ -57,53 +58,79 @@ export default function AlbumForm() {
   }
 
   const loadError = existing.error || categories.error
-  if (existing.loading || (categories.loading && !categories.data)) return <p className="loading">{t('common.loading')}</p>
-  if (loadError) return <p className="form-error" role="alert">{t(`errors.${loadError}`)}</p>
+  if (existing.loading || (categories.loading && !categories.data)) {
+    return (
+      <div className="form-container">
+        <div className="loading">{t('common.loading')}</div>
+      </div>
+    )
+  }
+  if (loadError) {
+    return (
+      <div className="form-container">
+        <div className="error-message">{t(`errors.${loadError}`)}</div>
+      </div>
+    )
+  }
 
   return (
-    <section>
-      <header className="page-head"><h1>{t(id ? 'albums.edit' : 'albums.add')}</h1></header>
+    <div className="form-container">
+      <div className="form-header">
+        <h1>{t(id ? 'albums.edit' : 'albums.add')}</h1>
+      </div>
 
-      <form className="form form-card form-wide" onSubmit={submit}>
-        <div className="form-row">
-          <label>
-            {t('albums.title')}
-            <input name="title" value={form.title} onChange={change} required maxLength={120} autoFocus />
-          </label>
-          <label>
-            {t('news.category')}
-            <select name="categoryId" value={form.categoryId} onChange={change} required>
-              <option value="" disabled>{t('news.pickCategory')}</option>
-              {categories.data.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-            </select>
-          </label>
+      {error && <div className="error-message">{t(`errors.${error}`)}</div>}
+
+      <form className="gallery-album-form" onSubmit={submit}>
+        <div className="form-group">
+          <label htmlFor="album-category">{t('news.category')} *</label>
+          <select id="album-category" name="categoryId" value={form.categoryId} onChange={change} required>
+            <option value="" disabled>{t('news.pickCategory')}</option>
+            {categories.data.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </select>
         </div>
 
-        <fieldset className="lang-fields">
-          <legend>{t('albums.pictures')} ({pictures.length}/40)</legend>
-          <ImageUpload multiple label={t('albums.addPictures')} onUploaded={(url) => setPictures((list) => (list.length < 40 ? [...list, url] : list))} />
-          <small className="muted">{t('albums.coverHint')}</small>
-          <ul className="picture-list">
-            {pictures.map((url, i) => (
-              <li key={url}>
-                <img src={fileUrl(url)} alt="" />
-                <span className="actions">
-                  <button type="button" className="icon-btn" disabled={i === 0} onClick={() => move(i, -1)} aria-label={t('news.moveUp')}><ArrowUpIcon size={16} /></button>
-                  <button type="button" className="icon-btn" disabled={i === pictures.length - 1} onClick={() => move(i, 1)} aria-label={t('news.moveDown')}><ArrowDownIcon size={16} /></button>
-                  <button type="button" className="icon-btn" onClick={() => setPictures(pictures.filter((p) => p !== url))} aria-label={t('common.delete')}><TrashIcon size={16} /></button>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </fieldset>
+        <div className="form-group">
+          <label htmlFor="album-title">{t('albums.title')} *</label>
+          <input id="album-title" type="text" name="title" value={form.title} onChange={change} required maxLength="120" />
+        </div>
 
-        {error && <p className="form-error" role="alert">{t(`errors.${error}`)}</p>}
+        <div className="pictures-section">
+          <h2>{t('albums.pictures')} ({pictures.length}/{MAX_PICTURES})</h2>
+          {pictures.map((url, index) => (
+            <div key={url} className="picture-block">
+              <span className="picture-order-label">#{index + 1}</span>
+              <div className="picture-preview">
+                <img src={fileUrl(url)} alt="" />
+              </div>
+              <div className="picture-actions">
+                <button type="button" onClick={() => move(index, -1)} disabled={index === 0}>
+                  {t('news.moveUp')}
+                </button>
+                <button type="button" onClick={() => move(index, 1)} disabled={index === pictures.length - 1}>
+                  {t('news.moveDown')}
+                </button>
+                <button type="button" className="action-btn" onClick={() => setPictures(pictures.filter((p) => p !== url))}>
+                  {t('common.delete')}
+                </button>
+              </div>
+            </div>
+          ))}
+          <ImageUpload
+            multiple
+            disabled={pictures.length >= MAX_PICTURES}
+            onUploaded={(url) => setPictures((list) => (list.length < MAX_PICTURES ? [...list, url] : list))}
+          />
+          <span className="field-hint">{t('albums.coverHint')}</span>
+        </div>
 
         <div className="form-actions">
-          <Link className="btn btn-ghost" to="/albums">{t('common.cancel')}</Link>
-          <button className="btn" type="submit" disabled={saving}>{t('common.save')}</button>
+          <button type="button" className="btn-secondary" onClick={() => navigate('/albums')} disabled={saving}>
+            {t('common.cancel')}
+          </button>
+          <button type="submit" className="btn-primary" disabled={saving}>{t('common.save')}</button>
         </div>
       </form>
-    </section>
+    </div>
   )
 }

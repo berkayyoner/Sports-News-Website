@@ -1,0 +1,172 @@
+/* Layout shared by the five analytics pages. The chart and card styles live in
+   components/Charts/Charts.css. */
+
+.analytics-container {
+  padding: 1.5rem;
+  background-color: transparent;
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.analytics-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.analytics-heading {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.analytics-heading h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.analytics-description {
+  margin: 0.4rem 0 0;
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+}
+
+/* Informational note under the description (for example the visitor privacy note). */
+.analytics-note {
+  max-width: 62ch;
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface, transparent);
+  border-left: 3px solid var(--color-border);
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+/* Active custom window, shown under the description in range mode. */
+.analytics-window {
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-accent-red);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.analytics-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  background-color: #fbe4e6;
+  color: #c5192d;
+  border-radius: 8px;
+  border-left: 4px solid #c5192d;
+}
+
+.analytics-retry {
+  min-height: 36px;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #c5192d;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #c5192d;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.analytics-retry:hover {
+  background-color: #c5192d;
+  color: #ffffff;
+}
+
+.analytics-status {
+  padding: 2rem;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.analytics-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+  transition: opacity 0.2s ease;
+}
+
+.analytics-body.is-refreshing {
+  opacity: 0.55;
+}
+
+.analytics-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+/* One column on phones and tablets; two columns on desktop, where wide panels
+   (time series) span both columns. */
+.analytics-chart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+
+.analytics-chart-grid > .chart-panel {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .analytics-chart-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .analytics-chart-grid > .chart-panel-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1024px) {
+  .analytics-container {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .analytics-container {
+    padding: 0.75rem;
+  }
+
+  .analytics-heading h1 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
+
+  .analytics-header {
+    margin-bottom: 1rem;
+  }
+
+  .analytics-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .analytics-container {
+    padding: 12px;
+  }
+}

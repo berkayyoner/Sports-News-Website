@@ -1,0 +1,69 @@
+/* RULES.md: "Use more rectangle/square shapes with no border radius. Buttons
+   will be as in height of this line." - no vertical padding on the row
+   itself; each link's own vertical padding IS the row's height, so the
+   buttons fill the line exactly rather than floating as pills inside a
+   taller bar. (A fixed row height plus flex-wrap fought each other once 6
+   links stopped fitting on one line at narrower widths, unevenly squeezing
+   individual buttons - letting the content define the height avoids that.) */
+.page-nav {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 0 2rem;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-nav-links {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+.page-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.25rem;
+  border-radius: 0;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.page-nav-link:hover {
+  background-color: var(--color-card-bg);
+}
+
+.page-nav-link.active {
+  background-color: var(--color-accent-red);
+  color: white;
+}
+
+.page-nav-link-icon {
+  padding: 0.65rem 1rem;
+}
+
+.page-nav-icon {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 768px) {
+  .page-nav {
+    padding: 0;
+  }
+
+  .page-nav-link {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.85rem;
+  }
+
+  .page-nav-link-icon {
+    padding: 0.5rem 0.75rem;
+  }
+}

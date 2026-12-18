@@ -1,0 +1,145 @@
+.activity-log-container {
+  padding: 1.5rem;
+  background-color: transparent;
+  color: var(--color-text-primary);
+  min-height: 100vh;
+}
+
+.activity-log-header {
+  margin-bottom: 2rem;
+}
+
+.activity-log-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.activity-log-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.activity-log-header .list-toolbar {
+  margin-bottom: 0;
+}
+
+.activity-log-section {
+  margin-bottom: 3rem;
+}
+
+.activity-log-section h2 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.error-message {
+  padding: 1rem;
+  background-color: #fbe4e6;
+  color: #c5192d;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  border-left: 4px solid #c5192d;
+}
+
+.loading,
+.empty-state {
+  padding: 2rem;
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+}
+
+.activity-log-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1.5rem;
+}
+
+.activity-log-table thead {
+  background-color: var(--color-button-bg);
+  color: var(--color-button-text);
+  font-weight: 600;
+}
+
+.activity-log-table th {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  border-bottom: 2px solid var(--color-border);
+  font-size: 0.85rem;
+}
+
+.activity-log-table td {
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+}
+
+.activity-log-table tbody tr:hover {
+  background-color: rgba(218, 31, 38, 0.05);
+}
+
+.details-cell {
+  max-width: 300px;
+  word-wrap: break-word;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 1024px) {
+  .activity-log-container {
+    padding: 1rem;
+  }
+
+  .activity-log-table {
+    font-size: 0.85rem;
+  }
+
+  .activity-log-table th,
+  .activity-log-table td {
+    padding: 0.7rem 0.5rem;
+  }
+
+  .details-cell {
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .activity-log-container {
+    padding: 0.75rem;
+  }
+
+  .activity-log-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .activity-log-section h2 {
+    font-size: 1.1rem;
+  }
+
+  .activity-log-table {
+    font-size: 0.8rem;
+  }
+
+  .activity-log-table th,
+  .activity-log-table td {
+    padding: 0.6rem 0.4rem;
+  }
+
+  .details-cell {
+    max-width: 120px;
+  }
+}

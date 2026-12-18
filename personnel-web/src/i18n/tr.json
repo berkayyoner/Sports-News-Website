@@ -3,13 +3,20 @@
     "staff": "Personel",
     "theme": "Açık / koyu tema",
     "language": "Dil",
-    "logout": "Çıkış yap"
+    "logout": "Çıkış yap",
+    "toDark": "Koyu temaya geç",
+    "toLight": "Açık temaya geç"
   },
   "sidebar": {
     "title": "Menü",
     "home": "Ana sayfa",
     "open": "Menüyü aç",
-    "close": "Menüyü kapat"
+    "close": "Menüyü kapat",
+    "toggle": "Menüyü aç / kapat",
+    "groups": {
+      "content": "İçerik",
+      "administration": "Yönetim"
+    }
   },
   "sections": {
     "news": "Haberler",
@@ -36,7 +43,10 @@
   "home": {
     "welcome": "Hoş geldin",
     "pick": "Çalışmak istediğin bölümü seç.",
-    "noPermission": "Hesabına henüz yetki verilmemiş. Yöneticinden yetki grubu iste."
+    "noPermission": "Hesabına henüz yetki verilmemiş. Yöneticinden yetki grubu iste.",
+    "greeting": "Merhaba, {name}",
+    "description": "Çalışmak istediğin bölümü soldaki menüden ya da aşağıdan seçebilirsin.",
+    "quickLinks": "Hızlı bağlantılar"
   },
   "common": {
     "loading": "Yükleniyor...",
@@ -62,7 +72,9 @@
     "title": "Personel Girişi",
     "email": "E-posta",
     "password": "Şifre",
-    "login": "Giriş yap"
+    "login": "Giriş yap",
+    "brandSubtitle": "Personel paneli",
+    "loggingIn": "Giriş yapılıyor..."
   },
   "errors": {
     "INVALID_CREDENTIALS": "E-posta veya şifre hatalı.",
@@ -119,7 +131,9 @@
       "USER": "Üye",
       "VIP": "VIP"
     },
-    "confirmDelete": "{name} adlı kullanıcının hesabı kapatılacak."
+    "confirmDelete": "{name} adlı kullanıcının hesabı kapatılacak.",
+    "clickToMakeVip": "VIP yapmak için tıkla",
+    "clickToMakeMember": "Üye yapmak için tıkla"
   },
   "permissions": {
     "areas": {
@@ -163,7 +177,8 @@
     "noGroups": "Henüz yetki grubu yok.",
     "permissionCount": "{count} yetki",
     "locked": "Bu hesabı değiştirmek için yetkin yetmiyor.",
-    "confirmDelete": "{name} adlı personelin hesabı kapatılacak."
+    "confirmDelete": "{name} adlı personelin hesabı kapatılacak.",
+    "newPassword": "Yeni şifre"
   },
   "categories": {
     "add": "Yeni kategori",
@@ -173,7 +188,9 @@
     "enHint": "Boş bırakılırsa İngilizce sitede Türkçe adı görünür.",
     "slug": "Adres (slug)",
     "slugHint": "Küçük harf, rakam ve tire. Türkçe addan otomatik oluşur.",
-    "confirmDelete": "\"{name}\" kategorisi silinecek."
+    "confirmDelete": "\"{name}\" kategorisi silinecek.",
+    "names": "Çeviriler",
+    "name": "Kategori adı"
   },
   "news": {
     "add": "Yeni haber",
@@ -208,7 +225,13 @@
     "confirmDelete": "\"{title}\" haberi silinecek.",
     "imageUpload": "Fotoğraf yükle",
     "publishedAt": "Yayın tarihi",
-    "publishedAtHint": "İsteğe bağlı. Boş bırakılırsa haber ilk yayınlandığı an yayımlanmış sayılır."
+    "publishedAtHint": "İsteğe bağlı. Boş bırakılırsa haber ilk yayınlandığı an yayımlanmış sayılır.",
+    "translations": "Çeviriler",
+    "publishing": "Yayın",
+    "photo": "Fotoğraf",
+    "slot": "Sıra",
+    "yes": "Evet",
+    "no": "Hayır"
   },
   "teams": {
     "add": "Yeni takım",
@@ -216,7 +239,8 @@
     "name": "Takım adı",
     "logoUrl": "Logo adresi",
     "logoHint": "İsteğe bağlı. Kare ya da şeffaf arka planlı bir görsel en iyi sonucu verir.",
-    "confirmDelete": "\"{name}\" takımı silinecek."
+    "confirmDelete": "\"{name}\" takımı silinecek.",
+    "logo": "Logo"
   },
   "matches": {
     "add": "Yeni maç",
@@ -232,7 +256,8 @@
     "competition": "Lig / turnuva",
     "stadium": "Stadyum",
     "needTeams": "Maç eklemek için en az iki takım gerekli.",
-    "confirmDelete": "{home} - {away} maçı takvimden silinecek."
+    "confirmDelete": "{home} - {away} maçı takvimden silinecek.",
+    "show": "Göster"
   },
   "upload": {
     "choose": "Fotoğraf yükle",
@@ -247,7 +272,8 @@
     "confirmDelete": "\"{name}\" yazarı silinecek.",
     "none": "Yazar yok",
     "label": "Yazar",
-    "hint": "İsteğe bağlı. Seçilirse haber o yazarın yazısı olarak gösterilir."
+    "hint": "İsteğe bağlı. Seçilirse haber o yazarın yazısı olarak gösterilir.",
+    "photo": "Fotoğraf"
   },
   "albums": {
     "add": "Yeni albüm",
@@ -258,5 +284,26 @@
     "addPictures": "Fotoğraf ekle",
     "coverHint": "İlk fotoğraf albümün kapağı olur.",
     "confirmDelete": "\"{title}\" albümü silinecek."
+  },
+  "pagination": {
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "pageInfo": "Sayfa {current} / {total}",
+    "noPages": "Sayfa yok"
+  },
+  "languages": {
+    "tr": "Türkçe",
+    "en": "İngilizce",
+    "add": "{language} ekle",
+    "remove": "{language} metnini kaldır"
+  },
+  "search": {
+    "news": "Habere göre ara...",
+    "writers": "Yazara göre ara...",
+    "albums": "Albüme göre ara...",
+    "categories": "Kategoriye göre ara...",
+    "matches": "Takım, lig veya stadyuma göre ara...",
+    "teams": "Takıma göre ara...",
+    "groups": "Gruba göre ara..."
   }
 }

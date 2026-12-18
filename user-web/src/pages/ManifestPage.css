@@ -1,0 +1,37 @@
+.manifest-page {
+  padding: 2rem;
+  min-height: calc(100vh - 220px);
+}
+
+.manifest-salutation {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.manifest-closing-line {
+  font-weight: 700;
+  text-align: center;
+  font-size: 1.15rem;
+  margin-top: 0.5rem !important;
+}
+
+.manifest-signature {
+  font-weight: 700;
+  text-align: center;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  color: var(--color-accent-red);
+}
+
+@media (max-width: 768px) {
+  .manifest-page {
+    padding: 1.5rem;
+    min-height: calc(100vh - 250px);
+  }
+}
+
+@media (max-width: 576px) {
+  .manifest-page {
+    padding: 1rem;
+  }
+}

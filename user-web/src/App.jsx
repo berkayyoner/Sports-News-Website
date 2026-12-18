@@ -2,9 +2,9 @@ import { useEffect } from 'react'
 import { Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { loadMe } from './store/authSlice'
-import NavBar from './components/NavBar'
-import SubNav from './components/SubNav'
-import Footer from './components/Footer'
+import NavBar from './components/NavBar/NavBar'
+import PageNavBar from './components/PageNavBar'
+import Footer from './components/Footer/Footer'
 import HomePage from './pages/HomePage'
 import NewsPage from './pages/NewsPage'
 import SearchPage from './pages/SearchPage'
@@ -20,6 +20,7 @@ import WritersPage from './pages/WritersPage'
 import WriterPage from './pages/WriterPage'
 import ContactPage from './pages/ContactPage'
 import NotFoundPage from './pages/NotFoundPage'
+import './App.css'
 
 export default function App() {
   const dispatch = useDispatch()
@@ -39,10 +40,12 @@ export default function App() {
   }, [pathname, navigationType])
 
   return (
-    <>
-      <NavBar />
-      <SubNav />
-      <main className="page">
+    <div className="App">
+      <div className="app-header">
+        <NavBar />
+        <PageNavBar />
+      </div>
+      <main className="app-main">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/news/:id" element={<NewsPage />} />
@@ -64,6 +67,6 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
-    </>
+    </div>
   )
 }

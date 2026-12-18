@@ -1,0 +1,162 @@
+.rich-text-editor {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--editor-bg);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--toolbar-bg);
+}
+
+.toolbar-group {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.toolbar-btn {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-color);
+  background: var(--button-bg);
+  color: var(--text-color);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+}
+
+.toolbar-btn:hover {
+  background: var(--button-hover-bg);
+  border-color: var(--border-hover-color);
+}
+
+.toolbar-btn.active {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.toolbar-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.toolbar-btn-label {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-color);
+  background: var(--button-bg);
+  color: var(--text-color);
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.toolbar-color-input {
+  width: 40px;
+  height: 36px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.toolbar-select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-color);
+  background: var(--button-bg);
+  color: var(--text-color);
+  border-radius: 4px;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.toolbar-select:hover {
+  background: var(--button-hover-bg);
+  border-color: var(--border-hover-color);
+}
+
+/* Toolbar icon buttons (SVG from Icons/EditorIcons.js) */
+.toolbar-btn svg {
+  display: block;
+  margin: 0 auto;
+}
+
+.editor-content {
+  padding: 1rem;
+  min-height: 200px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* RULES.md Phase 85: "writing news paragraph box is so simple and bad" - the
+   ":global(...)" wrapper below was never valid CSS in a plain (non-CSS-Module)
+   stylesheet like this one (CRA only processes that syntax for *.module.css
+   files); a selector with an unsupported pseudo-class is dropped by the
+   browser entirely, so none of these ProseMirror content rules - including
+   the ones for the new heading/list/blockquote/alignment toolbar buttons
+   below - were ever actually applying. Removed. */
+.editor-content .ProseMirror {
+  outline: none;
+  color: var(--text-color);
+  /* RULES.md: "paragraph box is bigger but text box is just a single line -
+     harder to click and see the limit." .editor-content's own 200px
+     min-height only sized the padded WRAPPER; this actual clickable/editable
+     element had no min-height of its own and collapsed to a single line
+     (~24px), leaving ~170px of dead space below it that looks like part of
+     the text box but isn't focusable. Match the wrapper's min-height minus
+     its own padding so the whole visual box is genuinely clickable. */
+  min-height: calc(200px - 2rem);
+}
+
+.editor-content .ProseMirror p {
+  margin: 0.5rem 0;
+}
+
+.editor-content .ProseMirror a {
+  color: var(--primary-color);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.editor-content .ProseMirror h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 1rem 0 0.5rem 0;
+}
+
+.editor-content .ProseMirror h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0.85rem 0 0.4rem 0;
+}
+
+.editor-content .ProseMirror ul,
+.editor-content .ProseMirror ol {
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.editor-content .ProseMirror blockquote {
+  margin: 0.75rem 0;
+  padding: 0.5rem 1rem;
+  border-left: 4px solid var(--primary-color);
+  color: var(--text-color);
+  opacity: 0.85;
+  font-style: italic;
+}
+
+.editor-content .ProseMirror u {
+  text-decoration: underline;
+}
+
+.editor-content .ProseMirror s {
+  text-decoration: line-through;
+}
+

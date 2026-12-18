@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
-import api from '../../api/client'
+import { useNavigate, useParams } from 'react-router-dom'
+import api, { fileUrl } from '../../api/client'
 import errorCode from '../../api/errorCode'
 import { useLoad } from '../../hooks'
 import useT from '../../i18n/useT'
-import Avatar from '../../components/Avatar'
-import ImageUpload from '../../components/ImageUpload'
+import ImageUpload from '../../components/ImageUpload/ImageUpload'
 
 export default function WriterForm() {
   const t = useT()
@@ -43,37 +42,63 @@ export default function WriterForm() {
     }
   }
 
-  if (existing.loading) return <p className="loading">{t('common.loading')}</p>
-  if (existing.error) return <p className="form-error" role="alert">{t(`errors.${existing.error}`)}</p>
+  if (existing.loading) {
+    return (
+      <div className="form-container">
+        <div className="loading">{t('common.loading')}</div>
+      </div>
+    )
+  }
+
+  if (existing.error) {
+    return (
+      <div className="form-container">
+        <div className="error-message">{t(`errors.${existing.error}`)}</div>
+      </div>
+    )
+  }
 
   return (
-    <section>
-      <header className="page-head"><h1>{t(id ? 'writers.edit' : 'writers.add')}</h1></header>
+    <div className="form-container">
+      <div className="form-header">
+        <h1>{t(id ? 'writers.edit' : 'writers.add')}</h1>
+      </div>
 
-      <form className="form form-card" onSubmit={submit}>
-        <label>
-          {t('writers.name')}
-          <input name="name" value={form.name} onChange={change} required maxLength={100} autoFocus />
-        </label>
-        <label>
-          {t('writers.bio')}
-          <textarea name="bio" value={form.bio} onChange={change} maxLength={500} rows={3} />
-        </label>
-        <div className="logo-field">
-          <Avatar name={form.name || '?'} photoUrl={form.photoUrl} size={56} />
-          <ImageUpload onUploaded={(url) => setForm((f) => ({ ...f, photoUrl: url }))} />
-          {form.photoUrl && (
-            <button type="button" className="btn btn-ghost" onClick={() => setForm({ ...form, photoUrl: '' })}>{t('upload.remove')}</button>
-          )}
+      {error && <div className="error-message">{t(`errors.${error}`)}</div>}
+
+      <form className="team-form" onSubmit={submit}>
+        <div className="form-group">
+          <label htmlFor="writer-name">{t('writers.name')} *</label>
+          <input id="writer-name" type="text" name="name" value={form.name} onChange={change} maxLength="100" required />
         </div>
 
-        {error && <p className="form-error" role="alert">{t(`errors.${error}`)}</p>}
+        <div className="form-group">
+          <label htmlFor="writer-bio">{t('writers.bio')}</label>
+          <textarea id="writer-bio" name="bio" value={form.bio} onChange={change} maxLength="500" rows="3" />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="writer-photo">{t('writers.photo')}</label>
+          <div className="logo-upload-section">
+            <ImageUpload id="writer-photo" onUploaded={(url) => setForm((f) => ({ ...f, photoUrl: url }))} />
+            {form.photoUrl && (
+              <div className="logo-preview">
+                <img src={fileUrl(form.photoUrl)} alt="" />
+                <button type="button" className="btn-secondary" onClick={() => setForm({ ...form, photoUrl: '' })}>
+                  {t('upload.remove')}
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
 
         <div className="form-actions">
-          <Link className="btn btn-ghost" to="/writers">{t('common.cancel')}</Link>
-          <button className="btn" type="submit" disabled={saving}>{t('common.save')}</button>
+          <button type="button" className="btn-secondary" onClick={() => navigate('/writers')} disabled={saving}>
+            {t('common.cancel')}
+          </button>
+          <button type="submit" className="btn-primary" disabled={saving}>{t('common.save')}</button>
         </div>
       </form>
-    </section>
+    </div>
   )
 }

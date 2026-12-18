@@ -37,3 +37,16 @@ export function useFormatDate() {
       ? new Date(iso).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' })
       : '-'
 }
+
+// text of a search box that is passed on once typing pauses, e.g. to put it in the address
+export function useSearchText(current, onSearch) {
+  const [text, setText] = useState(current)
+
+  useEffect(() => {
+    if (text.trim() === current) return
+    const timer = setTimeout(() => onSearch(text.trim()), 350)
+    return () => clearTimeout(timer)
+  }, [text])
+
+  return [text, setText]
+}

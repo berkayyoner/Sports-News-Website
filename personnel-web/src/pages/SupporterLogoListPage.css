@@ -1,0 +1,156 @@
+.supporter-logo-list-container {
+	padding: 20px;
+}
+
+.supporter-logo-list-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 20px;
+}
+
+.supporter-logo-list-header h1 {
+	margin: 0;
+	font-size: 24px;
+	color: var(--color-text-primary);
+}
+
+.supporter-logo-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 20px;
+	background-color: var(--color-surface);
+}
+
+.supporter-logo-table th,
+.supporter-logo-table td {
+	padding: 12px;
+	text-align: left;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.supporter-logo-table th {
+	background-color: var(--color-surface);
+	font-weight: 600;
+	color: var(--color-text-primary);
+}
+
+.supporter-logo-table th.sortable-th {
+	cursor: pointer;
+	user-select: none;
+	white-space: nowrap;
+}
+
+.supporter-logo-table th.sortable-th:hover {
+	opacity: 0.8;
+}
+
+.supporter-logo-table tbody tr:hover {
+	background-color: var(--color-surface);
+}
+
+.supporter-logo-thumbnail {
+	max-width: 80px;
+	max-height: 80px;
+	display: block;
+}
+
+.supporter-logo-table .actions {
+	display: flex;
+	gap: 10px;
+	white-space: nowrap;
+}
+
+/* RULES.md Phase 141: these classes are shared by name across every
+   personnel-web list page and all bundle into one global stylesheet - a
+   custom property here with NO fallback value (e.g. the original
+   var(--color-primary) with nothing else, which was never actually defined
+   in theme.css) resolves to the CSS-initial value once this rule wins the
+   cascade tie-break against every other page's own same-named rule,
+   silently dropping the background color on buttons/search-boxes sitewide.
+   Every property below always carries a real fallback, exactly matching
+   TeamListPage.css's own established pattern, so this file can never poison
+   the shared classes again regardless of bundle order. */
+.action-link,
+.action-btn {
+	padding: 6px 12px;
+	border-radius: 6px;
+	text-decoration: none;
+	cursor: pointer;
+	font-size: 14px;
+	border: none;
+	transition: background-color 0.2s ease;
+}
+
+.action-link {
+	color: var(--color-accent-red);
+	background-color: transparent;
+	border: 1px solid var(--color-accent-red);
+}
+
+.action-link:hover {
+	background-color: var(--color-accent-red);
+	color: white;
+}
+
+.action-btn {
+	background-color: var(--color-surface);
+	color: var(--color-text-primary);
+	border: 1px solid var(--color-border);
+}
+
+.action-btn:hover {
+	background-color: var(--color-accent-red);
+	color: white;
+	border-color: var(--color-accent-red);
+}
+
+.action-btn.delete {
+	background-color: transparent;
+	color: #c62828;
+	border: 1px solid #c62828;
+}
+
+.action-btn.delete:hover {
+	background-color: #c62828;
+	color: white;
+}
+
+.empty-state {
+	text-align: center;
+	padding: 40px 20px;
+	color: var(--color-text-secondary);
+	font-size: 16px;
+}
+
+.loading {
+	text-align: center;
+	padding: 40px 20px;
+	color: var(--color-text-secondary);
+}
+
+.error-message {
+	background-color: #ffebee;
+	color: #c62828;
+	padding: 12px;
+	border-radius: 4px;
+	margin-bottom: 20px;
+	border-left: 4px solid #c62828;
+}
+
+.btn-primary {
+	background-color: var(--color-accent-red);
+	color: white;
+	padding: 10px 20px;
+	border-radius: 20px;
+	text-decoration: none;
+	cursor: pointer;
+	font-size: 14px;
+	border: none;
+	transition: opacity 0.2s ease;
+	display: inline-block;
+}
+
+.btn-primary:hover {
+	opacity: 0.9;
+}

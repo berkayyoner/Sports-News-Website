@@ -1,0 +1,323 @@
+.news-review-container {
+  padding: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.news-review-header {
+  margin-bottom: 2rem;
+}
+
+.news-review-header h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.error-message {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background-color: #ffebee;
+  color: #c62828;
+  border-left: 4px solid #c62828;
+  border-radius: 4px;
+}
+
+.loading {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  background-color: var(--bg-secondary);
+  border-radius: 8px;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.review-card {
+  background-color: var(--table-bg);
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 1.25rem 1.5rem;
+}
+
+.review-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.review-card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0 0 0.35rem 0;
+  color: var(--text-primary);
+}
+
+.review-card-meta {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.review-card-category {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.review-expand-btn {
+  flex-shrink: 0;
+  padding: 0.45rem 0.9rem;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.review-expand-btn:hover {
+  background-color: var(--bg-secondary);
+}
+
+.review-card-body {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.review-article-translations {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.review-translation {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  font-size: 0.85rem;
+}
+
+.review-translation-locale {
+  font-weight: 700;
+  color: var(--primary-color);
+  font-size: 0.7rem;
+}
+
+/* Article-style rendering, matching user-web's NewsDetailPage layout exactly
+   (RULES.md: "Reviewer should be able to see the page just like user web new
+   page for visual understanding") so a reviewer sees precisely what the
+   article will look like once approved and published. */
+.review-article {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.review-article-header {
+  margin-bottom: 1.5rem;
+}
+
+.review-article-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  color: var(--text-primary);
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.review-article-date {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.review-article-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.review-article-paragraph {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.review-article-paragraph-odd {
+  grid-template-columns: 1fr 300px;
+}
+
+.review-article-paragraph-odd .review-article-paragraph-image {
+  order: 2;
+}
+
+.review-article-paragraph-odd .review-article-paragraph-text {
+  order: 1;
+}
+
+.review-article-paragraph-even {
+  grid-template-columns: 300px 1fr;
+}
+
+.review-article-paragraph-even .review-article-paragraph-image {
+  order: 1;
+}
+
+.review-article-paragraph-even .review-article-paragraph-text {
+  order: 2;
+}
+
+.review-article-paragraph-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.review-article-paragraph-text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.review-article-paragraph-text p {
+  margin: 0 0 0.75rem 0;
+}
+
+.review-article-paragraph-text p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .review-article-paragraph-odd,
+  .review-article-paragraph-even {
+    grid-template-columns: 1fr;
+  }
+
+  .review-article-paragraph-odd .review-article-paragraph-image,
+  .review-article-paragraph-odd .review-article-paragraph-text,
+  .review-article-paragraph-even .review-article-paragraph-image,
+  .review-article-paragraph-even .review-article-paragraph-text {
+    order: 0;
+  }
+
+  .review-article-paragraph-image {
+    height: 180px;
+  }
+}
+
+.review-card-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.review-btn {
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.review-btn-approve {
+  background-color: #1e7e34;
+  color: white;
+}
+
+.review-btn-approve:hover {
+  opacity: 0.85;
+}
+
+.review-btn-deny {
+  background-color: #c62828;
+  color: white;
+}
+
+.review-btn-deny:hover {
+  opacity: 0.85;
+}
+
+
+.review-revision-badge {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 12px;
+  border: 1px solid var(--primary-color);
+  background-color: var(--bg-secondary);
+  color: var(--primary-color);
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.review-revision-note {
+  margin: 1rem 0 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.review-revision-note + .review-card-actions {
+  margin-top: 0.6rem;
+}
+
+.review-live-version {
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-color);
+}
+
+.review-live-version > summary {
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.review-live-version[open] > summary {
+  color: var(--text-primary);
+}
+
+/* Mobile: the two-column article paragraph layouts collapse to one column. */
+@media (max-width: 768px) {
+  .review-article-paragraph,
+  .review-article-paragraph-odd,
+  .review-article-paragraph-even {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .review-article-paragraph-image {
+    height: 200px;
+  }
+}

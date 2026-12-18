@@ -3,10 +3,9 @@ import { Link, Route, Routes, useSearchParams } from 'react-router-dom'
 import api from '../../api/client'
 import { useCan, useFormatDate, useLoad } from '../../hooks'
 import useT from '../../i18n/useT'
-import ConfirmDialog from '../../components/ConfirmDialog'
-import Pager from '../../components/Pager'
-import TeamLogo from '../../components/TeamLogo'
-import { EditIcon, PlusIcon, TrashIcon } from '../../components/Icons'
+import ConfirmDialog from '../../components/ConfirmDialog/ConfirmDialog'
+import Pagination from '../../components/Pagination/Pagination'
+import SearchBar from '../../components/SearchBar/SearchBar'
 import MatchForm from './MatchForm'
 
 const PAGE_SIZE = 20
@@ -29,6 +28,7 @@ function MatchList() {
   const past = params.get('past') === 'true'
   const page = Number(params.get('page')) || 0
   const [confirm, setConfirm] = useState(null)
+  const [searchTerm, setSearchTerm] = useState('')
   const showActions = can('MATCHES_EDIT') || can('MATCHES_DELETE')
 
   const list = useLoad(
@@ -55,66 +55,73 @@ function MatchList() {
     })
   }
 
-  return (
-    <section>
-      <header className="page-head">
-        <h1>{t('sections.matches')}</h1>
-        {list.data && <span className="muted">{t('common.total').replace('{count}', list.data.totalItems)}</span>}
-        {can('MATCHES_ADD') && (
-          <Link className="btn" to="new"><PlusIcon size={18} />{t('matches.add')}</Link>
-        )}
-      </header>
+  const term = searchTerm.toLowerCase()
+  const matches = (list.data?.items ?? []).filter((m) =>
+    [m.homeTeam.name, m.awayTeam.name, m.competition, m.stadium].some((text) => text?.toLowerCase().includes(term)),
+  )
 
-      <div className="tabs" role="tablist">
-        {[false, true].map((p) => (
-          <button key={String(p)} role="tab" aria-selected={past === p} className={past === p ? 'active' : ''} onClick={() => go({ past: p })}>
-            {t(p ? 'matches.past' : 'matches.upcoming')}
-          </button>
-        ))}
+  return (
+    <div className="calendar-list-container">
+      <div className="calendar-list-header">
+        <h1>{t('sections.matches')}</h1>
+        {can('MATCHES_ADD') && (
+          <Link to="/matches/new" className="btn-primary">{t('matches.add')}</Link>
+        )}
       </div>
 
-      {list.loading && !list.data && <p className="loading">{t('common.loading')}</p>}
-      {list.error && <p className="form-error" role="alert">{t(`errors.${list.error}`)}</p>}
-      {list.data && list.data.items.length === 0 && <p className="empty">{t('common.empty')}</p>}
+      <div className="join-forms-toolbar">
+        <label className="join-forms-filter" htmlFor="match-period">
+          <span>{t('matches.show')}</span>
+          <select
+            id="match-period"
+            className="join-forms-select"
+            value={String(past)}
+            onChange={(e) => go({ past: e.target.value === 'true' })}
+          >
+            <option value="false">{t('matches.upcoming')}</option>
+            <option value="true">{t('matches.past')}</option>
+          </select>
+        </label>
 
-      {list.data && list.data.items.length > 0 && (
-        <div className="table-wrap">
-          <table className="table">
+        <div className="join-forms-actions">
+          <div className="join-forms-search">
+            <SearchBar value={searchTerm} onChange={setSearchTerm} placeholder={t('search.matches')} />
+          </div>
+        </div>
+      </div>
+
+      {list.error && <div className="error-message">{t(`errors.${list.error}`)}</div>}
+
+      {list.loading && !list.data ? (
+        <div className="loading">{t('common.loading')}</div>
+      ) : matches.length === 0 ? (
+        <div className="empty-state">{t('common.empty')}</div>
+      ) : (
+        <>
+          <table className="calendar-table">
             <thead>
               <tr>
                 <th>{t('matches.kickoff')}</th>
                 <th>{t('matches.teams')}</th>
                 <th>{t('matches.competition')}</th>
                 <th>{t('matches.stadium')}</th>
-                {showActions && <th aria-label={t('common.actions')} />}
+                {showActions && <th>{t('common.actions')}</th>}
               </tr>
             </thead>
             <tbody>
-              {list.data.items.map((match) => (
+              {matches.map((match) => (
                 <tr key={match.id}>
-                  <td className="date">{formatDate(match.kickoff)}</td>
-                  <td>
-                    <span className="team-cell">
-                      <TeamLogo team={match.homeTeam} size={24} />
-                      <strong>{match.homeTeam.name}</strong>
-                      <span className="muted">-</span>
-                      <strong>{match.awayTeam.name}</strong>
-                      <TeamLogo team={match.awayTeam} size={24} />
-                    </span>
-                  </td>
+                  <td>{formatDate(match.kickoff)}</td>
+                  <td>{match.homeTeam.name} - {match.awayTeam.name}</td>
                   <td>{match.competition}</td>
-                  <td>{match.stadium ?? <span className="muted">-</span>}</td>
+                  <td>{match.stadium || '-'}</td>
                   {showActions && (
                     <td className="actions">
                       {can('MATCHES_EDIT') && (
-                        <Link className="icon-btn" to={String(match.id)} title={t('common.edit')} aria-label={t('common.edit')}>
-                          <EditIcon size={18} />
-                        </Link>
+                        <Link to={`/matches/${match.id}`} className="action-link">{t('common.edit')}</Link>
                       )}
                       {can('MATCHES_DELETE') && (
-                        <button className="icon-btn" onClick={() => askDelete(match)} title={t('common.delete')} aria-label={t('common.delete')}>
-                          <TrashIcon size={18} />
-                        </button>
+                        <button className="action-btn delete" onClick={() => askDelete(match)}>{t('common.delete')}</button>
                       )}
                     </td>
                   )}
@@ -122,11 +129,11 @@ function MatchList() {
               ))}
             </tbody>
           </table>
-        </div>
+          <Pagination page={list.data.page} totalPages={list.data.totalPages} onPageChange={(p) => go({ past, page: p })} />
+        </>
       )}
 
-      {list.data && <Pager page={list.data.page} totalPages={list.data.totalPages} onChange={(p) => go({ past, page: p })} />}
       <ConfirmDialog request={confirm} onClose={() => setConfirm(null)} />
-    </section>
+    </div>
   )
 }

@@ -2,13 +2,11 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import api from '../api/client'
 import errorCode from '../api/errorCode'
-import { useCan, useFormatDate, useLoad } from '../hooks'
+import { useCan, useFormatDate, useLoad, useSearchText } from '../hooks'
 import useT from '../i18n/useT'
-import Avatar from '../components/Avatar'
-import ConfirmDialog from '../components/ConfirmDialog'
-import Pager from '../components/Pager'
-import SearchForm from '../components/SearchForm'
-import { TrashIcon } from '../components/Icons'
+import ConfirmDialog from '../components/ConfirmDialog/ConfirmDialog'
+import Pagination from '../components/Pagination/Pagination'
+import SearchBar from '../components/SearchBar/SearchBar'
 
 const PAGE_SIZE = 20
 
@@ -35,6 +33,8 @@ export default function UsersPage() {
     setParams(p)
   }
 
+  const [searchText, setSearchText] = useSearchText(q, (text) => go({ q: text }))
+
   async function changeRole(user, role) {
     setRowError(null)
     try {
@@ -55,73 +55,70 @@ export default function UsersPage() {
     })
   }
 
+  const canEdit = can('USERS_EDIT')
+  const canDelete = can('USERS_DELETE')
+
   return (
-    <section>
-      <header className="page-head">
+    <div className="users-list-container">
+      <div className="users-list-header">
         <h1>{t('sections.users')}</h1>
-        {data && <span className="muted">{t('common.total').replace('{count}', data.totalItems)}</span>}
-      </header>
+      </div>
+      <div className="list-toolbar">
+        <SearchBar value={searchText} onChange={setSearchText} placeholder={t('users.search')} />
+      </div>
 
-      <SearchForm key={q} value={q} onSearch={(text) => go({ q: text })} placeholder={t('users.search')} />
+      {rowError && <div className="error-message">{t(`errors.${rowError}`)}</div>}
+      {error && <div className="error-message">{t(`errors.${error}`)}</div>}
 
-      {rowError && <p className="form-error" role="alert">{t(`errors.${rowError}`)}</p>}
-      {loading && !data && <p className="loading">{t('common.loading')}</p>}
-      {error && <p className="form-error" role="alert">{t(`errors.${error}`)}</p>}
-
-      {data && data.items.length === 0 && <p className="empty">{t('common.empty')}</p>}
-      {data && data.items.length > 0 && (
-        <div className="table-wrap">
-          <table className="table">
+      {loading && !data ? (
+        <div className="loading">{t('common.loading')}</div>
+      ) : !data || data.items.length === 0 ? (
+        <div className="empty-state">{t('common.empty')}</div>
+      ) : (
+        <>
+          <table className="users-table">
             <thead>
               <tr>
-                <th>{t('users.name')}</th>
                 <th>{t('users.email')}</th>
+                <th>{t('users.name')}</th>
                 <th>{t('users.role')}</th>
                 <th>{t('users.joined')}</th>
-                {can('USERS_DELETE') && <th aria-label={t('common.actions')} />}
+                {canDelete && <th>{t('common.actions')}</th>}
               </tr>
             </thead>
             <tbody>
               {data.items.map((user) => (
                 <tr key={user.id}>
-                  <td>
-                    <span className="person">
-                      <Avatar name={user.fullName} photoUrl={user.photoUrl} size={30} />
-                      {user.fullName}
-                    </span>
-                  </td>
                   <td>{user.email}</td>
+                  <td>{user.fullName || '-'}</td>
                   <td>
-                    {can('USERS_EDIT') ? (
-                      <select
-                        value={user.role}
-                        onChange={(e) => changeRole(user, e.target.value)}
-                        aria-label={t('users.role')}
+                    {canEdit ? (
+                      <button
+                        className={`tier-toggle ${user.role === 'VIP' ? 'vip' : 'standard'}`}
+                        onClick={() => changeRole(user, user.role === 'VIP' ? 'USER' : 'VIP')}
+                        title={t(user.role === 'VIP' ? 'users.clickToMakeMember' : 'users.clickToMakeVip')}
                       >
-                        <option value="USER">{t('users.roles.USER')}</option>
-                        <option value="VIP">{t('users.roles.VIP')}</option>
-                      </select>
+                        {t(`users.roles.${user.role}`)}
+                      </button>
                     ) : (
-                      <span className={user.role === 'VIP' ? 'badge badge-red' : 'badge'}>{t(`users.roles.${user.role}`)}</span>
+                      <span>{t(`users.roles.${user.role}`)}</span>
                     )}
                   </td>
-                  <td className="date">{formatDate(user.createdAt)}</td>
-                  {can('USERS_DELETE') && (
+                  <td>{formatDate(user.createdAt)}</td>
+                  {canDelete && (
                     <td className="actions">
-                      <button className="icon-btn" onClick={() => askDelete(user)} title={t('common.delete')} aria-label={t('common.delete')}>
-                        <TrashIcon size={18} />
-                      </button>
+                      <button className="action-btn delete" onClick={() => askDelete(user)}>{t('common.delete')}</button>
                     </td>
                   )}
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
+          <Pagination page={data.page} totalPages={data.totalPages} onPageChange={(p) => go({ q, page: p })} />
+        </>
       )}
 
-      {data && <Pager page={data.page} totalPages={data.totalPages} onChange={(p) => go({ q, page: p })} />}
       <ConfirmDialog request={confirm} onClose={() => setConfirm(null)} />
-    </section>
+    </div>
   )
 }

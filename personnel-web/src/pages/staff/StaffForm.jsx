@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import api from '../../api/client'
 import errorCode from '../../api/errorCode'
@@ -59,74 +59,89 @@ export default function StaffForm() {
   }
 
   const loadError = existing.error || groups.error
-  if (existing.loading || groups.loading) return <p className="loading">{t('common.loading')}</p>
-  if (loadError) return <p className="form-error" role="alert">{t(`errors.${loadError}`)}</p>
+  if (existing.loading || groups.loading) {
+    return (
+      <div className="form-container">
+        <div className="loading">{t('common.loading')}</div>
+      </div>
+    )
+  }
+  if (loadError) {
+    return (
+      <div className="form-container">
+        <div className="error-message">{t(`errors.${loadError}`)}</div>
+      </div>
+    )
+  }
 
   return (
-    <section>
-      <header className="page-head">
+    <div className="form-container">
+      <div className="form-header">
         <h1>{t(id ? 'staff.edit' : 'staff.add')}</h1>
-      </header>
+      </div>
 
-      <form className="form form-card" onSubmit={submit}>
-        <label>
-          {t('users.name')}
-          <input name="fullName" value={form.fullName} onChange={change} required maxLength={100} autoFocus />
-        </label>
-        <label>
-          {t('users.email')}
-          <input type="email" name="email" value={form.email} onChange={change} required maxLength={200} autoComplete="off" />
-        </label>
-        <label>
-          {t('staff.password')}
+      {error && <div className="error-message">{t(`errors.${error}`)}</div>}
+
+      <form className="personnel-form" onSubmit={submit}>
+        <div className="form-group">
+          <label htmlFor="fullName">{t('users.name')} *</label>
+          <input id="fullName" type="text" name="fullName" value={form.fullName} onChange={change} required maxLength="100" />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="email">{t('users.email')} *</label>
+          <input id="email" type="email" name="email" value={form.email} onChange={change} required maxLength="200" autoComplete="off" />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="password">{t(id ? 'staff.newPassword' : 'staff.password')}{id ? '' : ' *'}</label>
           <input
+            id="password"
             type="password"
             name="password"
             value={form.password}
             onChange={change}
             required={!id}
-            minLength={6}
-            maxLength={100}
+            minLength="6"
+            maxLength="100"
             autoComplete="new-password"
           />
-          <small className="muted">{t(id ? 'staff.passwordKeep' : 'staff.passwordHint')}</small>
-        </label>
+          <span className="field-hint">{t(id ? 'staff.passwordKeep' : 'staff.passwordHint')}</span>
+        </div>
 
-        {existing.data?.superUser ? (
-          <p className="muted">{t('staff.superUserHint')}</p>
-        ) : (
-          <fieldset>
-            <legend>{t('staff.groups')}</legend>
-            {groups.data.length === 0 && <p className="muted">{t('staff.noGroups')}</p>}
-            <ul className="check-list">
+        <div className="form-group">
+          <label>{t('staff.groups')}</label>
+          {existing.data?.superUser ? (
+            <div className="no-groups">{t('staff.superUserHint')}</div>
+          ) : groups.data.length === 0 ? (
+            <div className="no-groups">{t('staff.noGroups')}</div>
+          ) : (
+            <div className="groups-list">
               {groups.data.map((group) => {
                 const allowed = ownsAll(me.permissions, group.permissions)
                 return (
-                  <li key={group.id}>
-                    <label className={allowed ? 'check' : 'check disabled'} title={allowed ? '' : t('groups.locked')}>
-                      <input
-                        type="checkbox"
-                        checked={groupIds.includes(group.id)}
-                        onChange={() => toggleGroup(group.id)}
-                        disabled={!allowed}
-                      />
-                      <span>{group.name}</span>
-                      <small className="muted">{t('staff.permissionCount').replace('{count}', group.permissions.length)}</small>
-                    </label>
-                  </li>
+                  <label key={group.id} className="group-checkbox checkbox-after" title={allowed ? '' : t('groups.locked')}>
+                    <span>{group.name} ({t('staff.permissionCount').replace('{count}', group.permissions.length)})</span>
+                    <input
+                      type="checkbox"
+                      checked={groupIds.includes(group.id)}
+                      onChange={() => toggleGroup(group.id)}
+                      disabled={!allowed}
+                    />
+                  </label>
                 )
               })}
-            </ul>
-          </fieldset>
-        )}
-
-        {error && <p className="form-error" role="alert">{t(`errors.${error}`)}</p>}
+            </div>
+          )}
+        </div>
 
         <div className="form-actions">
-          <Link className="btn btn-ghost" to="/staff">{t('common.cancel')}</Link>
-          <button className="btn" type="submit" disabled={saving}>{t('common.save')}</button>
+          <button type="button" className="btn-secondary" onClick={() => navigate('/staff')} disabled={saving}>
+            {t('common.cancel')}
+          </button>
+          <button type="submit" className="btn-primary" disabled={saving}>{t('common.save')}</button>
         </div>
       </form>
-    </section>
+    </div>
   )
 }

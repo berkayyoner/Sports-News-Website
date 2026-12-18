@@ -1,4 +1,3 @@
-import { BadgeIcon, CalendarIcon, ImageIcon, NewsIcon, PenIcon, ShieldIcon, ShirtIcon, TagIcon, UsersIcon } from './components/Icons'
 import NewsPage from './pages/news/NewsPage'
 import CategoriesPage from './pages/categories/CategoriesPage'
 import MatchesPage from './pages/matches/MatchesPage'
@@ -9,20 +8,27 @@ import UsersPage from './pages/UsersPage'
 import StaffPage from './pages/staff/StaffPage'
 import GroupsPage from './pages/groups/GroupsPage'
 
-// Screens of the panel in sidebar order. `key` is also the translation key under "sections",
-// `Page` handles everything under `path`.
+// Screens of the panel. `key` is also the translation key under "sections", `group` is the
+// heading in the sidebar and `Page` handles everything under `path`.
 const sections = [
-  { key: 'news', path: '/news', permission: 'NEWS_READ', Icon: NewsIcon, Page: NewsPage },
-  { key: 'writers', path: '/writers', permission: 'WRITERS_READ', Icon: PenIcon, Page: WritersPage },
-  { key: 'albums', path: '/albums', permission: 'ALBUMS_READ', Icon: ImageIcon, Page: AlbumsPage },
-  { key: 'categories', path: '/categories', permission: 'CATEGORIES_READ', Icon: TagIcon, Page: CategoriesPage },
-  { key: 'matches', path: '/matches', permission: 'MATCHES_READ', Icon: CalendarIcon, Page: MatchesPage },
-  { key: 'teams', path: '/teams', permission: 'TEAMS_READ', Icon: ShirtIcon, Page: TeamsPage },
-  { key: 'users', path: '/users', permission: 'USERS_READ', Icon: UsersIcon, Page: UsersPage },
-  { key: 'staff', path: '/staff', permission: 'STAFF_READ', Icon: BadgeIcon, Page: StaffPage },
-  { key: 'groups', path: '/groups', permission: 'GROUPS_READ', Icon: ShieldIcon, Page: GroupsPage },
+  { key: 'news', path: '/news', permission: 'NEWS_READ', group: 'content', Page: NewsPage },
+  { key: 'writers', path: '/writers', permission: 'WRITERS_READ', group: 'content', Page: WritersPage },
+  { key: 'albums', path: '/albums', permission: 'ALBUMS_READ', group: 'content', Page: AlbumsPage },
+  { key: 'categories', path: '/categories', permission: 'CATEGORIES_READ', group: 'content', Page: CategoriesPage },
+  { key: 'matches', path: '/matches', permission: 'MATCHES_READ', group: 'content', Page: MatchesPage },
+  { key: 'teams', path: '/teams', permission: 'TEAMS_READ', group: 'content', Page: TeamsPage },
+  { key: 'users', path: '/users', permission: 'USERS_READ', group: 'administration', Page: UsersPage },
+  { key: 'staff', path: '/staff', permission: 'STAFF_READ', group: 'administration', Page: StaffPage },
+  { key: 'groups', path: '/groups', permission: 'GROUPS_READ', group: 'administration', Page: GroupsPage },
 ]
+
+const GROUPS = ['content', 'administration']
 
 export function sectionsOf(user) {
   return sections.filter((s) => user.permissions.includes(s.permission))
+}
+
+// the sections a user may open, split under the sidebar headings (empty headings are left out)
+export function sectionGroups(allowed) {
+  return GROUPS.map((key) => ({ key, items: allowed.filter((s) => s.group === key) })).filter((g) => g.items.length > 0)
 }

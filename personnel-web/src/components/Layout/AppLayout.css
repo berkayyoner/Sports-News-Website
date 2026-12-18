@@ -1,0 +1,34 @@
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  /* With "scroll", "cover" sizes against this element's own full
+     scrollable height rather than the viewport, forcing an awkward
+     zoomed-in crop on a long page - "fixed" sizes against the viewport
+     instead, so the photo stays consistently framed while scrolling. */
+  background-attachment: fixed;
+}
+
+.app-main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.app-content {
+  flex: 1;
+  /* min-width: 0 lets the content shrink inside the flex row so wide tables
+     scroll within their own box instead of pushing the whole page sideways. */
+  min-width: 0;
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .app-layout {
+    /* Fixed background attachment is expensive on mobile browsers and makes
+       the photo jump during the address-bar resize; scroll is cheaper. */
+    background-attachment: scroll;
+  }
+}

@@ -1,0 +1,330 @@
+.profile-container {
+  min-height: calc(100vh - 60px);
+  background-color: transparent;
+  color: var(--color-text-primary);
+  padding: 40px 20px;
+}
+
+.profile-content {
+  max-width: 800px;
+  margin: 0 auto;
+  /* Without this, the 2rem padding below is added on top of max-width
+     (content-box default), rendering 64px wider than declared. */
+  box-sizing: border-box;
+  background-color: var(--color-surface);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.profile-loading,
+.profile-error {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: var(--color-surface);
+  border-radius: 12px;
+}
+
+.profile-loading p,
+.profile-error h2 {
+  margin: 0 0 20px 0;
+}
+
+.profile-error h2 {
+  color: var(--color-accent-red);
+  font-size: 24px;
+}
+
+.profile-error p {
+  color: var(--color-text-secondary);
+  margin-bottom: 20px;
+}
+
+.profile-header {
+  display: flex;
+  gap: 40px;
+  padding: 40px;
+  background-color: var(--color-surface);
+  border-radius: 12px;
+  /* Phase 138: RULES.md reported a "huge gap" between the Edit Profile
+     button and the Comments section below - this compounded with
+     .profile-comments-section's own top padding (was 30px each). */
+  margin-bottom: 12px;
+  align-items: flex-start;
+  /* Phase 126: anchors .profile-report-btn's absolute top-right position. */
+  position: relative;
+}
+
+.profile-picture {
+  flex-shrink: 0;
+}
+
+/* Profile pictures are always perfectly round and carry no border, so that
+   transparent PNGs sit cleanly on the surface background. */
+.profile-image {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: none;
+}
+
+.profile-placeholder {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background-color: var(--color-background);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.profile-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-name {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-text-primary);
+  text-align: left;
+}
+
+/* Phase 126: "New order will be bold username, name under username" -
+   username sits under .profile-name in the JSX, bold, slightly smaller and
+   in the accent color to read as a handle rather than the primary heading. */
+.profile-username {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-accent-red);
+  text-align: left;
+}
+
+/* Name, @username, stats, description, meta and links all share one
+   left edge inside .profile-info. */
+.profile-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 24px;
+}
+
+/* Each stat is a left-aligned column: the label sits on top (small, secondary),
+   the count sits underneath (larger, bold). */
+.profile-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 64px;
+  text-align: left;
+}
+
+.profile-stat-label {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.profile-stat-count {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+/* Phase 126: "small vector flag icon on right top of the corner to report
+   the user" - absolutely positioned against .profile-header (position:
+   relative, above), independent of .profile-info's own flex column so it
+   never shifts with the info block's own content length. */
+.profile-report-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-background);
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.profile-report-btn:hover {
+  color: var(--color-accent-red);
+  background-color: rgba(218, 31, 38, 0.1);
+}
+
+.profile-report-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Round share button in the header's top-right corner (same anchor as the
+   report flag). On someone else's profile it sits one slot further left so
+   it does not overlap the report flag. */
+.profile-share-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.profile-share-btn--beside-report {
+  right: 60px;
+}
+
+.profile-report-submitted {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+/* The "Reported" text sits left of the share button when both are shown. */
+.profile-report-submitted--beside-share {
+  right: 104px;
+}
+
+.profile-description {
+  font-size: 16px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.profile-meta {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.profile-edit-btn {
+  align-self: flex-start;
+  padding: 12px 24px;
+  background-color: var(--color-accent-red);
+  color: white;
+  border: none;
+  border-radius: 18px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+  margin-top: 12px;
+}
+
+.profile-edit-btn:hover {
+  opacity: 0.8;
+}
+
+.profile-section {
+  padding: 30px;
+  background-color: var(--color-surface);
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+/* Phase 138: RecentCommentsSection's own wrapper - tightened top padding
+   only (kept elsewhere for visual consistency with other .profile-section
+   blocks) so it sits noticeably closer under .profile-header. */
+.profile-comments-section {
+  padding-top: 12px;
+}
+
+.profile-section h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 20px 0;
+  color: var(--color-text-primary);
+}
+
+.profile-follow-btn {
+  margin-top: 12px;
+  padding: 10px 22px;
+  background-color: var(--color-accent-red);
+  color: #ffffff;
+  border: none;
+  border-radius: 18px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.3s ease, background-color 0.2s ease;
+}
+
+.profile-follow-btn:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.profile-follow-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.profile-follow-btn-active {
+  background-color: transparent;
+  border: 2px solid var(--color-accent-red);
+  color: var(--color-accent-red);
+}
+
+.profile-follow-error {
+  margin-top: 8px;
+  color: var(--color-accent-red);
+  font-size: 14px;
+}
+
+.profile-name-banned {
+  text-decoration: line-through;
+  color: var(--color-text-secondary);
+}
+
+.profile-banned-suffix {
+  margin: 4px 0 0 0;
+  color: var(--color-accent-red);
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  /* Stacks picture above the info block, but everything stays left-aligned
+     to match the description text. */
+  .profile-header {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .profile-info {
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .profile-edit-btn {
+    align-self: flex-start;
+  }
+
+  .profile-name {
+    font-size: 24px;
+  }
+
+  .profile-stats {
+    justify-content: flex-start;
+    gap: 16px;
+  }
+
+  .profile-stat-count {
+    font-size: 20px;
+  }
+}

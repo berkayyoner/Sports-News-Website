@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import api from '../../api/client'
 import errorCode from '../../api/errorCode'
@@ -61,65 +61,76 @@ export default function GroupForm() {
     }
   }
 
-  if (existing.loading) return <p className="loading">{t('common.loading')}</p>
-  if (existing.error) return <p className="form-error" role="alert">{t(`errors.${existing.error}`)}</p>
+  if (existing.loading) {
+    return (
+      <div className="form-container">
+        <div className="loading">{t('common.loading')}</div>
+      </div>
+    )
+  }
+  if (existing.error) {
+    return (
+      <div className="form-container">
+        <div className="error-message">{t(`errors.${existing.error}`)}</div>
+      </div>
+    )
+  }
 
   return (
-    <section>
-      <header className="page-head">
+    <div className="form-container">
+      <div className="form-header">
         <h1>{t(id ? 'groups.edit' : 'groups.add')}</h1>
-      </header>
+      </div>
 
-      <form className="form form-card" onSubmit={submit}>
-        <label>
-          {t('groups.name')}
-          <input value={name} onChange={(e) => setName(e.target.value)} required maxLength={60} autoFocus />
-        </label>
+      {error && <div className="error-message">{t(`errors.${error}`)}</div>}
 
-        <fieldset>
-          <legend>{t('groups.permissions')}</legend>
-          <p className="muted hint">{t('groups.onlyOwn')}</p>
-          <div className="table-wrap">
-            <table className="table perm-table">
-              <thead>
-                <tr>
-                  <th />
-                  {ACTIONS.map((a) => <th key={a}>{t(`permissions.actions.${a}`)}</th>)}
-                </tr>
-              </thead>
-              <tbody>
-                {AREAS.map((area) => (
-                  <tr key={area}>
-                    <th scope="row">{t(`permissions.areas.${area}`)}</th>
-                    {ACTIONS.map((action) => {
-                      const permission = `${area}_${action}`
-                      if (!exists(permission)) return <td key={action} className="muted">-</td>
-                      return (
-                        <td key={action}>
-                          <input
-                            type="checkbox"
-                            checked={chosen.includes(permission)}
-                            onChange={() => toggle(area, action)}
-                            disabled={!mine.includes(permission)}
-                            aria-label={`${t(`permissions.areas.${area}`)}: ${t(`permissions.actions.${action}`)}`}
-                          />
-                        </td>
-                      )
-                    })}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+      <form className="group-form" onSubmit={submit}>
+        <div className="form-group">
+          <label htmlFor="name">{t('groups.name')} *</label>
+          <input id="name" type="text" name="name" value={name} onChange={(e) => setName(e.target.value)} required maxLength="60" />
+        </div>
+
+        <div className="permissions-section">
+          <div className="section-header">
+            <h3>{t('groups.permissions')}</h3>
           </div>
-        </fieldset>
+          <span className="info-text">{t('groups.onlyOwn')}</span>
 
-        {error && <p className="form-error" role="alert">{t(`errors.${error}`)}</p>}
+          <div className="permissions-list">
+            {AREAS.map((area) => (
+              <div key={area} className="permission-row">
+                <div className="resource-field">
+                  <label>{t(`permissions.areas.${area}`)}</label>
+                </div>
+
+                <div className="actions-field">
+                  {ACTIONS.filter((action) => exists(`${area}_${action}`)).map((action) => {
+                    const permission = `${area}_${action}`
+                    return (
+                      <label key={action} className="action-checkbox">
+                        <span>{t(`permissions.actions.${action}`)}</span>
+                        <input
+                          type="checkbox"
+                          checked={chosen.includes(permission)}
+                          onChange={() => toggle(area, action)}
+                          disabled={!mine.includes(permission)}
+                        />
+                      </label>
+                    )
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
 
         <div className="form-actions">
-          <Link className="btn btn-ghost" to="/groups">{t('common.cancel')}</Link>
-          <button className="btn" type="submit" disabled={saving}>{t('common.save')}</button>
+          <button type="button" className="btn-secondary" onClick={() => navigate('/groups')} disabled={saving}>
+            {t('common.cancel')}
+          </button>
+          <button type="submit" className="btn-primary" disabled={saving}>{t('common.save')}</button>
         </div>
       </form>
-    </section>
+    </div>
   )
 }

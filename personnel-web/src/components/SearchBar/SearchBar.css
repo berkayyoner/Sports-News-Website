@@ -1,0 +1,89 @@
+.list-search-bar {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.search-input-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+}
+
+.search-input-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.search-input {
+  padding: 0.6rem 1rem 0.6rem 2.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  font-size: 0.9rem;
+  width: 100%;
+  max-width: 300px;
+  background-color: var(--table-bg);
+  color: var(--text-primary);
+  transition: border-color 0.2s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.1);
+}
+
+/* Mobile: the search field spans the full width of its row. */
+@media (max-width: 768px) {
+  .search-input-wrapper,
+  .search-input {
+    max-width: 100%;
+  }
+
+  .search-input {
+    font-size: 16px;
+  }
+}
+
+/* Toolbar row: the search box on the left, the export button on the right. */
+.list-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+/* RULES: the export button sits on the LEFT of the search box, both at the top right of the
+   table; any other toolbar item (filters) stays on the far left. */
+.list-toolbar > .export-excel {
+  flex: 0 0 auto;
+  order: 1;
+  margin-left: auto;
+}
+
+.list-toolbar > .list-search-bar {
+  flex: 0 1 300px;
+  min-width: 0;
+  margin-bottom: 0;
+  order: 2;
+}
+
+@media (max-width: 768px) {
+  .list-toolbar {
+    margin-bottom: 1rem;
+  }
+
+  .list-toolbar > .list-search-bar,
+  .list-toolbar > .export-excel {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}

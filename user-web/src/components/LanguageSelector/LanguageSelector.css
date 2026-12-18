@@ -1,0 +1,93 @@
+.language-selector-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.language-selector-trigger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.language-selector-trigger:hover {
+  background-color: var(--color-surface);
+}
+
+.language-selector-trigger:focus {
+  outline: none;
+  background-color: var(--color-surface);
+}
+
+/* Dropdown menu */
+.language-selector-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  margin-top: 0.5rem;
+  min-width: 120px;
+  max-height: 240px;
+  overflow-y: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: all 0.2s ease;
+  z-index: 1000;
+}
+
+/* Show dropdown on hover or focus-within */
+.language-selector-wrapper:hover .language-selector-dropdown,
+.language-selector-wrapper:focus-within .language-selector-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.language-selector-option {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: none;
+  background: none;
+  color: var(--color-text-primary);
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.language-selector-option:hover {
+  background-color: var(--color-background);
+  color: var(--color-accent-red);
+}
+
+.language-selector-option:focus {
+  outline: none;
+  background-color: var(--color-background);
+  color: var(--color-accent-red);
+}
+
+.language-selector-option.active {
+  background-color: var(--color-accent-red);
+  color: white;
+}
+
+.language-selector-option.active:hover {
+  background-color: #c51820; /* Darker red on hover when active */
+  color: white;
+}

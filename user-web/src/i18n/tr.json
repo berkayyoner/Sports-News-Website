@@ -6,15 +6,24 @@
     "theme": "Açık / koyu tema",
     "language": "Dil",
     "logout": "Çıkış yap",
-    "profile": "Profil"
+    "profile": "Profil",
+    "searchOpen": "Aramayı aç",
+    "searchClose": "Aramayı kapat",
+    "searchInput": "Haberlerde ara",
+    "colorDark": "Koyu temaya geç",
+    "colorLight": "Açık temaya geç"
   },
   "home": {
-    "pinned": "Öne çıkan haberler",
     "previous": "Önceki haber",
     "next": "Sonraki haber",
     "all": "Tümü",
     "empty": "Bu kategoride henüz haber yok.",
-    "seeAll": "Tüm haberleri gör"
+    "error": "Haberler yüklenirken bir hata oluştu",
+    "justNow": "Az önce",
+    "featuredKicker": "ÖNE ÇIKAN HABER",
+    "readNews": "HABERİ OKU",
+    "latestHeading": "SON HABERLER",
+    "allNewsLink": "TÜM HABERLER"
   },
   "search": {
     "results": "Arama sonuçları",
@@ -34,16 +43,19 @@
   "pager": {
     "label": "Sayfalar",
     "previous": "Önceki sayfa",
-    "next": "Sonraki sayfa"
+    "next": "Sonraki sayfa",
+    "pageInfo": "Sayfa {current} / {total}"
   },
   "common": {
     "loading": "Yükleniyor...",
     "save": "Kaydet",
-    "cancel": "Vazgeç"
+    "cancel": "Vazgeç",
+    "confirm": "Onayla"
   },
   "notFound": {
     "title": "Sayfa bulunamadı",
-    "back": "Ana sayfaya dön"
+    "back": "Ana sayfaya dön",
+    "message": "Aradığın sayfa mevcut değil ya da taşınmış olabilir."
   },
   "auth": {
     "close": "Kapat",
@@ -103,11 +115,15 @@
     "live": "Şu an oynanıyor",
     "none": "Takvimde planlanmış maç yok.",
     "prevMonth": "Önceki ay",
-    "nextMonth": "Sonraki ay"
+    "nextMonth": "Sonraki ay",
+    "vs": "VS"
   },
   "footer": {
-    "links": "Bilgi sayfaları",
-    "note": "Spor takımı haberleri, takvim ve albümler."
+    "about": "Hakkımızda",
+    "contact": "İletişim",
+    "privacy": "Gizlilik Politikası",
+    "terms": "Kullanım Şartları",
+    "copyright": "© {year} Sports News. Tüm hakları saklıdır."
   },
   "subnav": {
     "label": "Sayfalar",
@@ -116,17 +132,24 @@
     "gallery": "Galeri",
     "writers": "Yazarlar",
     "about": "Hakkımızda",
-    "contact": "İletişim"
+    "contact": "İletişim",
+    "home": "Ana sayfa"
   },
   "events": {
-    "title": "Etkinlikler"
+    "title": "Etkinlikler",
+    "vs": "vs",
+    "match": "Maç"
   },
   "gallery": {
     "title": "Galeri",
     "empty": "Bu kategoride henüz albüm yok.",
     "pictures": "fotoğraf",
     "back": "Galeriye dön",
-    "close": "Kapat"
+    "close": "Kapat",
+    "fullscreenOpen": "Resmi tam ekran aç",
+    "fullscreenClose": "Tam ekranı kapat",
+    "zoomHint": "Yakınlaştırmak için tıkla",
+    "emptyAlbum": "Bu albümde henüz fotoğraf yok."
   },
   "writers": {
     "title": "Yazarlar",
@@ -135,5 +158,8 @@
     "noColumns": "Bu yazarın henüz yazısı yok.",
     "back": "Yazarlara dön",
     "by": "Yazar"
+  },
+  "newsDetail": {
+    "error": "Haber yüklenemedi"
   }
 }

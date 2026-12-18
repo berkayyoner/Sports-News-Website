@@ -1,0 +1,21 @@
+.recaptcha-notice {
+  margin: 20px 0 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.recaptcha-notice a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* The reCAPTCHA badge is fixed to the bottom right corner of the viewport. On
+   small screens keep the end of the form page clear of it so it never covers
+   the notice or the links above it. */
+@media (max-width: 600px) {
+  .recaptcha-notice {
+    margin-bottom: 72px;
+  }
+}

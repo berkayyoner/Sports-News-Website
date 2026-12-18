@@ -5,10 +5,12 @@ import useT from '../i18n/useT'
 export default function NotFoundPage() {
   const t = useT()
   return (
-    <section className="centered">
-      <h1>{t('notFound.title')}</h1>
-      <p className="muted">{t('notFound.hint')}</p>
-      <Link className="btn" to="/">{t('notFound.back')}</Link>
-    </section>
+    <div className="dashboard-container">
+      <div className="dashboard-content">
+        <h1 className="dashboard-title">{t('notFound.title')}</h1>
+        <p className="dashboard-description">{t('notFound.hint')}</p>
+        <Link to="/" className="btn-primary">{t('notFound.back')}</Link>
+      </div>
+    </div>
   )
 }

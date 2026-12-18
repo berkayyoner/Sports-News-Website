@@ -1,0 +1,465 @@
+/* Shared styles for the analytics charts (StatCard, LineChart, BarList,
+   DonutChart, PeriodSelector, ChartPanel). Colours come from theme tokens so
+   the charts follow light and dark mode. */
+
+:root {
+  /* Series palette: saturated mid-tones that read on both light and dark
+     surfaces, so they need no dark-mode override. */
+  --chart-series-1: #da1f26;
+  --chart-series-2: #1e88e5;
+  --chart-series-3: #f5a623;
+  --chart-series-4: #2e9e6a;
+  --chart-series-5: #8e5cd6;
+  --chart-series-6: #14a3b8;
+}
+
+/* ---------- Stat cards ---------- */
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 14px 16px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent-red);
+  border-radius: 10px;
+}
+
+.stat-card-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.stat-card-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.stat-card-hint {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Chart panels ---------- */
+.chart-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.chart-panel-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+  padding: 12px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Line / area chart ---------- */
+.chart-frame {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.chart-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.chart-axis-text {
+  font-size: 11px;
+  fill: var(--color-text-secondary);
+}
+
+.chart-grid-line {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.chart-baseline {
+  stroke: var(--color-text-secondary);
+  stroke-opacity: 0.4;
+  stroke-width: 1;
+}
+
+.chart-series-line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart-series-dot {
+  stroke: var(--color-surface);
+  stroke-width: 2;
+}
+
+.chart-hover-line {
+  stroke: var(--color-text-secondary);
+  stroke-opacity: 0.5;
+  stroke-dasharray: 4 3;
+}
+
+.chart-tooltip {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  min-width: 140px;
+  max-width: 220px;
+  padding: 8px 10px;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  font-size: 0.8rem;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.chart-tooltip-date {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.chart-tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.chart-tooltip-value {
+  margin-left: auto;
+  padding-left: 10px;
+  font-weight: 600;
+}
+
+.chart-legend,
+.donut-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.chart-legend li,
+.donut-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.chart-legend-swatch,
+.donut-legend-swatch,
+.chart-tooltip-swatch {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* ---------- Horizontal bar list ---------- */
+.bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar-list-row {
+  min-width: 0;
+}
+
+.bar-list-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+  font-size: 0.85rem;
+}
+
+.bar-list-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-primary);
+}
+
+.bar-list-value {
+  flex-shrink: 0;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.bar-list-track {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  background-color: var(--color-border);
+  border-radius: 999px;
+}
+
+.bar-list-fill {
+  height: 100%;
+  min-width: 0;
+  border-radius: 999px;
+  background-color: var(--chart-series-1);
+  transition: width 0.3s ease;
+}
+
+/* ---------- Donut chart ---------- */
+.donut-chart {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.donut-svg {
+  flex-shrink: 0;
+  width: 180px;
+  height: 180px;
+  max-width: 100%;
+}
+
+.donut-total-value {
+  font-size: 22px;
+  font-weight: 700;
+  fill: var(--color-text-primary);
+}
+
+.donut-total-label {
+  font-size: 11px;
+  fill: var(--color-text-secondary);
+}
+
+.donut-legend {
+  flex-direction: column;
+  flex: 1 1 160px;
+  gap: 8px;
+  min-width: 0;
+}
+
+.donut-legend li {
+  justify-content: space-between;
+  width: 100%;
+}
+
+.donut-legend-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-text-primary);
+}
+
+.donut-legend-count {
+  margin-left: auto;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-text-primary);
+}
+
+.donut-legend-share {
+  white-space: nowrap;
+}
+
+/* ---------- Period selector ---------- */
+.period-selector {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 100%;
+}
+
+.period-selector-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.period-selector-btn:hover {
+  border-color: var(--color-accent-red);
+  color: var(--color-accent-red);
+}
+
+.period-selector-btn[aria-pressed="true"] {
+  background-color: var(--color-accent-red);
+  border-color: var(--color-accent-red);
+  color: #ffffff;
+}
+
+.period-selector-btn:focus-visible {
+  outline: 2px solid var(--color-accent-red);
+  outline-offset: 2px;
+}
+
+.period-selector-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Custom range panel: From / To date inputs and Apply, in a row on desktop. */
+.period-range {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 12px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.period-range-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+/* color-scheme makes the native date picker (and its calendar icon) follow the theme. */
+.period-range-input {
+  box-sizing: border-box;
+  width: 170px;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: 0.9rem;
+  color-scheme: light;
+}
+
+[data-theme="dark"] .period-range-input {
+  color-scheme: dark;
+}
+
+.period-range-input:focus-visible {
+  outline: 2px solid var(--color-accent-red);
+  outline-offset: 2px;
+}
+
+.period-range-input[aria-invalid="true"] {
+  border-color: #c5192d;
+}
+
+.period-range-apply {
+  min-height: 36px;
+  padding: 6px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-accent-red);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.period-range-apply:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.period-range-apply:focus-visible {
+  outline: 2px solid var(--color-accent-red);
+  outline-offset: 2px;
+}
+
+.period-range-error {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.85rem;
+  color: #c5192d;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .period-selector-wrap {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .period-selector {
+    width: 100%;
+  }
+
+  .period-selector-btn {
+    flex: 1 1 auto;
+    padding: 6px 8px;
+  }
+
+  /* Phones: the range panel stacks From, To and Apply vertically, full width. */
+  .period-range {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .period-range-field,
+  .period-range-input,
+  .period-range-apply {
+    width: 100%;
+  }
+
+  .stat-card-value {
+    font-size: 1.35rem;
+  }
+}

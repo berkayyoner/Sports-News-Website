@@ -1,0 +1,43 @@
+.username-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.username-field-input-error {
+  border-color: var(--color-accent-red) !important;
+}
+
+.username-field-status {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.username-field-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.username-field-checking {
+  color: var(--color-text-secondary);
+}
+
+.username-field-available {
+  color: #2e7d32;
+}
+
+.username-field-available .username-field-icon {
+  color: #2e7d32;
+}
+
+.username-field-taken {
+  color: var(--color-accent-red);
+}
+
+.username-field-taken .username-field-icon {
+  color: var(--color-accent-red);
+}

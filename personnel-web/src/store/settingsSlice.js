@@ -7,10 +7,10 @@ function savedLang() {
   return LANGUAGES.includes(lang) ? lang : 'tr'
 }
 
-// open on the first visit, except on small screens where it would cover the page
+// open on the first visit
 function savedSidebar() {
   const saved = localStorage.getItem('sidebar')
-  return saved ? saved === 'open' : window.innerWidth > 800
+  return saved ? saved === 'open' : true
 }
 
 const settingsSlice = createSlice({

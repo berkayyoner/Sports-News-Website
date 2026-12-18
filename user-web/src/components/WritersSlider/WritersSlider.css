@@ -1,0 +1,345 @@
+/* Homepage writers line (main column, after the news list, before the
+   supporters). The track is a native horizontal scroll container with
+   scroll-snap so finger swiping works without JS; useAutoSlider only drives
+   it, and the arrows and dots call into the same hook. */
+
+.writers-slider-section {
+  --writers-gap: 0.75rem;
+  width: 100%;
+  margin: 0 0 3rem 0;
+  color: var(--color-text-primary);
+}
+
+.writers-slider-heading {
+  margin: 0 0 1rem 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-text-primary);
+}
+
+/* The row is the positioning box for the arrows, which sit on the left and
+   right edges of the track, vertically centred and overlapping it slightly
+   (they are outside the scroll box, so they are never clipped by it). */
+.writers-slider-row {
+  position: relative;
+  min-width: 0;
+}
+
+.writers-slider-track {
+  position: relative;
+  display: flex;
+  gap: var(--writers-gap);
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  /* Equal top and bottom room so the card shadow is not clipped and the
+     arrows are centred on the cards. */
+  padding: 0.5rem 0;
+}
+
+.writers-slider-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Desktop (>= 1200px): three equal cards fill the track, (track - 2 gaps) / 3.
+   Side padding is wider than the arrow overlap so the avatar is not covered. */
+.writers-slider-card {
+  flex: 0 0 calc((100% - 2 * var(--writers-gap)) / 3);
+  min-width: 0;
+  height: 84px;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 1.25rem;
+  color: inherit;
+  text-decoration: none;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: border-color 0.2s ease;
+}
+
+.writers-slider-card:hover {
+  border-color: var(--color-accent-red);
+}
+
+.writers-slider-card:focus-visible {
+  outline: 2px solid var(--color-accent-red);
+  outline-offset: 2px;
+}
+
+.writers-slider-avatar {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+}
+
+.writers-slider-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.writers-slider-avatar-logo {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.writers-slider-avatar-logo .brand-logo {
+  width: 100%;
+  height: 100%;
+  padding: 0.35rem;
+  box-sizing: border-box;
+  object-fit: contain;
+}
+
+.writers-slider-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.writers-slider-name {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.writers-slider-card:hover .writers-slider-name {
+  color: var(--color-accent-red);
+}
+
+.writers-slider-news-title {
+  display: -webkit-box;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  color: var(--color-text-secondary);
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.writers-slider-no-news {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
+/* Round prev/next buttons on the track's left and right edges, centred on the
+   cards: half of each button sits outside the track, the rest over its edge. */
+.writers-slider-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.writers-slider-arrow--prev {
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+
+.writers-slider-arrow--next {
+  right: 0;
+  transform: translate(50%, -50%);
+}
+
+.writers-slider-arrow:hover,
+.writers-slider-arrow:focus-visible {
+  background-color: var(--color-accent-red);
+  border-color: var(--color-accent-red);
+  color: #fff;
+  outline: none;
+}
+
+.writers-slider-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Clickable dots under the track; the visible dot is drawn by ::before so
+   the button keeps a comfortable touch target. */
+.writers-slider-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.125rem;
+  margin-top: 0.25rem;
+}
+
+.writers-slider-dot {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.writers-slider-dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background-color: var(--color-text-secondary);
+  opacity: 0.4;
+  transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+}
+
+.writers-slider-dot:hover::before {
+  opacity: 0.7;
+}
+
+.writers-slider-dot.active::before {
+  background-color: var(--color-accent-red);
+  opacity: 1;
+  transform: scale(1.25);
+}
+
+.writers-slider-dot:focus-visible {
+  outline: 2px solid var(--color-accent-red);
+  outline-offset: 1px;
+}
+
+/* Tablet (577px to 1199px): two equal cards, (track - 1 gap) / 2. */
+@media (min-width: 577px) and (max-width: 1199.98px) {
+  .writers-slider-card {
+    flex-basis: calc((100% - var(--writers-gap)) / 2);
+  }
+}
+
+/* Below 768px the page gutter is 1rem, so the arrows are a little smaller to
+   stay on screen when they overlap the track edge. */
+@media (max-width: 767.98px) {
+  .writers-slider-arrow {
+    width: 32px;
+    height: 32px;
+  }
+
+  .writers-slider-arrow svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Phone (up to 576px): one card plus the picture edge of the next one peeks
+   in, which tells the user the line slides and can be swiped by finger. */
+@media (max-width: 576px) {
+  .writers-slider-section {
+    --writers-gap: 0.625rem;
+    margin-bottom: 2rem;
+  }
+
+  /* Phone cards grow with their text instead of a fixed 84px height, so a
+     long writer name or headline wraps inside the card instead of being cut. */
+  .writers-slider-card {
+    flex-basis: 82%;
+    height: auto;
+    min-height: 72px;
+    padding: 0.5rem 0.75rem;
+    gap: 0.6rem;
+  }
+
+  .writers-slider-avatar {
+    width: 42px;
+    height: 42px;
+    box-sizing: border-box;
+  }
+
+  .writers-slider-info {
+    gap: 1px;
+  }
+
+  .writers-slider-name {
+    display: -webkit-box;
+    font-size: 0.85rem;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .writers-slider-news-title,
+  .writers-slider-no-news {
+    font-size: 0.76rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .writers-slider-news-title {
+    -webkit-line-clamp: 3;
+  }
+
+  .writers-slider-heading {
+    font-size: 1.25rem;
+  }
+}
+
+/* Narrow phones (320px to 399px): slightly tighter card padding and avatar. */
+@media (max-width: 399px) {
+  .writers-slider-card {
+    padding: 0.5rem 0.625rem;
+    gap: 0.5rem;
+  }
+
+  .writers-slider-avatar {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .writers-slider-track {
+    scroll-behavior: auto;
+  }
+}

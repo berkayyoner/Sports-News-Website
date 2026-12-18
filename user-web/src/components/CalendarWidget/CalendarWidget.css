@@ -1,0 +1,154 @@
+.calendar-widget {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+}
+
+.calendar-widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.calendar-widget-month-label {
+  font-family: 'Anton', 'Montserrat', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  margin: 0;
+  color: var(--color-text-primary);
+  text-transform: capitalize;
+  text-align: center;
+}
+
+.calendar-nav-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background-color: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.calendar-nav-button:hover {
+  border-color: var(--color-accent-red);
+  color: var(--color-accent-red);
+}
+
+.calendar-nav-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.calendar-widget-weekdays,
+.calendar-widget-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  padding-bottom: 0.4rem;
+  text-transform: uppercase;
+}
+
+.calendar-day {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface);
+}
+
+.calendar-day-blank {
+  background-color: transparent;
+}
+
+.calendar-day.has-entries {
+  background-color: var(--color-accent-red);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* RULES.md Phase 100b: "calender could show todays box in frame" - a visible
+   border frame around today's cell, layered on top of has-entries' own
+   background so both states remain distinguishable together. */
+.calendar-day-today {
+  box-shadow: 0 0 0 2px var(--color-text-primary) inset;
+}
+
+/* Hover popup (RULES.md: "small box shows the date, day and events/matches
+   details in that day") - a plain CSS :hover reveal rather than JS mouse
+   tracking, positioned below the cell so it isn't clipped by the top of the
+   calendar for entries in the first week row. */
+.calendar-day-tooltip {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 200px;
+  max-width: 260px;
+  padding: 0.75rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  z-index: 10;
+  text-align: left;
+  color: var(--color-text-primary);
+  font-weight: 400;
+}
+
+.calendar-day.has-entries:hover .calendar-day-tooltip {
+  display: block;
+}
+
+.calendar-day-tooltip-date {
+  margin: 0 0 0.4rem 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-accent-red);
+}
+
+.calendar-day-tooltip-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 576px) {
+  .calendar-day {
+    font-size: 0.7rem;
+  }
+
+  .calendar-day-tooltip {
+    min-width: 160px;
+    max-width: 200px;
+    font-size: 0.7rem;
+    padding: 0.5rem;
+  }
+}

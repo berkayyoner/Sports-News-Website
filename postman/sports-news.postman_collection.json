@@ -466,7 +466,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/news/search?q=besiktas&lang=tr",
+              "raw": "{{baseUrl}}/api/news/search?q=sampiyon&lang=tr",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -478,7 +478,7 @@
               "query": [
                 {
                   "key": "q",
-                  "value": "besiktas"
+                  "value": "sampiyon"
                 },
                 {
                   "key": "lang",
@@ -570,7 +570,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"text\": \"Haydi Beşiktaş!\"\n}"
+              "raw": "{\n  \"text\": \"Güzel haber, teşekkürler!\"\n}"
             },
             "auth": {
               "type": "bearer",

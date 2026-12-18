@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import api from '../../api/client'
 import errorCode from '../../api/errorCode'
 import { useLoad } from '../../hooks'
 import useT from '../../i18n/useT'
+import AddLanguageButtons, { RemoveLanguageButton } from '../../components/AddLanguageButtons/AddLanguageButtons'
 
 export function nameIn(category, language) {
   return category.names.find((n) => n.language === language)?.name
@@ -26,6 +27,8 @@ export default function CategoryForm() {
   const { id } = useParams()
   const navigate = useNavigate()
   const [form, setForm] = useState({ tr: '', en: '', slug: '' })
+  // the English name is optional, its box opens with a button
+  const [enOpen, setEnOpen] = useState(false)
   // a new category follows the Turkish name until the slug is typed by hand
   const [slugTouched, setSlugTouched] = useState(Boolean(id))
   const [saving, setSaving] = useState(false)
@@ -40,6 +43,7 @@ export default function CategoryForm() {
     if (existing.data) {
       const c = existing.data
       setForm({ tr: nameIn(c, 'tr') ?? '', en: nameIn(c, 'en') ?? '', slug: c.slug })
+      setEnOpen(Boolean(nameIn(c, 'en')))
     }
   }, [existing.data])
 
@@ -48,6 +52,11 @@ export default function CategoryForm() {
     if (e.target.name === 'tr' && !slugTouched) next.slug = toSlug(e.target.value)
     if (e.target.name === 'slug') setSlugTouched(true)
     setForm(next)
+  }
+
+  function closeEnglish() {
+    setForm({ ...form, en: '' })
+    setEnOpen(false)
   }
 
   async function submit(e) {
@@ -67,46 +76,81 @@ export default function CategoryForm() {
     }
   }
 
-  if (existing.loading) return <p className="loading">{t('common.loading')}</p>
-  if (existing.error) return <p className="form-error" role="alert">{t(`errors.${existing.error}`)}</p>
+  if (existing.loading) {
+    return (
+      <div className="form-container">
+        <div className="loading">{t('common.loading')}</div>
+      </div>
+    )
+  }
+
+  if (existing.error) {
+    return (
+      <div className="form-container">
+        <div className="error-message">{t(`errors.${existing.error}`)}</div>
+      </div>
+    )
+  }
 
   return (
-    <section>
-      <header className="page-head">
+    <div className="form-container">
+      <div className="form-header">
         <h1>{t(id ? 'categories.edit' : 'categories.add')}</h1>
-      </header>
+      </div>
 
-      <form className="form form-card" onSubmit={submit}>
-        <label>
-          {t('categories.nameTr')}
-          <input name="tr" value={form.tr} onChange={change} required maxLength={60} autoFocus />
-        </label>
-        <label>
-          {t('categories.nameEn')}
-          <input name="en" value={form.en} onChange={change} maxLength={60} />
-          <small className="muted">{t('categories.enHint')}</small>
-        </label>
-        <label>
-          {t('categories.slug')}
+      {error && <div className="error-message">{t(`errors.${error}`)}</div>}
+
+      <form className="category-form" onSubmit={submit}>
+        <div className="translations-section">
+          <h2>{t('categories.names')}</h2>
+          <div className="translation-block">
+            <div className="translation-block-header">
+              <h3>{t('languages.tr')}</h3>
+            </div>
+            <div className="form-group">
+              <label htmlFor="name-tr">{t('categories.name')} *</label>
+              <input id="name-tr" type="text" name="tr" value={form.tr} onChange={change} required maxLength="60" />
+            </div>
+          </div>
+          {enOpen && (
+            <div className="translation-block">
+              <div className="translation-block-header">
+                <h3>{t('languages.en')}</h3>
+                <RemoveLanguageButton langCode="en" onRemove={closeEnglish} />
+              </div>
+              <div className="form-group">
+                <label htmlFor="name-en">{t('categories.name')}</label>
+                <input id="name-en" type="text" name="en" value={form.en} onChange={change} maxLength="60" />
+                <span className="field-hint">{t('categories.enHint')}</span>
+              </div>
+            </div>
+          )}
+          <AddLanguageButtons optionalLanguages={['en']} active={enOpen ? ['en'] : []} onAdd={() => setEnOpen(true)} />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="category-slug">{t('categories.slug')} *</label>
           <input
+            id="category-slug"
+            type="text"
             name="slug"
             value={form.slug}
             onChange={change}
             required
-            maxLength={40}
+            maxLength="40"
             pattern="[a-z0-9]+(-[a-z0-9]+)*"
             title={t('errors.INVALID_SLUG')}
           />
-          <small className="muted">{t('categories.slugHint')}</small>
-        </label>
-
-        {error && <p className="form-error" role="alert">{t(`errors.${error}`)}</p>}
+          <span className="field-hint">{t('categories.slugHint')}</span>
+        </div>
 
         <div className="form-actions">
-          <Link className="btn btn-ghost" to="/categories">{t('common.cancel')}</Link>
-          <button className="btn" type="submit" disabled={saving}>{t('common.save')}</button>
+          <button type="button" className="btn-secondary" onClick={() => navigate('/categories')} disabled={saving}>
+            {t('common.cancel')}
+          </button>
+          <button type="submit" className="btn-primary" disabled={saving}>{t('common.save')}</button>
         </div>
       </form>
-    </section>
+    </div>
   )
 }

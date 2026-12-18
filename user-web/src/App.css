@@ -1,0 +1,39 @@
+.App {
+  min-height: 100vh;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  background-size: cover;
+  background-position: center;
+  /* With "scroll" (the default), "cover" is sized against the App div's
+     own full scrollable height, not the viewport - on a long page this
+     forces a much larger effective scale, reading as an awkward zoomed-in
+     crop. "fixed" sizes cover against the viewport instead, so the photo
+     stays consistently framed as the page scrolls. */
+  background-attachment: fixed;
+}
+
+/* RULES.md: "Navigation bar should follow the user screen when user scrolls
+   down or up." Both bars stick together as one unit so the page-nav row
+   never detaches from the navbar above it, regardless of which one wraps
+   to a taller height at narrower widths. */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Sticky footer: .App fills at least the viewport and stacks its children
+   in a column. The page content (.app-main) takes all remaining height, so
+   the Footer sits at the bottom of the viewport on short pages (e.g. Writers)
+   and is pushed down by the content on long ones. */
+.App {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1 0 auto;
+  width: 100%;
+  min-width: 0;
+}

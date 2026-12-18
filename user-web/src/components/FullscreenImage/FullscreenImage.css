@@ -1,0 +1,93 @@
+/* Fullscreen picture viewer, opened from the gallery lightbox. It is rendered
+   through a portal on document.body and sits above the lightbox (z-index
+   1000), so it always covers the page and the lightbox behind it. The
+   background is near-black in both light and dark mode. */
+.fullscreen-image {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background-color: rgba(0, 0, 0, 0.96);
+}
+
+.fullscreen-image-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Frame around the picture, not transformed, so its box is the picture box
+   that the zoom origin percentages are measured against. */
+.fullscreen-image-frame {
+  display: block;
+  max-width: 100vw;
+  max-height: 100vh;
+  line-height: 0;
+}
+
+.fullscreen-image-picture {
+  display: block;
+  max-width: 100vw;
+  max-height: 100vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  cursor: zoom-in;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
+  transform-origin: 50% 50%;
+  transition: transform 200ms ease;
+  touch-action: manipulation;
+}
+
+.fullscreen-image-picture.is-zoomed {
+  cursor: zoom-out;
+  touch-action: none;
+}
+
+.fullscreen-image-picture:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* Round close button in the top-right corner. */
+.fullscreen-image-close {
+  position: absolute;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: max(0.75rem, env(safe-area-inset-right));
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.fullscreen-image-close:hover,
+.fullscreen-image-close:focus-visible {
+  background-color: var(--color-accent-red, #da1f26);
+  border-color: var(--color-accent-red, #da1f26);
+  outline: none;
+}
+
+.fullscreen-image-close-icon {
+  width: 22px;
+  height: 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fullscreen-image-picture,
+  .fullscreen-image-close {
+    transition: none;
+  }
+}

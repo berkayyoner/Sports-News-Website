@@ -1,0 +1,218 @@
+.sidebar-wrapper {
+  display: flex;
+  position: relative;
+  min-height: calc(100vh - 60px);
+}
+
+/* When closed, .sidebar itself becomes position:absolute and leaves the
+   normal flow entirely - with nothing else contributing width, the wrapper
+   (a flex item with no explicit width of its own) collapses to 0px, pinning
+   the toggle button's `left: 0` right against the literal edge of the
+   content area with zero margin. Reserve enough width for the button alone
+   so it always has stable, clearly-visible room regardless of sidebar state. */
+.sidebar-wrapper.closed {
+  min-width: 52px;
+}
+
+.sidebar {
+  width: 250px;
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  padding: 20px 0;
+  min-height: calc(100vh - 60px);
+  transition: transform 0.3s ease, width 0.3s ease;
+}
+
+.sidebar-wrapper.closed .sidebar {
+  transform: translateX(-100%);
+  position: absolute;
+  width: 250px;
+  min-height: calc(100vh - 60px);
+  z-index: 50;
+}
+
+/* RULES.md: "Open/close button should be square and animated" - square
+   (small border-radius, not a circle) with its own left/right slide and
+   hover/active states all transitioning smoothly, and the chevron icon
+   inside it rotating (not snapping) between open/closed. */
+.sidebar-toggle {
+  position: absolute;
+  left: 8px;
+  top: 20px;
+  width: 36px;
+  height: 36px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 60;
+  transition: left 0.3s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-toggle:hover {
+  background-color: var(--color-accent-red);
+  border-color: var(--color-accent-red);
+  color: white;
+  box-shadow: 0 4px 12px rgba(200, 16, 46, 0.2);
+}
+
+.sidebar-toggle:active {
+  transform: scale(0.9);
+}
+
+.sidebar-toggle-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-wrapper.open .sidebar-toggle {
+  left: 250px;
+}
+
+.sidebar-nav {
+  width: 100%;
+}
+
+.sidebar-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar-menu li {
+  margin: 0;
+}
+
+/* Phase 145: grouped, alphabetized related-screen sections. */
+.sidebar-group {
+  margin-top: 18px;
+}
+
+.sidebar-group-label {
+  display: block;
+  padding: 20px 20px 6px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--color-accent-red);
+}
+
+.sidebar-group-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar-link {
+  display: block;
+  padding: 12px 20px;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+.sidebar-link:hover {
+  background-color: var(--color-background);
+  border-left-color: var(--color-accent-red);
+  color: var(--color-accent-red);
+}
+
+/* Desktop-only helpers for the mobile drawer (hidden by default). */
+.sidebar-backdrop,
+.sidebar-drawer-close {
+  display: none;
+}
+
+/* Responsive: on phones and tablets the sidebar becomes an off-canvas drawer
+   (hidden by default, opened by the NavBar toggle) and the desktop chevron
+   toggle is hidden. The wrapper no longer takes up any layout width, so the
+   main content gets the full width. */
+@media (max-width: 768px) {
+  .sidebar-wrapper,
+  .sidebar-wrapper.closed {
+    width: 0;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .sidebar-toggle {
+    display: none;
+  }
+
+  .sidebar-wrapper .sidebar,
+  .sidebar-wrapper.closed .sidebar,
+  .sidebar-wrapper.open .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(280px, 82vw);
+    height: 100vh;
+    min-height: 0;
+    padding: 56px 0 24px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    z-index: 200;
+    transform: translateX(-100%);
+    box-shadow: none;
+  }
+
+  .sidebar-wrapper.drawer-open .sidebar,
+  .sidebar-wrapper.closed.drawer-open .sidebar,
+  .sidebar-wrapper.open.drawer-open .sidebar {
+    transform: translateX(0);
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .sidebar-drawer-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    color: var(--color-text-primary);
+    cursor: pointer;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 190;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .sidebar-link {
+    padding: 14px 20px;
+    font-size: 15px;
+    min-height: 44px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+  }
+
+  .sidebar-group-label {
+    padding: 20px 20px 6px 24px;
+    font-size: 12px;
+  }
+}

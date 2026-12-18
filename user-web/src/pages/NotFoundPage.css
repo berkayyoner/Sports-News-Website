@@ -1,0 +1,40 @@
+.not-found-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+  padding: 2rem 16px;
+}
+
+.not-found-content {
+  max-width: 560px;
+  text-align: center;
+}
+
+.not-found-title {
+  font-size: 2rem;
+  margin: 0 0 1rem;
+  color: var(--color-text-primary);
+}
+
+.not-found-message {
+  margin: 0 0 1.5rem;
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+.not-found-home-link {
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  background-color: var(--color-button-bg);
+  color: var(--color-button-text);
+  text-decoration: none;
+  border: 1px solid var(--color-accent-red);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.not-found-home-link:hover {
+  background-color: var(--color-accent-red);
+  color: white;
+}

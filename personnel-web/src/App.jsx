@@ -4,8 +4,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { loadMe } from './store/authSlice'
 import { sectionsOf } from './sections'
 import useT from './i18n/useT'
-import NavBar from './components/NavBar'
-import Sidebar from './components/Sidebar'
+import AppLayout from './components/Layout/AppLayout'
 import LoginPage from './pages/LoginPage'
 import HomePage from './pages/HomePage'
 import NotFoundPage from './pages/NotFoundPage'
@@ -14,15 +13,10 @@ export default function App() {
   const token = useSelector((s) => s.auth.token)
   const user = useSelector((s) => s.auth.user)
 
-  return (
-    <>
-      <NavBar />
-      {/* the address stays the same, so after logging in the requested page opens */}
-      {!token && <LoginPage />}
-      {token && !user && <Restoring />}
-      {token && user && <Panel user={user} />}
-    </>
-  )
+  // the address stays the same, so after logging in the requested page opens
+  if (!token) return <LoginPage />
+  if (!user) return <Restoring />
+  return <Panel user={user} />
 }
 
 // a token from an earlier visit: fetch the staff member it belongs to
@@ -35,11 +29,17 @@ function Restoring() {
     dispatch(loadMe())
   }, [dispatch])
 
-  if (!error) return <p className="loading">{t('common.loading')}</p>
   return (
-    <div className="centered">
-      <p>{t(`errors.${error}`)}</p>
-      <button className="btn" onClick={() => dispatch(loadMe())}>{t('common.retry')}</button>
+    <div className="dashboard-container">
+      <div className="dashboard-content">
+        {!error && <div className="loading">{t('common.loading')}</div>}
+        {error && (
+          <>
+            <div className="error-message">{t(`errors.${error}`)}</div>
+            <button className="btn-primary" onClick={() => dispatch(loadMe())}>{t('common.retry')}</button>
+          </>
+        )}
+      </div>
     </div>
   )
 }
@@ -47,17 +47,14 @@ function Restoring() {
 function Panel({ user }) {
   const sections = sectionsOf(user)
   return (
-    <div className="panel">
-      <Sidebar sections={sections} />
-      <main className="page">
-        <Routes>
-          <Route path="/" element={<HomePage user={user} sections={sections} />} />
-          {sections.map(({ key, path, Page }) => (
-            <Route key={key} path={`${path}/*`} element={<Page />} />
-          ))}
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </main>
-    </div>
+    <AppLayout sections={sections}>
+      <Routes>
+        <Route path="/" element={<HomePage user={user} sections={sections} />} />
+        {sections.map(({ key, path, Page }) => (
+          <Route key={key} path={`${path}/*`} element={<Page />} />
+        ))}
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </AppLayout>
   )
 }

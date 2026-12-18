@@ -2,14 +2,12 @@ import { useState } from 'react'
 import { Link, Route, Routes, useSearchParams } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import api from '../../api/client'
-import { useCan, useFormatDate, useLoad } from '../../hooks'
+import { useCan, useFormatDate, useLoad, useSearchText } from '../../hooks'
 import { ownsAll } from '../../permissions'
 import useT from '../../i18n/useT'
-import Avatar from '../../components/Avatar'
-import ConfirmDialog from '../../components/ConfirmDialog'
-import Pager from '../../components/Pager'
-import SearchForm from '../../components/SearchForm'
-import { EditIcon, PlusIcon, TrashIcon } from '../../components/Icons'
+import ConfirmDialog from '../../components/ConfirmDialog/ConfirmDialog'
+import Pagination from '../../components/Pagination/Pagination'
+import SearchBar from '../../components/SearchBar/SearchBar'
 import StaffForm from './StaffForm'
 
 const PAGE_SIZE = 20
@@ -48,6 +46,8 @@ function StaffList() {
     setParams(p)
   }
 
+  const [searchText, setSearchText] = useSearchText(q, (text) => go({ q: text }))
+
   // same rule as the API: the super user only by the super user, others only with all of their permissions
   function canManage(staff) {
     if (staff.superUser) return me.superUser
@@ -65,32 +65,36 @@ function StaffList() {
     })
   }
 
+  const showActions = can('STAFF_EDIT') || can('STAFF_DELETE')
+
   return (
-    <section>
-      <header className="page-head">
+    <div className="personnel-list-container">
+      <div className="personnel-list-header">
         <h1>{t('sections.staff')}</h1>
-        {data && <span className="muted">{t('common.total').replace('{count}', data.totalItems)}</span>}
         {can('STAFF_ADD') && (
-          <Link className="btn" to="new"><PlusIcon size={18} />{t('staff.add')}</Link>
+          <Link to="/staff/new" className="btn-primary">{t('staff.add')}</Link>
         )}
-      </header>
+      </div>
+      <div className="list-toolbar">
+        <SearchBar value={searchText} onChange={setSearchText} placeholder={t('users.search')} />
+      </div>
 
-      <SearchForm key={q} value={q} onSearch={(text) => go({ q: text })} placeholder={t('users.search')} />
+      {error && <div className="error-message">{t(`errors.${error}`)}</div>}
 
-      {loading && !data && <p className="loading">{t('common.loading')}</p>}
-      {error && <p className="form-error" role="alert">{t(`errors.${error}`)}</p>}
-      {data && data.items.length === 0 && <p className="empty">{t('common.empty')}</p>}
-
-      {data && data.items.length > 0 && (
-        <div className="table-wrap">
-          <table className="table">
+      {loading && !data ? (
+        <div className="loading">{t('common.loading')}</div>
+      ) : !data || data.items.length === 0 ? (
+        <div className="empty-state">{t('common.empty')}</div>
+      ) : (
+        <>
+          <table className="personnel-table">
             <thead>
               <tr>
                 <th>{t('users.name')}</th>
                 <th>{t('users.email')}</th>
                 <th>{t('staff.groups')}</th>
                 <th>{t('staff.created')}</th>
-                <th aria-label={t('common.actions')} />
+                {showActions && <th>{t('common.actions')}</th>}
               </tr>
             </thead>
             <tbody>
@@ -99,52 +103,46 @@ function StaffList() {
                 const self = staff.id === me.id
                 return (
                   <tr key={staff.id}>
-                    <td>
-                      <span className="person">
-                        <Avatar name={staff.fullName} photoUrl={staff.photoUrl} size={30} />
-                        {staff.fullName}
-                      </span>
-                    </td>
+                    <td>{staff.fullName}</td>
                     <td>{staff.email}</td>
                     <td>
-                      {staff.superUser ? (
-                        <span className="badge badge-red">{t('staff.superUser')}</span>
-                      ) : (
-                        <span className="badges">
-                          {staff.groups.map((g) => <span key={g.id} className="badge">{g.name}</span>)}
-                          {staff.groups.length === 0 && <span className="muted">-</span>}
-                        </span>
-                      )}
+                      {staff.superUser
+                        ? t('staff.superUser')
+                        : staff.groups.length > 0
+                          ? staff.groups.map((g) => g.name).join(', ')
+                          : '-'}
                     </td>
-                    <td className="date">{formatDate(staff.createdAt)}</td>
-                    <td className="actions">
-                      {can('STAFF_EDIT') && (
-                        allowed
-                          ? <Link className="icon-btn" to={String(staff.id)} title={t('common.edit')} aria-label={t('common.edit')}><EditIcon size={18} /></Link>
-                          : <button className="icon-btn" disabled title={t('staff.locked')} aria-label={t('common.edit')}><EditIcon size={18} /></button>
-                      )}
-                      {can('STAFF_DELETE') && (
-                        <button
-                          className="icon-btn"
-                          onClick={() => askDelete(staff)}
-                          disabled={!allowed || self}
-                          title={self ? t('errors.CANNOT_DELETE_SELF') : allowed ? t('common.delete') : t('staff.locked')}
-                          aria-label={t('common.delete')}
-                        >
-                          <TrashIcon size={18} />
-                        </button>
-                      )}
-                    </td>
+                    <td>{formatDate(staff.createdAt)}</td>
+                    {showActions && (
+                      <td className="actions">
+                        {can('STAFF_EDIT') &&
+                          (allowed ? (
+                            <Link to={`/staff/${staff.id}`} className="action-link">{t('common.edit')}</Link>
+                          ) : (
+                            <button className="action-btn disabled" disabled title={t('staff.locked')}>{t('common.edit')}</button>
+                          ))}
+                        {can('STAFF_DELETE') && (
+                          <button
+                            className={`action-btn delete ${!allowed || self ? 'disabled' : ''}`}
+                            onClick={() => askDelete(staff)}
+                            disabled={!allowed || self}
+                            title={self ? t('errors.CANNOT_DELETE_SELF') : allowed ? '' : t('staff.locked')}
+                          >
+                            {t('common.delete')}
+                          </button>
+                        )}
+                      </td>
+                    )}
                   </tr>
                 )
               })}
             </tbody>
           </table>
-        </div>
+          <Pagination page={data.page} totalPages={data.totalPages} onPageChange={(p) => go({ q, page: p })} />
+        </>
       )}
 
-      {data && <Pager page={data.page} totalPages={data.totalPages} onChange={(p) => go({ q, page: p })} />}
       <ConfirmDialog request={confirm} onClose={() => setConfirm(null)} />
-    </section>
+    </div>
   )
 }

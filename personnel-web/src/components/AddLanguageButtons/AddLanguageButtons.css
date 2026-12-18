@@ -1,0 +1,65 @@
+/* Add / remove controls for optional translation languages (German, French).
+   The translation-block header rules are shared by every entry screen that
+   renders per-language boxes. */
+
+.add-language-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.add-language-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.add-language-button svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.translation-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.translation-block .translation-block-header h3 {
+  margin: 0;
+}
+
+.language-remove-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.language-remove-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.language-remove-button:hover {
+  background-color: rgba(211, 47, 47, 0.12);
+  color: var(--primary-color);
+}
+
+.language-remove-button:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}

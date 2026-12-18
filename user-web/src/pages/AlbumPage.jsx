@@ -1,72 +1,127 @@
-import { useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { useSelector } from 'react-redux'
-import { fileUrl } from '../api/client'
-import useFetch from '../api/useFetch'
-import useT from '../i18n/useT'
-import formatDate from '../i18n/formatDate'
-import { ChevronLeftIcon, ChevronRightIcon } from '../components/Icons'
+import { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { fileUrl } from "../api/client";
+import useFetch from "../api/useFetch";
+import useT from "../i18n/useT";
+import FullscreenImage from "../components/FullscreenImage";
+import "./GalleryPage.css";
 
-export default function AlbumPage() {
-  const t = useT()
-  const { id } = useParams()
-  const lang = useSelector((s) => s.settings.lang)
-  const { data: album, error } = useFetch(`/api/albums/${id}?lang=${lang}`)
-  const [open, setOpen] = useState(null)
-  const dialog = useRef(null)
+// One album: its pictures as a grid, a click opens the lightbox.
+function AlbumPage() {
+  const t = useT();
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const lang = useSelector((s) => s.settings.lang);
+  const { data: album, error } = useFetch(`/api/albums/${id}?lang=${lang}`);
 
-  function show(index) {
-    setOpen(index)
-    dialog.current?.showModal()
-  }
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [isFullscreenOpen, setIsFullscreenOpen] = useState(false);
 
-  function step(by) {
-    setOpen((current) => (current + by + album.pictures.length) % album.pictures.length)
-  }
-
-  if (error) {
-    return (
-      <section className="not-found">
-        <h1>{t(`errors.${error}`)}</h1>
-        <Link className="btn" to="/gallery">{t('gallery.back')}</Link>
-      </section>
-    )
-  }
-  if (!album) return <p className="loading">{t('common.loading')}</p>
+  const closeLightbox = () => {
+    setLightboxIndex(null);
+    setIsFullscreenOpen(false);
+  };
 
   return (
-    <section>
-      <p className="news-meta">
-        <span className="news-category">{album.category.name}</span>
-        <time dateTime={album.createdAt}>{formatDate(album.createdAt, lang)}</time>
-      </p>
-      <h1 className="search-title">{album.title}</h1>
-
-      <ul className="picture-grid">
-        {album.pictures.map((url, i) => (
-          <li key={url}>
-            <button onClick={() => show(i)} aria-label={`${album.title} ${i + 1}`}>
-              <img src={fileUrl(url)} alt="" loading="lazy" />
-            </button>
-          </li>
-        ))}
-      </ul>
-
-      <dialog ref={dialog} className="lightbox" onClose={() => setOpen(null)} onClick={(e) => e.target === dialog.current && dialog.current.close()}>
-        {open !== null && (
+    <div className="gallery-page">
+      <div className="gallery-container">
+        {error ? (
+          <p className="gallery-error-text">{t(`errors.${error}`)}</p>
+        ) : !album ? (
+          <div className="gallery-loading">{t("common.loading")}</div>
+        ) : (
           <>
-            <img src={fileUrl(album.pictures[open])} alt="" />
-            <div className="lightbox-bar">
-              <button className="icon-btn" onClick={() => step(-1)} aria-label={t('pager.previous')}><ChevronLeftIcon size={20} /></button>
-              <span>{open + 1} / {album.pictures.length}</span>
-              <button className="icon-btn" onClick={() => step(1)} aria-label={t('pager.next')}><ChevronRightIcon size={20} /></button>
-              <button className="btn btn-outline" onClick={() => dialog.current.close()}>{t('gallery.close')}</button>
-            </div>
+            <h1 className="gallery-heading">{album.title}</h1>
+
+            {album.pictures.length === 0 ? (
+              <p className="gallery-empty-text">{t("gallery.emptyAlbum")}</p>
+            ) : (
+              <div className="gallery-grid">
+                {album.pictures.map((url, index) => (
+                  <div
+                    key={url}
+                    className="gallery-album-card"
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setLightboxIndex(index)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") setLightboxIndex(index);
+                    }}
+                  >
+                    <img
+                      src={fileUrl(url)}
+                      alt={`${album.title} ${index + 1}`}
+                      className="gallery-album-image"
+                      loading="lazy"
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
           </>
         )}
-      </dialog>
 
-      <Link className="btn btn-outline" to="/gallery">{t('gallery.back')}</Link>
-    </section>
-  )
+        <div className="gallery-load-more-container">
+          <button
+            type="button"
+            className="gallery-load-more-button"
+            onClick={() => navigate("/gallery")}
+          >
+            {t("gallery.back")}
+          </button>
+        </div>
+      </div>
+
+      {album && lightboxIndex !== null && (
+        <div className="gallery-lightbox-backdrop" onClick={closeLightbox}>
+          <div className="gallery-lightbox-content" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="gallery-lightbox-close" onClick={closeLightbox} aria-label={t("gallery.close")}>
+              ×
+            </button>
+            <h2 className="gallery-lightbox-title">{album.title}</h2>
+            <div
+              className="gallery-lightbox-main"
+              role="button"
+              tabIndex={0}
+              aria-label={t("gallery.fullscreenOpen")}
+              title={t("gallery.zoomHint")}
+              onClick={() => setIsFullscreenOpen(true)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setIsFullscreenOpen(true);
+                }
+              }}
+            >
+              <img src={fileUrl(album.pictures[lightboxIndex])} alt={album.title} />
+            </div>
+            {album.pictures.length > 1 && (
+              <div className="gallery-lightbox-thumbnails">
+                {album.pictures.map((url, index) => (
+                  <img
+                    key={url}
+                    src={fileUrl(url)}
+                    alt=""
+                    className={`gallery-lightbox-thumbnail${index === lightboxIndex ? " active" : ""}`}
+                    onClick={() => setLightboxIndex(index)}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {album && lightboxIndex !== null && isFullscreenOpen && (
+        <FullscreenImage
+          src={fileUrl(album.pictures[lightboxIndex])}
+          alt={album.title}
+          onClose={() => setIsFullscreenOpen(false)}
+        />
+      )}
+    </div>
+  );
 }
+
+export default AlbumPage;

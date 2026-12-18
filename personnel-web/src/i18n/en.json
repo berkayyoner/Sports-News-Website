@@ -3,13 +3,20 @@
     "staff": "Staff",
     "theme": "Light / dark theme",
     "language": "Language",
-    "logout": "Log out"
+    "logout": "Log out",
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme"
   },
   "sidebar": {
     "title": "Menu",
     "home": "Home",
     "open": "Open menu",
-    "close": "Close menu"
+    "close": "Close menu",
+    "toggle": "Open / close menu",
+    "groups": {
+      "content": "Content",
+      "administration": "Administration"
+    }
   },
   "sections": {
     "news": "News",
@@ -36,7 +43,10 @@
   "home": {
     "welcome": "Welcome",
     "pick": "Pick a section to work on.",
-    "noPermission": "Your account has no permissions yet. Ask your manager for a permission group."
+    "noPermission": "Your account has no permissions yet. Ask your manager for a permission group.",
+    "greeting": "Hello, {name}",
+    "description": "Pick a section from the menu on the left or from the links below.",
+    "quickLinks": "Quick links"
   },
   "common": {
     "loading": "Loading...",
@@ -62,7 +72,9 @@
     "title": "Staff Login",
     "email": "Email",
     "password": "Password",
-    "login": "Log in"
+    "login": "Log in",
+    "brandSubtitle": "Staff panel",
+    "loggingIn": "Logging in..."
   },
   "errors": {
     "INVALID_CREDENTIALS": "Wrong email or password.",
@@ -119,7 +131,9 @@
       "USER": "Member",
       "VIP": "VIP"
     },
-    "confirmDelete": "The account of {name} will be closed."
+    "confirmDelete": "The account of {name} will be closed.",
+    "clickToMakeVip": "Click to make VIP",
+    "clickToMakeMember": "Click to make a member"
   },
   "permissions": {
     "areas": {
@@ -163,7 +177,8 @@
     "noGroups": "There are no permission groups yet.",
     "permissionCount": "{count} permissions",
     "locked": "Your permissions are not enough to change this account.",
-    "confirmDelete": "The account of {name} will be closed."
+    "confirmDelete": "The account of {name} will be closed.",
+    "newPassword": "New password"
   },
   "categories": {
     "add": "New category",
@@ -173,7 +188,9 @@
     "enHint": "If left empty, the English site shows the Turkish name.",
     "slug": "Address (slug)",
     "slugHint": "Lowercase letters, digits and dashes. Made from the Turkish name.",
-    "confirmDelete": "The category \"{name}\" will be deleted."
+    "confirmDelete": "The category \"{name}\" will be deleted.",
+    "names": "Translations",
+    "name": "Category name"
   },
   "news": {
     "add": "New article",
@@ -208,7 +225,13 @@
     "confirmDelete": "The article \"{title}\" will be deleted.",
     "imageUpload": "Upload picture",
     "publishedAt": "Publish date",
-    "publishedAtHint": "Optional. Left empty, the news counts as published the first time it goes live."
+    "publishedAtHint": "Optional. Left empty, the news counts as published the first time it goes live.",
+    "translations": "Translations",
+    "publishing": "Publishing",
+    "photo": "Photo",
+    "slot": "Slot",
+    "yes": "Yes",
+    "no": "No"
   },
   "teams": {
     "add": "New team",
@@ -216,7 +239,8 @@
     "name": "Team name",
     "logoUrl": "Logo address",
     "logoHint": "Optional. A square image or one with a transparent background looks best.",
-    "confirmDelete": "The team \"{name}\" will be deleted."
+    "confirmDelete": "The team \"{name}\" will be deleted.",
+    "logo": "Logo"
   },
   "matches": {
     "add": "New match",
@@ -232,7 +256,8 @@
     "competition": "League / cup",
     "stadium": "Stadium",
     "needTeams": "You need at least two teams to add a match.",
-    "confirmDelete": "{home} - {away} will be removed from the calendar."
+    "confirmDelete": "{home} - {away} will be removed from the calendar.",
+    "show": "Show"
   },
   "upload": {
     "choose": "Upload picture",
@@ -247,7 +272,8 @@
     "confirmDelete": "The writer \"{name}\" will be deleted.",
     "none": "No writer",
     "label": "Writer",
-    "hint": "Optional. When chosen the news is shown as a column of that writer."
+    "hint": "Optional. When chosen the news is shown as a column of that writer.",
+    "photo": "Photo"
   },
   "albums": {
     "add": "New album",
@@ -258,5 +284,26 @@
     "addPictures": "Add pictures",
     "coverHint": "The first picture is the cover of the album.",
     "confirmDelete": "The album \"{title}\" will be deleted."
+  },
+  "pagination": {
+    "previous": "Previous",
+    "next": "Next",
+    "pageInfo": "Page {current} of {total}",
+    "noPages": "No pages"
+  },
+  "languages": {
+    "tr": "Turkish",
+    "en": "English",
+    "add": "Add {language}",
+    "remove": "Remove the {language} text"
+  },
+  "search": {
+    "news": "Search by news title...",
+    "writers": "Search by writer name...",
+    "albums": "Search by album name...",
+    "categories": "Search by category...",
+    "matches": "Search by team, league or stadium...",
+    "teams": "Search by team name...",
+    "groups": "Search by group name..."
   }
 }

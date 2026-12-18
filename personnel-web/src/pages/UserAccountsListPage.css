@@ -1,0 +1,187 @@
+.users-list-container {
+  padding: 1.5rem;
+  background-color: transparent;
+  color: var(--color-text-primary);
+  min-height: 100vh;
+}
+
+.users-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.users-list-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.error-message {
+  padding: 1rem;
+  background-color: #fbe4e6;
+  color: #c5192d;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  border-left: 4px solid #c5192d;
+}
+
+.loading,
+.empty-state {
+  padding: 2rem;
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.users-table thead {
+  background-color: var(--color-button-bg);
+  color: var(--color-button-text);
+  font-weight: 600;
+}
+
+.users-table th {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  border-bottom: 2px solid var(--color-border);
+  font-size: 0.9rem;
+}
+
+.users-table th.sortable-th {
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.users-table th.sortable-th:hover {
+  opacity: 0.8;
+}
+
+.users-table td {
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
+
+.users-table tbody tr:hover {
+  background-color: rgba(218, 31, 38, 0.05);
+}
+
+.status-toggle {
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  min-width: 80px;
+}
+
+.status-toggle.active {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status-toggle.inactive {
+  background-color: #ffebee;
+  color: #c5192d;
+}
+
+.status-toggle:hover {
+  opacity: 0.85;
+}
+
+.text-active {
+  color: #2e7d32;
+  font-weight: 500;
+}
+
+.tier-toggle {
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  min-width: 80px;
+}
+
+.tier-toggle.vip {
+  background-color: #fff8e1;
+  color: #b8860b;
+}
+
+.tier-toggle.standard {
+  background-color: var(--table-bg);
+  color: var(--text-secondary);
+}
+
+.tier-toggle:hover {
+  opacity: 0.85;
+}
+
+.text-inactive {
+  color: #c5192d;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  padding: 0.4rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.action-btn.delete {
+  background-color: transparent;
+  color: #c5192d;
+  border: 1px solid #c5192d;
+}
+
+.action-btn.delete:hover {
+  background-color: #c5192d;
+  color: #ffffff;
+}
+
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ban-status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: rgba(211, 47, 47, 0.12);
+  color: #d32f2f;
+  white-space: nowrap;
+}
+
+.ban-status-none {
+  color: var(--color-text-secondary);
+}

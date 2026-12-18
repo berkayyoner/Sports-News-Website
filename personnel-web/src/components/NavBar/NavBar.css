@@ -1,0 +1,264 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 2rem;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  cursor: pointer;
+  /* Let the logo render larger than the navbar's own row height without
+     growing the bar itself - see user-web's NavBar.css for the same fix
+     and its rationale. */
+  margin: -8px 0;
+}
+
+.navbar-brand-text {
+  display: flex;
+  flex-direction: column;
+  margin-left: 0.6rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.navbar-brand-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.navbar-brand-subtitle {
+  font-size: 0.65rem;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.02em;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Personnel Name with Hover Logout */
+.name-wrapper {
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-height: 32px;
+}
+
+.personnel-name {
+  color: var(--color-text-primary);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.logout-btn {
+  display: none;
+  background-color: var(--color-accent-red);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  margin-left: 8px;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.logout-btn:hover {
+  opacity: 0.8;
+}
+
+.name-wrapper:hover .logout-btn {
+  display: inline-block;
+}
+
+/* Navigation Buttons */
+.nav-button {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.nav-button:hover {
+  background-color: var(--color-background);
+  border-color: var(--color-accent-red);
+  color: var(--color-accent-red);
+}
+
+.color-mode-toggle {
+  padding: 6px 10px;
+}
+
+.color-mode-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+
+/* Login variant: the bar is part of the sign-in panel. It is not sticky, has
+   no background or border, and only the colour mode and language controls
+   are shown (the brand block is already in the login brand panel). */
+.navbar.navbar-login {
+  position: static;
+  background-color: transparent;
+  border-bottom: none;
+  padding: 0;
+  justify-content: flex-end;
+  z-index: auto;
+}
+
+.navbar-login .navbar-left {
+  display: none;
+}
+
+/* Drawer toggle: only shown on phones and tablets (the desktop sidebar has
+   its own chevron toggle). Sized for touch (>= 40px). */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.navbar-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--color-text-primary);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar-menu-toggle:hover,
+.navbar-menu-toggle:focus-visible {
+  border-color: var(--color-accent-red);
+  color: var(--color-accent-red);
+  outline: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.5rem 0.75rem;
+    gap: 8px;
+  }
+
+  .navbar-menu-toggle {
+    display: inline-flex;
+  }
+
+  .navbar-logo {
+    margin: -8px 0;
+    min-width: 0;
+  }
+
+  .navbar-brand-subtitle {
+    display: none;
+  }
+
+  .navbar-brand-name {
+    font-size: 0.9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+  }
+
+  .navbar-right {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .nav-button {
+    padding: 4px 8px;
+    font-size: 12px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .color-mode-toggle {
+    padding: 4px 8px;
+  }
+
+  /* Touch devices have no hover, so the logout button must always be
+     reachable on phones and tablets. */
+  .name-wrapper {
+    min-height: 40px;
+    min-width: 0;
+  }
+
+  .personnel-name {
+    font-size: 12px;
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .logout-btn {
+    display: inline-block;
+    padding: 8px 10px;
+    min-height: 40px;
+    font-size: 11px;
+    margin-left: 4px;
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar-brand-text {
+    display: none;
+  }
+
+  /* Keep the name out of the way on small phones; logout stays visible. */
+  .personnel-name {
+    display: none;
+  }
+
+  .logout-btn {
+    margin-left: 0;
+  }
+
+  .navbar-right {
+    gap: 6px;
+  }
+
+  .navbar-left {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 380px) {
+  .logout-btn {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+}

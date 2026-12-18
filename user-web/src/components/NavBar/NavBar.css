@@ -1,0 +1,312 @@
+.navbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 2rem;
+  background-color: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+/* Logo section - Left */
+.navbar-logo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+  /* The logo renders larger than the navbar's own row height without
+     growing the bar itself: a negative vertical margin keeps the flex
+     row's cross-axis size (and so the bar's total height) anchored to
+     what it was at the old 40px logo size, while the logo overflows it
+     slightly and reads as noticeably bigger. */
+  margin: -8px 0;
+}
+
+.navbar-logo-link:hover {
+  opacity: 0.8;
+}
+
+.navbar-brand-text {
+  display: flex;
+  flex-direction: column;
+  margin-left: 0.6rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.navbar-brand-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.navbar-brand-subtitle {
+  font-size: 0.65rem;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.02em;
+}
+
+/* Search - icon button in the actions group (left of the notification bell).
+   The wrapper stays in normal flow; the expanded form is absolutely
+   positioned against the navbar so opening it never shifts other actions. */
+.navbar-search-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-search-toggle {
+  border-radius: 50%;
+}
+
+.navbar-search-toggle[aria-expanded="true"] {
+  background-color: var(--color-surface);
+}
+
+/* Desktop: pill centred in the navbar. It starts from the icon's side (right)
+   and slides left to the middle while fading in. Width leaves room for the
+   logo on the left and the action group on the right. */
+.navbar-search {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transform-origin: right center;
+  z-index: 1001;
+  width: clamp(180px, calc(100% - 640px), 500px);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 32px;
+  padding: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  animation: navbar-search-slide-in 300ms ease-out both;
+}
+
+.navbar-search.is-closing {
+  animation-name: navbar-search-slide-out;
+  animation-timing-function: ease-in;
+}
+
+@keyframes navbar-search-slide-in {
+  from {
+    opacity: 0;
+    transform: translate(calc(-50% + 28vw), -50%) scaleX(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scaleX(1);
+  }
+}
+
+@keyframes navbar-search-slide-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scaleX(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + 28vw), -50%) scaleX(0.4);
+  }
+}
+
+.navbar-search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 1rem;
+  padding: 0.25rem;
+}
+
+.navbar-search-input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.navbar-search-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  color: var(--color-text-primary);
+  transition: color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar-search-btn:hover {
+  color: var(--color-accent-red);
+}
+
+.search-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Actions section - Right */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.navbar-link-button {
+  padding: 0.5rem 1rem;
+  background-color: var(--color-button-bg);
+  color: var(--color-button-text);
+  text-decoration: none;
+  border-radius: 20px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: 1px solid var(--color-accent-red);
+  cursor: pointer;
+}
+
+.navbar-link-button:hover {
+  background-color: var(--color-accent-red);
+  color: white;
+}
+
+.navbar-action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  color: var(--color-text-primary);
+  border-radius: 20px;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.navbar-action-btn:hover {
+  background-color: var(--color-surface);
+}
+
+.navbar-color-toggle {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.color-mode-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.navbar-login-btn {
+  color: var(--color-text-primary);
+}
+
+.login-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .navbar {
+    gap: 0.75rem;
+    padding: 0.6rem;
+  }
+
+  .navbar-brand-subtitle {
+    display: none;
+  }
+
+  /* Mobile: the search form drops down below the navbar (full width with
+     side margins). Logo and actions stay on the single top row. */
+  .navbar-search {
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: auto;
+    margin: 0.4rem 0.6rem 0;
+    transform: none;
+    transform-origin: top center;
+    padding: 0.5rem 0.75rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    animation-name: navbar-search-drop-in;
+  }
+
+  .navbar-search.is-closing {
+    animation-name: navbar-search-drop-out;
+  }
+}
+
+@keyframes navbar-search-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem) scaleY(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes navbar-search-drop-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-0.75rem) scaleY(0.6);
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar {
+    padding: 0.45rem;
+    gap: 0.75rem;
+  }
+
+  .navbar-brand-text {
+    display: none;
+  }
+
+  .navbar-search-input {
+    font-size: 0.875rem;
+  }
+
+  .navbar-link-button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.875rem;
+  }
+
+  .navbar-action-btn {
+    min-width: 36px;
+    min-height: 36px;
+    font-size: 1rem;
+  }
+}
+
+/* Reduced motion: no slide/drop animations; open and close are instant
+   (NavBar.js also skips the delayed unmount in this case). */
+@media (prefers-reduced-motion: reduce) {
+  .navbar-search,
+  .navbar-search.is-closing {
+    animation: none;
+  }
+}

@@ -1,0 +1,60 @@
+/* YouTube-style single pill: [thumb-up count] | [thumb-down] */
+
+.news-reaction-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background-color: var(--color-surface);
+  overflow: hidden;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.news-reaction-btn {
+  height: 100%;
+  padding: 0 12px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.news-reaction-btn:hover,
+.news-reaction-btn:focus-visible {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  outline: none;
+}
+
+.news-reaction-btn-active,
+.news-reaction-btn-active:hover {
+  color: var(--color-accent-red);
+}
+
+.news-reaction-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.news-reaction-count {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: inherit;
+  min-width: 0.5rem;
+  text-align: left;
+}
+
+.news-reaction-divider {
+  width: 1px;
+  height: 20px;
+  background-color: var(--color-border);
+  flex-shrink: 0;
+}

@@ -4,9 +4,9 @@ import api from '../../api/client'
 import errorCode from '../../api/errorCode'
 import { useCan, useFormatDate, useLoad } from '../../hooks'
 import useT from '../../i18n/useT'
-import ConfirmDialog from '../../components/ConfirmDialog'
-import Pager from '../../components/Pager'
-import { ArrowDownIcon, ArrowUpIcon, EditIcon, PinIcon, PlusIcon, TrashIcon } from '../../components/Icons'
+import ConfirmDialog from '../../components/ConfirmDialog/ConfirmDialog'
+import Pagination from '../../components/Pagination/Pagination'
+import SearchBar from '../../components/SearchBar/SearchBar'
 import NewsForm from './NewsForm'
 
 const PAGE_SIZE = 20
@@ -32,6 +32,7 @@ function NewsList() {
   const page = Number(params.get('page')) || 0
   const [confirm, setConfirm] = useState(null)
   const [pinError, setPinError] = useState(null)
+  const [searchTerm, setSearchTerm] = useState('')
 
   const list = useLoad(
     () => api.get('/api/manage/news', { params: { status: status || undefined, page, size: PAGE_SIZE } }).then((r) => r.data),
@@ -80,115 +81,149 @@ function NewsList() {
     })
   }
 
+  const rows = (list.data?.items ?? []).filter((row) => row.title.toLowerCase().includes(searchTerm.toLowerCase()))
+  const showActions = can('NEWS_EDIT') || can('NEWS_DELETE')
+
   return (
-    <section>
-      <header className="page-head">
+    <div className="news-list-container">
+      <div className="news-list-header">
         <h1>{t('sections.news')}</h1>
-        {list.data && <span className="muted">{t('common.total').replace('{count}', list.data.totalItems)}</span>}
         {can('NEWS_ADD') && (
-          <Link className="btn" to="new"><PlusIcon size={18} />{t('news.add')}</Link>
+          <Link to="/news/new" className="btn-primary">{t('news.add')}</Link>
         )}
-      </header>
+      </div>
 
-      <div className="pinned-box">
-        <h2><PinIcon size={18} />{t('news.pinned')} <span className="muted">{pinnedIds.length} / {MAX_PINNED}</span></h2>
-        {pinned.data && pinned.data.length === 0 && <p className="muted">{t('news.noPinned')}</p>}
-        {pinned.data && pinned.data.length > 0 && (
-          <ol>
-            {pinned.data.map((row, i) => (
-              <li key={row.id}>
-                <span>{row.title}</span>
-                {can('NEWS_EDIT') && (
-                  <span className="pinned-actions">
-                    <button className="icon-btn" onClick={() => move(i, -1)} disabled={i === 0} aria-label={t('news.moveUp')} title={t('news.moveUp')}>
-                      <ArrowUpIcon size={16} />
-                    </button>
-                    <button className="icon-btn" onClick={() => move(i, 1)} disabled={i === pinned.data.length - 1} aria-label={t('news.moveDown')} title={t('news.moveDown')}>
-                      <ArrowDownIcon size={16} />
-                    </button>
-                    <button className="icon-btn" onClick={() => togglePin(row)}>{t('news.unpin')}</button>
-                  </span>
-                )}
-              </li>
+      <div className="join-forms-toolbar">
+        <label className="join-forms-filter" htmlFor="news-status">
+          <span>{t('news.status')}</span>
+          <select
+            id="news-status"
+            className="join-forms-select"
+            value={status}
+            onChange={(e) => go({ status: e.target.value })}
+          >
+            {FILTERS.map((f) => (
+              <option key={f} value={f}>{t(`news.filters.${f || 'ALL'}`)}</option>
             ))}
-          </ol>
+          </select>
+        </label>
+
+        <div className="join-forms-actions">
+          <div className="join-forms-search">
+            <SearchBar value={searchTerm} onChange={setSearchTerm} placeholder={t('search.news')} />
+          </div>
+        </div>
+      </div>
+
+      <section className="pinned-section">
+        <h2>{t('news.pinned')} ({pinnedIds.length} / {MAX_PINNED})</h2>
+        {pinned.data && pinned.data.length === 0 && <div className="empty-state">{t('news.noPinned')}</div>}
+        {pinned.data && pinned.data.length > 0 && (
+          <div className="pinned-list">
+            {pinned.data.map((row, i) => (
+              <div key={row.id} className="pinned-item">
+                {can('NEWS_EDIT') && (
+                  <div className="pinned-move">
+                    <button
+                      type="button"
+                      className="btn-move"
+                      onClick={() => move(i, -1)}
+                      disabled={i === 0}
+                      aria-label={t('news.moveUp')}
+                      title={t('news.moveUp')}
+                    >
+                      ▲
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-move"
+                      onClick={() => move(i, 1)}
+                      disabled={i === pinned.data.length - 1}
+                      aria-label={t('news.moveDown')}
+                      title={t('news.moveDown')}
+                    >
+                      ▼
+                    </button>
+                  </div>
+                )}
+                <div className="pinned-info">
+                  <span className="pin-order">{t('news.slot')} {i + 1}</span>
+                  <span className="pin-title">{row.title}</span>
+                </div>
+                {can('NEWS_EDIT') && (
+                  <button className="btn-unpin" onClick={() => togglePin(row)}>{t('news.unpin')}</button>
+                )}
+              </div>
+            ))}
+          </div>
         )}
-        {pinError && <p className="form-error" role="alert">{t(`errors.${pinError}`)}</p>}
-      </div>
+      </section>
 
-      <div className="tabs" role="tablist">
-        {FILTERS.map((f) => (
-          <button key={f} role="tab" aria-selected={status === f} className={status === f ? 'active' : ''} onClick={() => go({ status: f })}>
-            {t(`news.filters.${f || 'ALL'}`)}
-          </button>
-        ))}
-      </div>
+      {pinError && <div className="error-message">{t(`errors.${pinError}`)}</div>}
+      {list.error && <div className="error-message">{t(`errors.${list.error}`)}</div>}
 
-      {list.loading && !list.data && <p className="loading">{t('common.loading')}</p>}
-      {list.error && <p className="form-error" role="alert">{t(`errors.${list.error}`)}</p>}
-      {list.data && list.data.items.length === 0 && <p className="empty">{t('common.empty')}</p>}
-
-      {list.data && list.data.items.length > 0 && (
-        <div className="table-wrap">
-          <table className="table">
+      {list.loading && !list.data ? (
+        <div className="loading">{t('common.loading')}</div>
+      ) : rows.length === 0 ? (
+        <div className="empty-state">{t('common.empty')}</div>
+      ) : (
+        <>
+          <table className="news-table">
             <thead>
               <tr>
                 <th>{t('news.title')}</th>
                 <th>{t('news.category')}</th>
-                <th>{t('news.status')}</th>
                 <th>{t('news.updated')}</th>
-                <th aria-label={t('common.actions')} />
+                <th>{t('news.pinned')}</th>
+                <th>{t('news.status')}</th>
+                {showActions && <th>{t('common.actions')}</th>}
               </tr>
             </thead>
             <tbody>
-              {list.data.items.map((row) => {
+              {rows.map((row) => {
                 const isPinned = pinnedIds.includes(row.id)
                 const canPin = row.status === 'PUBLISHED' && (isPinned || pinnedIds.length < MAX_PINNED)
                 return (
                   <tr key={row.id}>
-                    <td className="news-title">
-                      {isPinned && <PinIcon size={14} />}
-                      {row.title}
-                    </td>
+                    <td>{row.title}</td>
                     <td>{row.category}</td>
+                    <td>{formatDate(row.updatedAt)}</td>
+                    <td>{isPinned ? t('news.yes') : t('news.no')}</td>
                     <td>
-                      <span className={row.status === 'PUBLISHED' ? 'badge badge-red' : 'badge'}>{t(`news.statuses.${row.status}`)}</span>
+                      <span className={`news-status-badge ${row.status === 'PUBLISHED' ? 'news-status-approved' : 'news-status-pending_review'}`}>
+                        {t(`news.statuses.${row.status}`)}
+                      </span>
                     </td>
-                    <td className="date">{formatDate(row.updatedAt)}</td>
-                    <td className="actions">
-                      {can('NEWS_EDIT') && (
-                        <>
-                          <button
-                            className={isPinned ? 'icon-btn pinned' : 'icon-btn'}
-                            onClick={() => togglePin(row)}
-                            disabled={!canPin}
-                            aria-pressed={isPinned}
-                            aria-label={t(isPinned ? 'news.unpin' : 'news.pin')}
-                            title={row.status !== 'PUBLISHED' ? t('errors.NEWS_NOT_PUBLISHED') : t(isPinned ? 'news.unpin' : canPin ? 'news.pin' : 'errors.TOO_MANY_PINNED')}
-                          >
-                            <PinIcon size={18} />
-                          </button>
-                          <Link className="icon-btn" to={String(row.id)} title={t('common.edit')} aria-label={t('common.edit')}>
-                            <EditIcon size={18} />
-                          </Link>
-                        </>
-                      )}
-                      {can('NEWS_DELETE') && (
-                        <button className="icon-btn" onClick={() => askDelete(row)} title={t('common.delete')} aria-label={t('common.delete')}>
-                          <TrashIcon size={18} />
-                        </button>
-                      )}
-                    </td>
+                    {showActions && (
+                      <td className="actions">
+                        {can('NEWS_EDIT') && (
+                          <>
+                            <button
+                              className="action-btn"
+                              onClick={() => togglePin(row)}
+                              disabled={!canPin}
+                              title={row.status !== 'PUBLISHED' ? t('errors.NEWS_NOT_PUBLISHED') : canPin || isPinned ? '' : t('errors.TOO_MANY_PINNED')}
+                            >
+                              {t(isPinned ? 'news.unpin' : 'news.pin')}
+                            </button>
+                            <Link to={`/news/${row.id}`} className="action-link">{t('common.edit')}</Link>
+                          </>
+                        )}
+                        {can('NEWS_DELETE') && (
+                          <button className="action-btn delete" onClick={() => askDelete(row)}>{t('common.delete')}</button>
+                        )}
+                      </td>
+                    )}
                   </tr>
                 )
               })}
             </tbody>
           </table>
-        </div>
+          <Pagination page={list.data.page} totalPages={list.data.totalPages} onPageChange={(p) => go({ status, page: p })} />
+        </>
       )}
 
-      {list.data && <Pager page={list.data.page} totalPages={list.data.totalPages} onChange={(p) => go({ status, page: p })} />}
       <ConfirmDialog request={confirm} onClose={() => setConfirm(null)} />
-    </section>
+    </div>
   )
 }

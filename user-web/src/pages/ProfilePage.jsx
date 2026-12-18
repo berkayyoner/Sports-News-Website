@@ -1,81 +1,98 @@
-import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { useSelector } from 'react-redux'
-import api from '../api/client'
-import errorCode from '../api/errorCode'
-import useT from '../i18n/useT'
-import formatDate from '../i18n/formatDate'
-import Avatar from '../components/Avatar'
-import { CalendarIcon, EditIcon } from '../components/Icons'
-import { PLATFORMS } from '../components/socialPlatforms'
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { useSelector } from "react-redux";
+import api, { fileUrl } from "../api/client";
+import errorCode from "../api/errorCode";
+import useT from "../i18n/useT";
+import formatDate from "../i18n/formatDate";
+import BrandLogo from "../components/BrandLogo/BrandLogo";
+import SocialLinksRow from "../components/SocialLinksRow/SocialLinksRow";
+import "./ProfilePage.css";
 
-export default function ProfilePage() {
-  const t = useT()
-  const { id } = useParams()
-  const me = useSelector((s) => s.auth.user)
-  const lang = useSelector((s) => s.settings.lang)
-  const [profile, setProfile] = useState(null)
-  const [error, setError] = useState(null)
+function ProfilePage() {
+  const t = useT();
+  const navigate = useNavigate();
+  const { id } = useParams();
+  const me = useSelector((s) => s.auth.user);
+  const lang = useSelector((s) => s.settings.lang);
+  const [profile, setProfile] = useState(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    let cancelled = false
-    setProfile(null)
-    setError(null)
+    let cancelled = false;
+    setProfile(null);
+    setError(null);
     api
       .get(`/api/profiles/${id}`)
       .then(({ data }) => !cancelled && setProfile(data))
-      .catch((e) => !cancelled && setError(errorCode(e)))
+      .catch((e) => !cancelled && setError(errorCode(e)));
     // a quick switch between two profiles must not show the first one's answer
-    return () => { cancelled = true }
-  }, [id])
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
 
   if (error) {
     return (
-      <section className="not-found">
-        <h1>{error === 'USER_NOT_FOUND' ? t('profile.notFound') : t(`errors.${error}`)}</h1>
-        <Link className="btn" to="/">{t('notFound.back')}</Link>
-      </section>
-    )
+      <div className="profile-container">
+        <div className="profile-error">
+          <h2>{error === "USER_NOT_FOUND" ? t("profile.notFound") : t(`errors.${error}`)}</h2>
+          <Link to="/">{t("notFound.back")}</Link>
+        </div>
+      </div>
+    );
   }
-  if (!profile) return <p className="loading">{t('common.loading')}</p>
 
-  const isMine = me?.id === profile.id
-  const joined = formatDate(profile.joinedAt, lang, { month: 'long', year: 'numeric' })
+  if (!profile) {
+    return (
+      <div className="profile-container">
+        <div className="profile-loading">
+          <p>{t("common.loading")}</p>
+        </div>
+      </div>
+    );
+  }
+
+  const isMine = me?.id === profile.id;
 
   return (
-    <section className="profile">
-      <Avatar name={profile.fullName} photoUrl={profile.photoUrl} size={112} />
+    <div className="profile-container">
+      <div className="profile-content">
+        {/* Profile header with picture and name */}
+        <div className="profile-header">
+          <div className="profile-picture">
+            {profile.photoUrl ? (
+              <img src={fileUrl(profile.photoUrl)} alt={profile.fullName} className="profile-image" />
+            ) : (
+              <div className="profile-placeholder">
+                <BrandLogo size="large" />
+              </div>
+            )}
+          </div>
 
-      <div className="profile-body">
-        <h1>{profile.fullName}</h1>
-        <p className="profile-joined">
-          <CalendarIcon size={16} />
-          {t('profile.joined')} {joined}
-        </p>
-        {profile.bio && <p className="profile-bio">{profile.bio}</p>}
+          <div className="profile-info">
+            <h1 className="profile-name">{profile.fullName}</h1>
 
-        {profile.socialLinks.length > 0 && (
-          <ul className="social-links">
-            {profile.socialLinks.map((link) => {
-              const { name, Icon } = PLATFORMS[link.platform] || PLATFORMS.WEBSITE
-              return (
-                <li key={link.platform}>
-                  <a href={link.url} target="_blank" rel="noopener noreferrer nofollow" aria-label={name} title={name}>
-                    <Icon size={18} />
-                  </a>
-                </li>
-              )
-            })}
-          </ul>
-        )}
+            {profile.bio && <p className="profile-description">{profile.bio}</p>}
+            {profile.joinedAt && (
+              <p className="profile-meta">
+                {t("profile.joined")} {formatDate(profile.joinedAt, lang, { month: "long", year: "numeric" })}
+              </p>
+            )}
 
-        {isMine && (
-          <Link className="btn btn-outline" to="/profile/edit">
-            <EditIcon size={16} />
-            {t('profile.edit')}
-          </Link>
-        )}
+            <SocialLinksRow socialLinks={profile.socialLinks} />
+
+            {/* Edit Profile button (only visible to owner) */}
+            {isMine && (
+              <button className="profile-edit-btn" onClick={() => navigate("/profile/edit")}>
+                {t("profile.edit")}
+              </button>
+            )}
+          </div>
+        </div>
       </div>
-    </section>
-  )
+    </div>
+  );
 }
+
+export default ProfilePage;

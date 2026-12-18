@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { Link, Route, Routes } from 'react-router-dom'
-import api from '../../api/client'
+import api, { fileUrl } from '../../api/client'
 import { useCan, useLoad } from '../../hooks'
 import useT from '../../i18n/useT'
-import ConfirmDialog from '../../components/ConfirmDialog'
-import TeamLogo from '../../components/TeamLogo'
-import { EditIcon, PlusIcon, TrashIcon } from '../../components/Icons'
+import ConfirmDialog from '../../components/ConfirmDialog/ConfirmDialog'
+import SearchBar from '../../components/SearchBar/SearchBar'
 import TeamForm from './TeamForm'
 
 export default function TeamsPage() {
@@ -22,6 +21,7 @@ function TeamList() {
   const t = useT()
   const can = useCan()
   const [confirm, setConfirm] = useState(null)
+  const [searchTerm, setSearchTerm] = useState('')
   const { data, error, loading, reload } = useLoad(() => api.get('/api/manage/teams').then((r) => r.data), [])
   const showActions = can('TEAMS_EDIT') || can('TEAMS_DELETE')
 
@@ -35,56 +35,65 @@ function TeamList() {
     })
   }
 
+  const teams = (data ?? []).filter((team) => team.name.toLowerCase().includes(searchTerm.toLowerCase()))
+
   return (
-    <section>
-      <header className="page-head">
+    <div className="team-list-container">
+      <div className="team-list-header">
         <h1>{t('sections.teams')}</h1>
         {can('TEAMS_ADD') && (
-          <Link className="btn" to="new"><PlusIcon size={18} />{t('teams.add')}</Link>
+          <Link to="/teams/new" className="btn-primary">{t('teams.add')}</Link>
         )}
-      </header>
+      </div>
+      <div className="list-toolbar">
+        <SearchBar value={searchTerm} onChange={setSearchTerm} placeholder={t('search.teams')} />
+      </div>
 
-      {loading && <p className="loading">{t('common.loading')}</p>}
-      {error && <p className="form-error" role="alert">{t(`errors.${error}`)}</p>}
-      {data && data.length === 0 && <p className="empty">{t('common.empty')}</p>}
+      {error && <div className="error-message">{t(`errors.${error}`)}</div>}
 
-      {data && data.length > 0 && (
-        <div className="table-wrap">
-          <table className="table">
-            <thead>
-              <tr>
-                <th>{t('teams.name')}</th>
-                {showActions && <th aria-label={t('common.actions')} />}
-              </tr>
-            </thead>
-            <tbody>
-              {data.map((team) => (
-                <tr key={team.id}>
-                  <td>
-                    <span className="team-cell"><TeamLogo team={team} /><strong>{team.name}</strong></span>
-                  </td>
-                  {showActions && (
-                    <td className="actions">
-                      {can('TEAMS_EDIT') && (
-                        <Link className="icon-btn" to={String(team.id)} title={t('common.edit')} aria-label={t('common.edit')}>
-                          <EditIcon size={18} />
-                        </Link>
-                      )}
-                      {can('TEAMS_DELETE') && (
-                        <button className="icon-btn" onClick={() => askDelete(team)} title={t('common.delete')} aria-label={t('common.delete')}>
-                          <TrashIcon size={18} />
-                        </button>
-                      )}
-                    </td>
+      {loading ? (
+        <div className="loading">{t('common.loading')}</div>
+      ) : teams.length === 0 ? (
+        <div className="empty-state">{t('common.empty')}</div>
+      ) : (
+        <table className="team-table">
+          <thead>
+            <tr>
+              <th>{t('teams.logo')}</th>
+              <th>{t('teams.name')}</th>
+              {showActions && <th>{t('common.actions')}</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {teams.map((team) => (
+              <tr key={team.id}>
+                <td>
+                  {team.logoUrl ? (
+                    <img src={fileUrl(team.logoUrl)} alt={team.name} className="team-logo-thumbnail" />
+                  ) : (
+                    '-'
                   )}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                </td>
+                <td>
+                  <div>{team.name}</div>
+                </td>
+                {showActions && (
+                  <td className="actions">
+                    {can('TEAMS_EDIT') && (
+                      <Link to={`/teams/${team.id}`} className="action-link">{t('common.edit')}</Link>
+                    )}
+                    {can('TEAMS_DELETE') && (
+                      <button className="action-btn delete" onClick={() => askDelete(team)}>{t('common.delete')}</button>
+                    )}
+                  </td>
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
       )}
 
       <ConfirmDialog request={confirm} onClose={() => setConfirm(null)} />
-    </section>
+    </div>
   )
 }

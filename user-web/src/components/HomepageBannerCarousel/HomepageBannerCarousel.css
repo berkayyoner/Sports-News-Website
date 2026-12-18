@@ -1,0 +1,61 @@
+/* 2.5x the 800px main column width (Phase 53) = 2000px, per RULES.md
+   (raised again from 2x, itself raised from an initial 1.3x). Kept
+   centered on the same axis as .home-layout (both use margin:0 auto) so
+   it visually widens outward from the column beneath it rather than
+   shifting - already outside .home-content, so no structural change was
+   needed for RULES.md's earlier "outside of the main column" clarification.
+   Aspect ratio widened from 21/6 to 5/1 per RULES.md's follow-up ask to
+   make the banner "a little bit smaller in height". Square corners (no
+   border-radius) and a negative top margin matching .home-page's own
+   padding (2rem, stepping down at its breakpoints) so the banner sits
+   flush against the navbar above with zero gap either side, per RULES.md's
+   "no border radius... no space between banner and navigation bar...
+   no space between banner and main column" - the last of which is why
+   margin-bottom is 0 instead of the earlier 2rem gap. */
+.homepage-banner-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 2000px;
+  aspect-ratio: 5 / 1;
+  margin: -2rem auto 0 auto;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background-color: var(--color-card-bg);
+}
+
+.homepage-banner-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.homepage-banner-image.active {
+  opacity: 1;
+}
+
+/* Full width edge-to-edge in mobile view, per RULES.md - breaks out of
+   .home-page's own side padding regardless of its exact value at each
+   breakpoint via the standard 100vw/50vw full-bleed technique. Also match
+   .home-page's own padding-top step-down (1.5rem here, 1rem below) so the
+   negative top margin that removes the navbar gap stays exact. */
+@media (max-width: 768px) {
+  .homepage-banner-carousel {
+    max-width: 100vw;
+    width: 100vw;
+    margin-top: -1.5rem;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 576px) {
+  .homepage-banner-carousel {
+    margin-top: -1rem;
+  }
+}

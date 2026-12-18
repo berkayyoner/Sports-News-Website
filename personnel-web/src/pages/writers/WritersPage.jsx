@@ -1,12 +1,11 @@
 import { useState } from 'react'
 import { Link, Route, Routes } from 'react-router-dom'
-import api from '../../api/client'
+import api, { fileUrl } from '../../api/client'
 import { useCan, useLoad } from '../../hooks'
 import useT from '../../i18n/useT'
-import Avatar from '../../components/Avatar'
-import ConfirmDialog from '../../components/ConfirmDialog'
-import Pager from '../../components/Pager'
-import { EditIcon, PlusIcon, TrashIcon } from '../../components/Icons'
+import ConfirmDialog from '../../components/ConfirmDialog/ConfirmDialog'
+import Pagination from '../../components/Pagination/Pagination'
+import SearchBar from '../../components/SearchBar/SearchBar'
 import WriterForm from './WriterForm'
 
 export default function WritersPage() {
@@ -24,6 +23,7 @@ function WriterList() {
   const can = useCan()
   const [page, setPage] = useState(0)
   const [confirm, setConfirm] = useState(null)
+  const [searchTerm, setSearchTerm] = useState('')
   const { data, error, loading, reload } = useLoad(
     () => api.get('/api/manage/writers', { params: { page } }).then((r) => r.data),
     [page],
@@ -40,39 +40,58 @@ function WriterList() {
     })
   }
 
+  const writers = (data?.items ?? []).filter((w) => w.name.toLowerCase().includes(searchTerm.toLowerCase()))
+
   return (
-    <section>
-      <header className="page-head">
+    <div className="team-list-container">
+      <div className="team-list-header">
         <h1>{t('sections.writers')}</h1>
-        {can('WRITERS_ADD') && <Link className="btn" to="new"><PlusIcon size={18} />{t('writers.add')}</Link>}
-      </header>
+        {can('WRITERS_ADD') && (
+          <Link to="/writers/new" className="btn-primary">{t('writers.add')}</Link>
+        )}
+      </div>
+      <div className="list-toolbar">
+        <SearchBar value={searchTerm} onChange={setSearchTerm} placeholder={t('search.writers')} />
+      </div>
 
-      {loading && !data && <p className="loading">{t('common.loading')}</p>}
-      {error && <p className="form-error" role="alert">{t(`errors.${error}`)}</p>}
-      {data?.items.length === 0 && <p className="empty">{t('common.empty')}</p>}
+      {error && <div className="error-message">{t(`errors.${error}`)}</div>}
 
-      {data?.items.length > 0 && (
-        <div className="table-wrap">
-          <table className="table">
+      {loading && !data ? (
+        <div className="loading">{t('common.loading')}</div>
+      ) : writers.length === 0 ? (
+        <div className="empty-state">{t('common.empty')}</div>
+      ) : (
+        <>
+          <table className="team-table">
             <thead>
               <tr>
+                <th>{t('writers.photo')}</th>
                 <th>{t('writers.name')}</th>
                 <th>{t('writers.bio')}</th>
-                {showActions && <th aria-label={t('common.actions')} />}
+                {showActions && <th>{t('common.actions')}</th>}
               </tr>
             </thead>
             <tbody>
-              {data.items.map((writer) => (
+              {writers.map((writer) => (
                 <tr key={writer.id}>
-                  <td><span className="team-cell"><Avatar name={writer.name} photoUrl={writer.photoUrl} /><strong>{writer.name}</strong></span></td>
-                  <td className="muted">{writer.bio || '-'}</td>
+                  <td>
+                    {writer.photoUrl ? (
+                      <img src={fileUrl(writer.photoUrl)} alt={writer.name} className="team-logo-thumbnail" />
+                    ) : (
+                      '-'
+                    )}
+                  </td>
+                  <td>
+                    <div>{writer.name}</div>
+                  </td>
+                  <td>{writer.bio || '-'}</td>
                   {showActions && (
                     <td className="actions">
                       {can('WRITERS_EDIT') && (
-                        <Link className="icon-btn" to={String(writer.id)} title={t('common.edit')} aria-label={t('common.edit')}><EditIcon size={18} /></Link>
+                        <Link to={`/writers/${writer.id}`} className="action-link">{t('common.edit')}</Link>
                       )}
                       {can('WRITERS_DELETE') && (
-                        <button className="icon-btn" onClick={() => askDelete(writer)} title={t('common.delete')} aria-label={t('common.delete')}><TrashIcon size={18} /></button>
+                        <button className="action-btn delete" onClick={() => askDelete(writer)}>{t('common.delete')}</button>
                       )}
                     </td>
                   )}
@@ -80,11 +99,11 @@ function WriterList() {
               ))}
             </tbody>
           </table>
-        </div>
+          <Pagination page={data.page} totalPages={data.totalPages} onPageChange={setPage} />
+        </>
       )}
-      {data && <Pager page={data.page} totalPages={data.totalPages} onChange={setPage} />}
 
       <ConfirmDialog request={confirm} onClose={() => setConfirm(null)} />
-    </section>
+    </div>
   )
 }

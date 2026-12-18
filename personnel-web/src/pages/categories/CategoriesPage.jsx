@@ -3,8 +3,8 @@ import { Link, Route, Routes } from 'react-router-dom'
 import api from '../../api/client'
 import { useCan, useLoad } from '../../hooks'
 import useT from '../../i18n/useT'
-import ConfirmDialog from '../../components/ConfirmDialog'
-import { EditIcon, PlusIcon, TrashIcon } from '../../components/Icons'
+import ConfirmDialog from '../../components/ConfirmDialog/ConfirmDialog'
+import SearchBar from '../../components/SearchBar/SearchBar'
 import CategoryForm, { nameIn } from './CategoryForm'
 
 export default function CategoriesPage() {
@@ -21,7 +21,9 @@ function CategoryList() {
   const t = useT()
   const can = useCan()
   const [confirm, setConfirm] = useState(null)
+  const [searchTerm, setSearchTerm] = useState('')
   const { data, error, loading, reload } = useLoad(() => api.get('/api/manage/categories').then((r) => r.data), [])
+  const showActions = can('CATEGORIES_EDIT') || can('CATEGORIES_DELETE')
 
   function askDelete(category) {
     setConfirm({
@@ -33,58 +35,62 @@ function CategoryList() {
     })
   }
 
+  const term = searchTerm.toLowerCase()
+  const categories = (data ?? []).filter((c) =>
+    [nameIn(c, 'tr'), nameIn(c, 'en'), c.slug].some((text) => text?.toLowerCase().includes(term)),
+  )
+
   return (
-    <section>
-      <header className="page-head">
+    <div className="category-list-container">
+      <div className="category-list-header">
         <h1>{t('sections.categories')}</h1>
         {can('CATEGORIES_ADD') && (
-          <Link className="btn" to="new"><PlusIcon size={18} />{t('categories.add')}</Link>
+          <Link to="/categories/new" className="btn-primary">{t('categories.add')}</Link>
         )}
-      </header>
+      </div>
+      <div className="list-toolbar">
+        <SearchBar value={searchTerm} onChange={setSearchTerm} placeholder={t('search.categories')} />
+      </div>
 
-      {loading && <p className="loading">{t('common.loading')}</p>}
-      {error && <p className="form-error" role="alert">{t(`errors.${error}`)}</p>}
-      {data && data.length === 0 && <p className="empty">{t('common.empty')}</p>}
+      {error && <div className="error-message">{t(`errors.${error}`)}</div>}
 
-      {data && data.length > 0 && (
-        <div className="table-wrap">
-          <table className="table">
-            <thead>
-              <tr>
-                <th>{t('categories.nameTr')}</th>
-                <th>{t('categories.nameEn')}</th>
-                <th>{t('categories.slug')}</th>
-                {(can('CATEGORIES_EDIT') || can('CATEGORIES_DELETE')) && <th aria-label={t('common.actions')} />}
+      {loading ? (
+        <div className="loading">{t('common.loading')}</div>
+      ) : categories.length === 0 ? (
+        <div className="empty-state">{t('common.empty')}</div>
+      ) : (
+        <table className="category-table">
+          <thead>
+            <tr>
+              <th>{t('categories.nameTr')}</th>
+              <th>{t('categories.nameEn')}</th>
+              <th>{t('categories.slug')}</th>
+              {showActions && <th>{t('common.actions')}</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {categories.map((category) => (
+              <tr key={category.id}>
+                <td>{nameIn(category, 'tr')}</td>
+                <td>{nameIn(category, 'en') || '-'}</td>
+                <td>{category.slug}</td>
+                {showActions && (
+                  <td className="actions">
+                    {can('CATEGORIES_EDIT') && (
+                      <Link to={`/categories/${category.id}`} className="action-link">{t('common.edit')}</Link>
+                    )}
+                    {can('CATEGORIES_DELETE') && (
+                      <button className="action-btn delete" onClick={() => askDelete(category)}>{t('common.delete')}</button>
+                    )}
+                  </td>
+                )}
               </tr>
-            </thead>
-            <tbody>
-              {data.map((category) => (
-                <tr key={category.id}>
-                  <td><strong>{nameIn(category, 'tr')}</strong></td>
-                  <td>{nameIn(category, 'en') ?? <span className="muted">-</span>}</td>
-                  <td><code>{category.slug}</code></td>
-                  {(can('CATEGORIES_EDIT') || can('CATEGORIES_DELETE')) && (
-                    <td className="actions">
-                      {can('CATEGORIES_EDIT') && (
-                        <Link className="icon-btn" to={String(category.id)} title={t('common.edit')} aria-label={t('common.edit')}>
-                          <EditIcon size={18} />
-                        </Link>
-                      )}
-                      {can('CATEGORIES_DELETE') && (
-                        <button className="icon-btn" onClick={() => askDelete(category)} title={t('common.delete')} aria-label={t('common.delete')}>
-                          <TrashIcon size={18} />
-                        </button>
-                      )}
-                    </td>
-                  )}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+            ))}
+          </tbody>
+        </table>
       )}
 
       <ConfirmDialog request={confirm} onClose={() => setConfirm(null)} />
-    </section>
+    </div>
   )
 }

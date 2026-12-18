@@ -1,0 +1,76 @@
+/* Writer profile's latest-news list - each row is a photo-left/title-right
+   clickable card (same treatment as the VipCommentsBox rows, at a smaller scale). */
+.writer-last-news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.writer-last-news-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  color: inherit;
+  padding: 12px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.writer-last-news-card:hover {
+  background-color: var(--color-background);
+}
+
+.writer-last-news-photo {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: var(--color-background);
+}
+
+.writer-last-news-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.writer-last-news-title {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.writer-see-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.writer-see-more-btn {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 20px;
+  background-color: var(--color-button-bg);
+  color: var(--color-button-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.writer-see-more-btn:hover:not(:disabled),
+.writer-see-more-btn:focus-visible {
+  opacity: 0.85;
+  outline: none;
+}
+
+.writer-see-more-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

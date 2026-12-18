@@ -1,0 +1,115 @@
+.image-cropper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  max-width: 720px;
+}
+
+.image-cropper-hint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.image-cropper-stage {
+  position: relative;
+  display: inline-block;
+  align-self: flex-start;
+  max-width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  user-select: none;
+  background-color: var(--color-background);
+}
+
+.image-cropper-image {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+  width: auto;
+  height: auto;
+}
+
+.image-cropper-box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.55);
+  cursor: move;
+  touch-action: none;
+}
+
+.image-cropper-square {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  border: 2px dashed var(--color-accent-red);
+  pointer-events: none;
+}
+
+.image-cropper-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.image-cropper-zoom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.image-cropper-zoom-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.image-cropper-zoom-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.image-cropper-zoom-value {
+  min-width: 48px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.image-cropper-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.image-cropper-error {
+  margin: 0;
+  color: var(--color-accent-red);
+  font-size: 14px;
+}
+
+@media (max-width: 576px) {
+  .image-cropper-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .image-cropper-zoom,
+  .image-cropper-actions {
+    justify-content: center;
+  }
+}

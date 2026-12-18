@@ -1,192 +1,219 @@
-import { useEffect, useRef, useState } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
-import { useDispatch, useSelector } from 'react-redux'
-import api from '../api/client'
-import errorCode from '../api/errorCode'
-import { profileSaved } from '../store/authSlice'
-import useT from '../i18n/useT'
-import Avatar from '../components/Avatar'
-import { CameraIcon, PlusIcon, TrashIcon } from '../components/Icons'
-import { PLATFORMS } from '../components/socialPlatforms'
+import { useEffect, useRef, useState } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import api, { fileUrl } from "../api/client";
+import errorCode from "../api/errorCode";
+import { profileSaved } from "../store/authSlice";
+import useT from "../i18n/useT";
+import { PLATFORMS } from "../components/socialPlatforms";
+import "./ProfileEditPage.css";
 
-const MAX_PHOTO_BYTES = 2 * 1024 * 1024
-const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp']
-const BIO_LIMIT = 500
+const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
+const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const BIO_LIMIT = 500;
 
-export default function EditProfilePage() {
-  const t = useT()
-  const dispatch = useDispatch()
-  const navigate = useNavigate()
-  const token = useSelector((s) => s.auth.token)
-  const me = useSelector((s) => s.auth.user)
-  const [form, setForm] = useState(null)
-  const [photoUrl, setPhotoUrl] = useState(null)
-  const [error, setError] = useState(null)
-  const [busy, setBusy] = useState(false)
-  const fileInput = useRef(null)
+function ProfileEditPage() {
+  const t = useT();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const token = useSelector((s) => s.auth.token);
+  const me = useSelector((s) => s.auth.user);
+  const [fullName, setFullName] = useState("");
+  const [bio, setBio] = useState("");
+  // one address per platform, an empty one means no link
+  const [socialLinks, setSocialLinks] = useState({});
+  const [loaded, setLoaded] = useState(false);
+  const [photoUrl, setPhotoUrl] = useState(null);
+  const [error, setError] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const fileInput = useRef(null);
 
   useEffect(() => {
-    if (!me) return
+    if (!me) return;
     api
       .get(`/api/profiles/${me.id}`)
       .then(({ data }) => {
-        setForm({ fullName: data.fullName, bio: data.bio || '', socialLinks: data.socialLinks })
-        setPhotoUrl(data.photoUrl)
+        setFullName(data.fullName);
+        setBio(data.bio || "");
+        setSocialLinks(Object.fromEntries(data.socialLinks.map((l) => [l.platform, l.url])));
+        setPhotoUrl(data.photoUrl);
+        setLoaded(true);
       })
-      .catch((e) => setError(errorCode(e)))
-  }, [me?.id])
+      .catch((e) => setError(errorCode(e)));
+  }, [me?.id]);
 
-  if (!token) return <Navigate to="/login" state={{ from: '/profile/edit' }} replace />
-  if (!form) {
-    return error ? <p className="form-error">{t(`errors.${error}`)}</p> : <p className="loading">{t('common.loading')}</p>
-  }
-
-  const usedPlatforms = form.socialLinks.map((l) => l.platform)
-  const freePlatforms = Object.keys(PLATFORMS).filter((p) => !usedPlatforms.includes(p))
-
-  function change(e) {
-    setForm({ ...form, [e.target.name]: e.target.value })
-  }
-
-  function changeLink(index, field, value) {
-    const socialLinks = form.socialLinks.map((l, i) => (i === index ? { ...l, [field]: value } : l))
-    setForm({ ...form, socialLinks })
-  }
-
-  function addLink() {
-    setForm({ ...form, socialLinks: [...form.socialLinks, { platform: freePlatforms[0], url: '' }] })
-  }
-
-  function removeLink(index) {
-    setForm({ ...form, socialLinks: form.socialLinks.filter((_, i) => i !== index) })
+  if (!token) return <Navigate to="/login" state={{ from: "/profile/edit" }} replace />;
+  if (!loaded) {
+    return (
+      <div className="profile-edit-page">
+        <div className="profile-edit-container">
+          <p className="profile-edit-title">{error ? t(`errors.${error}`) : t("common.loading")}</p>
+        </div>
+      </div>
+    );
   }
 
   // the photo is saved right away, separately from the rest of the form
-  async function uploadPhoto(e) {
-    const file = e.target.files[0]
-    e.target.value = ''
-    if (!file) return
-    if (!PHOTO_TYPES.includes(file.type)) return setError('UNSUPPORTED_FILE_TYPE')
-    if (file.size > MAX_PHOTO_BYTES) return setError('FILE_TOO_LARGE')
-
-    const body = new FormData()
-    body.append('file', file)
-    await sendPhoto(() => api.post('/api/profiles/me/photo', body))
-  }
-
   async function sendPhoto(request) {
-    setError(null)
-    setBusy(true)
+    setError(null);
+    setIsSubmitting(true);
     try {
-      const { data } = await request()
-      setPhotoUrl(data.photoUrl)
-      dispatch(profileSaved(data))
+      const { data } = await request();
+      setPhotoUrl(data.photoUrl);
+      dispatch(profileSaved(data));
     } catch (e) {
-      setError(errorCode(e))
+      setError(errorCode(e));
     } finally {
-      setBusy(false)
+      setIsSubmitting(false);
     }
   }
 
-  async function submit(e) {
-    e.preventDefault()
-    setError(null)
-    setBusy(true)
+  async function handleFileSelect(e) {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    if (!PHOTO_TYPES.includes(file.type)) return setError("UNSUPPORTED_FILE_TYPE");
+    if (file.size > MAX_PHOTO_BYTES) return setError("FILE_TOO_LARGE");
+
+    const body = new FormData();
+    body.append("file", file);
+    await sendPhoto(() => api.post("/api/profiles/me/photo", body));
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError(null);
+    setIsSubmitting(true);
     try {
-      const { data } = await api.put('/api/profiles/me', form)
-      dispatch(profileSaved(data))
-      navigate(`/profile/${data.id}`)
-    } catch (e) {
-      setError(errorCode(e))
-      setBusy(false)
+      const links = Object.entries(socialLinks)
+        .filter(([, url]) => url.trim())
+        .map(([platform, url]) => ({ platform, url: url.trim() }));
+      const { data } = await api.put("/api/profiles/me", { fullName, bio, socialLinks: links });
+      dispatch(profileSaved(data));
+      navigate(`/profile/${data.id}`);
+    } catch (err) {
+      setError(errorCode(err));
+      setIsSubmitting(false);
     }
   }
 
   return (
-    <section className="edit-profile">
-      <h1>{t('profile.editTitle')}</h1>
+    <div className="profile-edit-page">
+      <div className="profile-edit-container">
+        <h1 className="profile-edit-title">{t("profile.editTitle")}</h1>
 
-      <div className="photo-row">
-        <Avatar name={form.fullName} photoUrl={photoUrl} size={96} />
-        <div className="photo-actions">
-          <button type="button" className="btn btn-outline" onClick={() => fileInput.current.click()} disabled={busy}>
-            <CameraIcon size={16} />
-            {t('profile.changePhoto')}
-          </button>
-          {photoUrl && (
+        {error && <div className="edit-error-banner">{t(`errors.${error}`)}</div>}
+
+        <form className="profile-edit-form" onSubmit={handleSubmit}>
+          {/* Name field */}
+          <div className="form-group">
+            <label htmlFor="fullName" className="form-label">
+              {t("auth.fullName")}
+            </label>
+            <input
+              id="fullName"
+              type="text"
+              className="form-input"
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              disabled={isSubmitting}
+              required
+              maxLength={100}
+            />
+          </div>
+
+          {/* Description field */}
+          <div className="form-group">
+            <label htmlFor="description" className="form-label">
+              {t("profile.bio")}
+            </label>
+            <textarea
+              id="description"
+              className="form-textarea"
+              value={bio}
+              onChange={(e) => setBio(e.target.value)}
+              disabled={isSubmitting}
+              maxLength={BIO_LIMIT}
+              rows="5"
+            />
+          </div>
+
+          {/* Picture upload section */}
+          <div className="form-group">
+            <label htmlFor="picture" className="form-label">
+              {t("profile.changePhoto")}
+            </label>
+
+            {photoUrl && (
+              <div className="picture-preview">
+                <img src={fileUrl(photoUrl)} alt={fullName} className="preview-image" />
+              </div>
+            )}
+
+            <input
+              id="picture"
+              ref={fileInput}
+              type="file"
+              accept={PHOTO_TYPES.join(",")}
+              onChange={handleFileSelect}
+              disabled={isSubmitting}
+              className="file-input"
+            />
+            <p className="file-selected">{t("profile.photoHint")}</p>
+            {photoUrl && (
+              <button
+                type="button"
+                className="edit-cancel-btn"
+                onClick={() => sendPhoto(() => api.delete("/api/profiles/me/photo"))}
+                disabled={isSubmitting}
+              >
+                {t("profile.removePhoto")}
+              </button>
+            )}
+          </div>
+
+          {/* Social links section */}
+          <div className="form-group">
+            <label className="form-label">{t("profile.socialLinks")}</label>
+            <div className="social-links-section">
+              {Object.entries(PLATFORMS).map(([platform, { name }]) => (
+                <div key={platform} className="social-link-group">
+                  <label htmlFor={`social-${platform}`} className="social-platform-label">
+                    {name}
+                  </label>
+                  <input
+                    id={`social-${platform}`}
+                    type="url"
+                    className="form-input"
+                    placeholder="https://"
+                    value={socialLinks[platform] || ""}
+                    onChange={(e) => setSocialLinks({ ...socialLinks, [platform]: e.target.value })}
+                    disabled={isSubmitting}
+                    maxLength={255}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Form actions */}
+          <div className="form-actions">
+            <button type="submit" className="edit-submit-btn" disabled={isSubmitting}>
+              {t("common.save")}
+            </button>
             <button
               type="button"
-              className="link-btn"
-              onClick={() => sendPhoto(() => api.delete('/api/profiles/me/photo'))}
-              disabled={busy}
+              className="edit-cancel-btn"
+              onClick={() => navigate(`/profile/${me.id}`)}
+              disabled={isSubmitting}
             >
-              {t('profile.removePhoto')}
+              {t("common.cancel")}
             </button>
-          )}
-          <small>{t('profile.photoHint')}</small>
-        </div>
-        <input ref={fileInput} type="file" accept={PHOTO_TYPES.join(',')} onChange={uploadPhoto} hidden />
+          </div>
+        </form>
       </div>
-
-      <form onSubmit={submit} className="form">
-        <label>
-          {t('auth.fullName')}
-          <input type="text" name="fullName" value={form.fullName} onChange={change} required maxLength={100} />
-        </label>
-        <label>
-          {t('profile.bio')}
-          <textarea name="bio" value={form.bio} onChange={change} maxLength={BIO_LIMIT} rows={4} />
-          <small className="counter">{form.bio.length} / {BIO_LIMIT}</small>
-        </label>
-
-        <fieldset className="links">
-          <legend>{t('profile.socialLinks')}</legend>
-          {form.socialLinks.map((link, index) => (
-            <div className="link-row" key={index}>
-              <select
-                value={link.platform}
-                onChange={(e) => changeLink(index, 'platform', e.target.value)}
-                aria-label={t('profile.platform')}
-              >
-                {/* this row's own platform plus the ones nobody uses yet */}
-                {Object.keys(PLATFORMS)
-                  .filter((p) => p === link.platform || freePlatforms.includes(p))
-                  .map((p) => (
-                    <option key={p} value={p}>{PLATFORMS[p].name}</option>
-                  ))}
-              </select>
-              <input
-                type="url"
-                value={link.url}
-                onChange={(e) => changeLink(index, 'url', e.target.value)}
-                placeholder="https://"
-                pattern="https?://\S+"
-                required
-                maxLength={255}
-                aria-label={t('profile.linkAddress')}
-              />
-              <button type="button" className="icon-btn" onClick={() => removeLink(index)} aria-label={t('profile.removeLink')} title={t('profile.removeLink')}>
-                <TrashIcon size={18} />
-              </button>
-            </div>
-          ))}
-          {freePlatforms.length > 0 && (
-            <button type="button" className="link-btn add-link" onClick={addLink}>
-              <PlusIcon size={16} />
-              {t('profile.addLink')}
-            </button>
-          )}
-        </fieldset>
-
-        {error && <p className="form-error">{t(`errors.${error}`)}</p>}
-
-        <div className="form-actions">
-          <button type="button" className="btn btn-outline" onClick={() => navigate(`/profile/${me.id}`)}>
-            {t('common.cancel')}
-          </button>
-          <button className="btn" type="submit" disabled={busy}>{t('common.save')}</button>
-        </div>
-      </form>
-    </section>
-  )
+    </div>
+  );
 }
+
+export default ProfileEditPage;

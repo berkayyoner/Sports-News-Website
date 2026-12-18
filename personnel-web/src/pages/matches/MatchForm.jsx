@@ -58,64 +58,78 @@ export default function MatchForm() {
     }
   }
 
-  if (existing.loading || teams.loading) return <p className="loading">{t('common.loading')}</p>
+  if (existing.loading || teams.loading) {
+    return (
+      <div className="form-container">
+        <div className="loading">{t('common.loading')}</div>
+      </div>
+    )
+  }
   const loadError = existing.error || teams.error
-  if (loadError) return <p className="form-error" role="alert">{t(`errors.${loadError}`)}</p>
+  if (loadError) {
+    return (
+      <div className="form-container">
+        <div className="error-message">{t(`errors.${loadError}`)}</div>
+      </div>
+    )
+  }
 
   return (
-    <section>
-      <header className="page-head">
+    <div className="form-container">
+      <div className="form-header">
         <h1>{t(id ? 'matches.edit' : 'matches.add')}</h1>
-      </header>
+      </div>
 
-      <form className="form form-card" onSubmit={submit}>
+      {error && <div className="error-message">{t(`errors.${error}`)}</div>}
+
+      <form className="calendar-form" onSubmit={submit}>
         {teams.data.length < 2 && (
-          <p className="muted">
+          <div className="info-text">
             {t('matches.needTeams')} {can('TEAMS_ADD') && <Link to="/teams/new">{t('teams.add')}</Link>}
-          </p>
+          </div>
         )}
-        <div className="form-row">
-          <TeamSelect label={t('matches.home')} name="homeTeamId" value={form.homeTeamId} teams={teams.data} onChange={change} />
-          <TeamSelect label={t('matches.away')} name="awayTeamId" value={form.awayTeamId} teams={teams.data} onChange={change} />
-        </div>
-        <label>
-          {t('matches.kickoff')}
-          <input type="datetime-local" name="kickoff" value={form.kickoff} onChange={change} required />
-          <small className="muted">{t('matches.kickoffHint')}</small>
-        </label>
-        <div className="form-row">
-          <label>
-            {t('matches.competition')}
-            <input name="competition" value={form.competition} onChange={change} required maxLength={100} placeholder="Süper Lig" />
-          </label>
-          <label>
-            {t('matches.stadium')}
-            <input name="stadium" value={form.stadium} onChange={change} maxLength={100} />
-          </label>
+
+        <TeamSelect id="home-team" label={t('matches.home')} name="homeTeamId" value={form.homeTeamId} teams={teams.data} onChange={change} />
+        <TeamSelect id="away-team" label={t('matches.away')} name="awayTeamId" value={form.awayTeamId} teams={teams.data} onChange={change} />
+
+        <div className="form-group">
+          <label htmlFor="kickoff">{t('matches.kickoff')} *</label>
+          <input id="kickoff" type="datetime-local" name="kickoff" value={form.kickoff} onChange={change} required />
+          <span className="field-hint">{t('matches.kickoffHint')}</span>
         </div>
 
-        {error && <p className="form-error" role="alert">{t(`errors.${error}`)}</p>}
+        <div className="form-group">
+          <label htmlFor="league">{t('matches.competition')} *</label>
+          <input id="league" type="text" name="competition" value={form.competition} onChange={change} required maxLength="100" placeholder="Süper Lig" />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="stadium">{t('matches.stadium')}</label>
+          <input id="stadium" type="text" name="stadium" value={form.stadium} onChange={change} maxLength="100" />
+        </div>
 
         <div className="form-actions">
-          <Link className="btn btn-ghost" to="/matches">{t('common.cancel')}</Link>
-          <button className="btn" type="submit" disabled={saving}>{t('common.save')}</button>
+          <button type="button" className="btn-secondary" onClick={() => navigate('/matches')} disabled={saving}>
+            {t('common.cancel')}
+          </button>
+          <button type="submit" className="btn-primary" disabled={saving}>{t('common.save')}</button>
         </div>
       </form>
-    </section>
+    </div>
   )
 }
 
-function TeamSelect({ label, name, value, teams, onChange }) {
+function TeamSelect({ id, label, name, value, teams, onChange }) {
   const t = useT()
   return (
-    <label>
-      {label}
-      <select name={name} value={value} onChange={onChange} required>
+    <div className="form-group">
+      <label htmlFor={id}>{label} *</label>
+      <select id={id} name={name} value={value} onChange={onChange} required>
         <option value="" disabled>{t('matches.pickTeam')}</option>
         {teams.map((team) => (
           <option key={team.id} value={team.id}>{team.name}</option>
         ))}
       </select>
-    </label>
+    </div>
   )
 }

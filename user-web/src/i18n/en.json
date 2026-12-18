@@ -6,15 +6,24 @@
     "theme": "Light / dark theme",
     "language": "Language",
     "logout": "Log out",
-    "profile": "Profile"
+    "profile": "Profile",
+    "searchOpen": "Open search",
+    "searchClose": "Close search",
+    "searchInput": "Search news",
+    "colorDark": "Switch to dark theme",
+    "colorLight": "Switch to light theme"
   },
   "home": {
-    "pinned": "Featured news",
     "previous": "Previous news",
     "next": "Next news",
     "all": "All",
     "empty": "There is no news in this category yet.",
-    "seeAll": "See all news"
+    "error": "An error occurred while loading the news",
+    "justNow": "Just now",
+    "featuredKicker": "FEATURED NEWS",
+    "readNews": "READ THE NEWS",
+    "latestHeading": "LATEST NEWS",
+    "allNewsLink": "ALL NEWS"
   },
   "search": {
     "results": "Search results",
@@ -34,16 +43,19 @@
   "pager": {
     "label": "Pages",
     "previous": "Previous page",
-    "next": "Next page"
+    "next": "Next page",
+    "pageInfo": "Page {current} of {total}"
   },
   "common": {
     "loading": "Loading...",
     "save": "Save",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "confirm": "Confirm"
   },
   "notFound": {
     "title": "Page not found",
-    "back": "Back to homepage"
+    "back": "Back to homepage",
+    "message": "The page you are looking for does not exist or may have moved."
   },
   "auth": {
     "close": "Close",
@@ -103,11 +115,15 @@
     "live": "Playing now",
     "none": "No matches planned yet.",
     "prevMonth": "Previous month",
-    "nextMonth": "Next month"
+    "nextMonth": "Next month",
+    "vs": "VS"
   },
   "footer": {
-    "links": "Info pages",
-    "note": "Sports team news, calendar and albums."
+    "about": "About Us",
+    "contact": "Contact",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "copyright": "© {year} Sports News. All rights reserved."
   },
   "subnav": {
     "label": "Pages",
@@ -116,17 +132,24 @@
     "gallery": "Gallery",
     "writers": "Writers",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "home": "Home"
   },
   "events": {
-    "title": "Events"
+    "title": "Events",
+    "vs": "vs",
+    "match": "Match"
   },
   "gallery": {
     "title": "Gallery",
     "empty": "There are no albums in this category yet.",
     "pictures": "photos",
     "back": "Back to the gallery",
-    "close": "Close"
+    "close": "Close",
+    "fullscreenOpen": "Open picture fullscreen",
+    "fullscreenClose": "Close fullscreen",
+    "zoomHint": "Click to zoom",
+    "emptyAlbum": "There are no pictures in this album yet."
   },
   "writers": {
     "title": "Writers",
@@ -135,5 +158,8 @@
     "noColumns": "This writer has no columns yet.",
     "back": "Back to writers",
     "by": "By"
+  },
+  "newsDetail": {
+    "error": "The news could not be loaded"
   }
 }

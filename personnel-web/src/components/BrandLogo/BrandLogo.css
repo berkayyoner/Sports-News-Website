@@ -1,0 +1,20 @@
+.brand-logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.brand-logo-small {
+  height: 56px;
+  width: auto;
+}
+
+.brand-logo-medium {
+  height: 48px;
+  width: auto;
+}
+
+.brand-logo-large {
+  height: 64px;
+  width: auto;
+}

@@ -1,0 +1,76 @@
+.privacy-page {
+  padding: 2rem;
+  min-height: calc(100vh - 300px);
+}
+
+.privacy-section {
+  margin: 1.5rem 0;
+}
+
+.privacy-section h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem 0;
+  color: var(--color-accent-red);
+  border-bottom: 2px solid var(--color-border);
+  padding-bottom: 0.5rem;
+}
+
+.privacy-section p {
+  margin: 0;
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+
+.privacy-footer {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.privacy-footer p {
+  margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .privacy-page {
+    padding: 1.5rem;
+    min-height: calc(100vh - 250px);
+  }
+
+  .privacy-section h2 {
+    font-size: 1.1rem;
+  }
+
+  .privacy-section p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .privacy-page {
+    padding: 1rem;
+  }
+
+  .privacy-section {
+    margin: 1rem 0;
+  }
+
+  .privacy-section h2 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .privacy-section p {
+    font-size: 0.85rem;
+  }
+
+  .privacy-footer {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+  }
+}

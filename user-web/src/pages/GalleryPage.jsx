@@ -1,78 +1,112 @@
-import { useEffect } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import { useSelector } from 'react-redux'
-import useFetch from '../api/useFetch'
-import useT from '../i18n/useT'
-import formatDate from '../i18n/formatDate'
-import Pager from '../components/Pager'
-import NewsImage from '../components/NewsImage'
+import { useEffect } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { useSelector } from "react-redux";
+import useFetch from "../api/useFetch";
+import { fileUrl } from "../api/client";
+import useT from "../i18n/useT";
+import Pagination from "../components/Pagination/Pagination";
+import "./GalleryPage.css";
 
-const PAGE_SIZE = 12
+const PAGE_SIZE = 12;
 
 // Photo albums, filtered by category with ?category=slug.
-export default function GalleryPage() {
-  const t = useT()
-  const lang = useSelector((s) => s.settings.lang)
-  const [params, setParams] = useSearchParams()
-  const category = params.get('category') || ''
-  const page = Math.max(parseInt(params.get('page'), 10) || 1, 1) - 1
+function GalleryPage() {
+  const t = useT();
+  const navigate = useNavigate();
+  const lang = useSelector((s) => s.settings.lang);
+  const [params, setParams] = useSearchParams();
+  const selectedCategory = params.get("category") || "";
+  const page = Math.max(parseInt(params.get("page"), 10) || 1, 1) - 1;
 
-  const categories = useFetch(`/api/categories?lang=${lang}`)
+  const categories = useFetch(`/api/categories?lang=${lang}`);
   const { data, error } = useFetch(
-    `/api/albums?lang=${lang}&page=${page}&size=${PAGE_SIZE}${category ? `&category=${category}` : ''}`,
-  )
+    `/api/albums?lang=${lang}&page=${page}&size=${PAGE_SIZE}${selectedCategory ? `&category=${selectedCategory}` : ""}`
+  );
 
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [category, page])
+    window.scrollTo(0, 0);
+  }, [selectedCategory, page]);
 
-  function pick(slug) {
-    setParams(slug ? { category: slug } : {})
-  }
+  const albums = data ? data.items : [];
+  const loading = !data && !error;
+  const categoryList = categories.data || [];
 
-  function goTo(newPage) {
-    const next = { page: newPage + 1 }
-    if (category) next.category = category
-    setParams(next)
-  }
+  const pick = (slug) => setParams(slug ? { category: slug } : {});
+
+  const goTo = (newPage) => {
+    const next = { page: newPage + 1 };
+    if (selectedCategory) next.category = selectedCategory;
+    setParams(next);
+  };
+
+  const openAlbum = (album) => navigate(`/gallery/${album.id}`);
 
   return (
-    <section>
-      <h1 className="search-title">{t('gallery.title')}</h1>
+    <div className="gallery-page">
+      <div className="gallery-container">
+        <h1 className="gallery-heading">{t("gallery.title")}</h1>
 
-      {categories.data && (
-        <div className="category-bar">
-          {[{ slug: '', name: t('home.all') }, ...categories.data].map((c) => (
-            <button key={c.slug} className={c.slug === category ? 'active' : ''} aria-pressed={c.slug === category} onClick={() => pick(c.slug)}>
-              {c.name}
+        {categoryList.length > 0 && (
+          <div className="home-category-tabs">
+            <button
+              type="button"
+              className={`home-category-tab${selectedCategory === "" ? " active" : ""}`}
+              onClick={() => pick("")}
+            >
+              {t("home.all")}
             </button>
-          ))}
-        </div>
-      )}
+            {categoryList.map((category) => (
+              <button
+                key={category.slug}
+                type="button"
+                className={`home-category-tab${selectedCategory === category.slug ? " active" : ""}`}
+                onClick={() => pick(category.slug)}
+              >
+                {category.name}
+              </button>
+            ))}
+          </div>
+        )}
 
-      {error && <p className="form-error">{t(`errors.${error}`)}</p>}
-      {!error && !data && <p className="loading">{t('common.loading')}</p>}
-      {data?.items.length === 0 && <p className="loading">{t('gallery.empty')}</p>}
-      {data?.items.length > 0 && (
-        <ul className="album-grid">
-          {data.items.map((album) => (
-            <li key={album.id}>
-              <Link to={`/gallery/${album.id}`} className="album-card">
-                <NewsImage url={album.coverUrl} />
-                <div className="album-card-body">
-                  <span className="news-category">{album.category.name}</span>
-                  <h3>{album.title}</h3>
-                  <p className="muted">
-                    {album.pictureCount} {t('gallery.pictures')} · {formatDate(album.createdAt, lang)}
-                  </p>
+        {error && <p className="gallery-error-text">{t(`errors.${error}`)}</p>}
+
+        {loading ? (
+          <div className="gallery-loading">{t("common.loading")}</div>
+        ) : albums.length === 0 ? (
+          <p className="gallery-empty-text">{t("gallery.empty")}</p>
+        ) : (
+          <>
+            <div className="gallery-grid">
+              {albums.map((album) => (
+                <div
+                  key={album.id}
+                  className="gallery-album-card"
+                  role="link"
+                  tabIndex={0}
+                  onClick={() => openAlbum(album)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") openAlbum(album);
+                  }}
+                >
+                  {album.coverUrl && (
+                    <img
+                      src={fileUrl(album.coverUrl)}
+                      alt={album.title}
+                      className="gallery-album-image"
+                      loading="lazy"
+                    />
+                  )}
+                  <h3 className="gallery-album-title">{album.title}</h3>
                 </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-      {data && <Pager page={page} totalPages={data.totalPages} onChange={goTo} />}
-    </section>
-  )
+              ))}
+            </div>
+
+            <Pagination currentPage={page} totalPages={data.totalPages} onPageChange={goTo} />
+          </>
+        )}
+      </div>
+    </div>
+  );
 }
 
+export default GalleryPage;
