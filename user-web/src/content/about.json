@@ -1,0 +1,36 @@
+{
+  "tr": {
+    "title": "Hakkımızda",
+    "sections": [
+      {
+        "heading": "Biz kimiz?",
+        "text": "Sadece Beşiktaş, Beşiktaş taraftarlarının kulüple ilgili haberleri tek bir yerden takip edebilmesi için hazırlanmış bağımsız bir haber sitesidir. Kulüple resmi bir bağımız yoktur."
+      },
+      {
+        "heading": "Neler yayınlıyoruz?",
+        "text": "Futbol, basketbol ve diğer branşlardan haberler, transfer gelişmeleri, kulüp duyuruları ve maç takvimi. Haberler editörlerimiz tarafından Türkçe ve İngilizce olarak hazırlanır."
+      },
+      {
+        "heading": "Topluluk",
+        "text": "Üye olan taraftarlar haberlere yorum yazabilir ve kendi profilini oluşturabilir. Yorumlarda saygılı bir dil bekliyoruz; kurallar Kullanım Şartları sayfasında."
+      }
+    ]
+  },
+  "en": {
+    "title": "About Us",
+    "sections": [
+      {
+        "heading": "Who are we?",
+        "text": "Sadece Beşiktaş is an independent news site that lets Beşiktaş fans follow club news in one place. We have no official connection with the club."
+      },
+      {
+        "heading": "What do we publish?",
+        "text": "News from football, basketball and the other branches, transfer updates, club announcements and the match calendar. Our editors write the news in Turkish and English."
+      },
+      {
+        "heading": "Community",
+        "text": "Fans who sign up can comment on the news and set up their own profile. We expect a respectful tone in the comments; the rules are on the Terms of Use page."
+      }
+    ]
+  }
+}

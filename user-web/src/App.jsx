@@ -3,6 +3,7 @@ import { Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { loadMe } from './store/authSlice'
 import NavBar from './components/NavBar'
+import Footer from './components/Footer'
 import HomePage from './pages/HomePage'
 import NewsPage from './pages/NewsPage'
 import SearchPage from './pages/SearchPage'
@@ -10,6 +11,7 @@ import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import ProfilePage from './pages/ProfilePage'
 import EditProfilePage from './pages/EditProfilePage'
+import InfoPage from './pages/InfoPage'
 import NotFoundPage from './pages/NotFoundPage'
 
 export default function App() {
@@ -41,9 +43,13 @@ export default function App() {
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/profile/edit" element={<EditProfilePage />} />
           <Route path="/profile/:id" element={<ProfilePage />} />
+          <Route path="/about" element={<InfoPage page="about" />} />
+          <Route path="/privacy" element={<InfoPage page="privacy" />} />
+          <Route path="/terms" element={<InfoPage page="terms" />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
+      <Footer />
     </>
   )
 }

@@ -1,0 +1,44 @@
+{
+  "tr": {
+    "title": "Gizlilik Politikası",
+    "sections": [
+      {
+        "heading": "Topladığımız bilgiler",
+        "text": "Kayıt olurken ad soyad, e-posta ve şifreni alırız. Şifren yalnızca şifrelenmiş (hash) olarak saklanır. Profiline eklediğin açıklama, fotoğraf ve sosyal bağlantılar herkese açık profilinde görünür; e-posta adresin görünmez."
+      },
+      {
+        "heading": "Nasıl kullanıyoruz?",
+        "text": "Bilgilerin yalnızca hesabını yönetmek, yorumlarını adınla göstermek ve siteyi çalıştırmak için kullanılır. Reklam amaçlı kullanılmaz, satılmaz ve üçüncü kişilerle paylaşılmaz."
+      },
+      {
+        "heading": "Tarayıcıda saklananlar",
+        "text": "Seçtiğin dil, tema ve oturum anahtarın tarayıcının yerel depolamasında (localStorage) tutulur. Takip ya da reklam çerezi kullanmıyoruz."
+      },
+      {
+        "heading": "Hesabın kapatılması",
+        "text": "Hesabın kapatıldığında profilin ve yorumların sitede gösterilmez."
+      }
+    ]
+  },
+  "en": {
+    "title": "Privacy Policy",
+    "sections": [
+      {
+        "heading": "What we collect",
+        "text": "When you sign up we take your full name, email and password. The password is only stored hashed. The description, photo and social links you add are shown on your public profile; your email is not."
+      },
+      {
+        "heading": "How we use it",
+        "text": "Your details are only used to manage your account, show your comments with your name and run the site. They are not used for ads, sold or shared with third parties."
+      },
+      {
+        "heading": "Stored in your browser",
+        "text": "Your language, theme and sign-in token are kept in your browser's local storage. We do not use tracking or advertising cookies."
+      },
+      {
+        "heading": "Closing your account",
+        "text": "Once your account is closed, your profile and comments are no longer shown on the site."
+      }
+    ]
+  }
+}

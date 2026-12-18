@@ -102,5 +102,9 @@
     "none": "No matches planned yet.",
     "prevMonth": "Previous month",
     "nextMonth": "Next month"
+  },
+  "footer": {
+    "links": "Info pages",
+    "note": "An independent fan site with no official connection to Beşiktaş JK."
   }
 }

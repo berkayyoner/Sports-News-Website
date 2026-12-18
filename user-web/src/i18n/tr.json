@@ -102,5 +102,9 @@
     "none": "Takvimde planlanmış maç yok.",
     "prevMonth": "Önceki ay",
     "nextMonth": "Sonraki ay"
+  },
+  "footer": {
+    "links": "Bilgi sayfaları",
+    "note": "Bağımsız bir taraftar sitesidir, Beşiktaş JK ile resmi bir bağı yoktur."
   }
 }
