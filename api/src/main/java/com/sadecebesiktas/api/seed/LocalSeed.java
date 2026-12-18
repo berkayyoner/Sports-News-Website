@@ -2,6 +2,9 @@ package com.sadecebesiktas.api.seed;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Set;
 
@@ -13,6 +16,10 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.sadecebesiktas.api.match.Match;
+import com.sadecebesiktas.api.match.MatchRepository;
+import com.sadecebesiktas.api.match.Team;
+import com.sadecebesiktas.api.match.TeamRepository;
 import com.sadecebesiktas.api.news.Category;
 import com.sadecebesiktas.api.news.CategoryRepository;
 import com.sadecebesiktas.api.news.CategoryTranslation;
@@ -38,6 +45,8 @@ public class LocalSeed implements ApplicationRunner {
     private final CategoryRepository categories;
     private final NewsRepository news;
     private final PermissionGroupRepository groups;
+    private final TeamRepository teams;
+    private final MatchRepository matches;
 
     @Value("${app.seed.editor-email}")
     private String editorEmail;
@@ -46,12 +55,14 @@ public class LocalSeed implements ApplicationRunner {
     private String editorPassword;
 
     public LocalSeed(UserRepository users, PasswordEncoder encoder, CategoryRepository categories, NewsRepository news,
-            PermissionGroupRepository groups) {
+            PermissionGroupRepository groups, TeamRepository teams, MatchRepository matches) {
         this.users = users;
         this.encoder = encoder;
         this.categories = categories;
         this.news = news;
         this.groups = groups;
+        this.teams = teams;
+        this.matches = matches;
     }
 
     @Override
@@ -59,6 +70,7 @@ public class LocalSeed implements ApplicationRunner {
     public void run(ApplicationArguments args) {
         User editor = users.findByEmailIgnoreCase(editorEmail).orElseGet(this::createEditor);
         if (categories.count() == 0) seedNews(editor.getId());
+        if (teams.count() == 0) seedMatches();
     }
 
     private User createEditor() {
@@ -148,6 +160,38 @@ public class LocalSeed implements ApplicationRunner {
             item.getTranslations().add(new NewsTranslation(Language.EN, sample.enTitle(), sample.enSummary(), sample.enContent()));
             news.save(item);
         }
+    }
+
+    // a few fixtures around today so the homepage calendar is never empty
+    private void seedMatches() {
+        Team besiktas = team("Beşiktaş");
+        Team galatasaray = team("Galatasaray");
+        Team fenerbahce = team("Fenerbahçe");
+        Team trabzonspor = team("Trabzonspor");
+        Team samsunspor = team("Samsunspor");
+
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Istanbul"));
+        match(besiktas, trabzonspor, today.minusDays(9), "Süper Lig", "Tüpraş Stadyumu");
+        match(galatasaray, besiktas, today.minusDays(2), "Süper Lig", "RAMS Park");
+        match(besiktas, samsunspor, today.plusDays(4), "Türkiye Kupası", "Tüpraş Stadyumu");
+        match(besiktas, fenerbahce, today.plusDays(11), "Süper Lig", "Tüpraş Stadyumu");
+        match(trabzonspor, besiktas, today.plusDays(25), "Süper Lig", "Papara Park");
+    }
+
+    private Team team(String name) {
+        Team team = new Team();
+        team.setName(name);
+        return teams.save(team);
+    }
+
+    private void match(Team home, Team away, LocalDate day, String competition, String stadium) {
+        Match match = new Match();
+        match.setHomeTeam(home);
+        match.setAwayTeam(away);
+        match.setKickoff(day.atTime(LocalTime.of(20, 0)));
+        match.setCompetition(competition);
+        match.setStadium(stadium);
+        matches.save(match);
     }
 
     private Category category(String slug, String tr, String en) {
