@@ -93,7 +93,9 @@
     "FILE_TOO_LARGE": "Fotoğraf en fazla 2 MB olabilir.",
     "UNSUPPORTED_FILE_TYPE": "Yalnızca JPEG, PNG veya WebP fotoğraf yüklenebilir.",
     "NETWORK": "Sunucuya ulaşılamadı. Biraz sonra tekrar dene.",
-    "UNKNOWN": "Bir şeyler ters gitti. Lütfen tekrar dene."
+    "UNKNOWN": "Bir şeyler ters gitti. Lütfen tekrar dene.",
+    "ALBUM_NOT_FOUND": "Albüm bulunamadı.",
+    "WRITER_NOT_FOUND": "Yazar bulunamadı."
   },
   "matches": {
     "title": "Maç takvimi",
@@ -106,5 +108,32 @@
   "footer": {
     "links": "Bilgi sayfaları",
     "note": "Bağımsız bir taraftar sitesidir, Beşiktaş JK ile resmi bir bağı yoktur."
+  },
+  "subnav": {
+    "label": "Sayfalar",
+    "news": "Haberler",
+    "events": "Etkinlikler",
+    "gallery": "Galeri",
+    "writers": "Yazarlar",
+    "about": "Hakkımızda",
+    "contact": "İletişim"
+  },
+  "events": {
+    "title": "Etkinlikler"
+  },
+  "gallery": {
+    "title": "Galeri",
+    "empty": "Bu kategoride henüz albüm yok.",
+    "pictures": "fotoğraf",
+    "back": "Galeriye dön",
+    "close": "Kapat"
+  },
+  "writers": {
+    "title": "Yazarlar",
+    "empty": "Henüz yazar eklenmedi.",
+    "columns": "Yazıları",
+    "noColumns": "Bu yazarın henüz yazısı yok.",
+    "back": "Yazarlara dön",
+    "by": "Yazar"
   }
 }

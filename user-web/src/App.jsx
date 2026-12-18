@@ -3,6 +3,7 @@ import { Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { loadMe } from './store/authSlice'
 import NavBar from './components/NavBar'
+import SubNav from './components/SubNav'
 import Footer from './components/Footer'
 import HomePage from './pages/HomePage'
 import NewsPage from './pages/NewsPage'
@@ -12,6 +13,12 @@ import RegisterPage from './pages/RegisterPage'
 import ProfilePage from './pages/ProfilePage'
 import EditProfilePage from './pages/EditProfilePage'
 import InfoPage from './pages/InfoPage'
+import EventsPage from './pages/EventsPage'
+import GalleryPage from './pages/GalleryPage'
+import AlbumPage from './pages/AlbumPage'
+import WritersPage from './pages/WritersPage'
+import WriterPage from './pages/WriterPage'
+import ContactPage from './pages/ContactPage'
 import NotFoundPage from './pages/NotFoundPage'
 
 export default function App() {
@@ -34,6 +41,7 @@ export default function App() {
   return (
     <>
       <NavBar />
+      <SubNav />
       <main className="page">
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -43,6 +51,12 @@ export default function App() {
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/profile/edit" element={<EditProfilePage />} />
           <Route path="/profile/:id" element={<ProfilePage />} />
+          <Route path="/events" element={<EventsPage />} />
+          <Route path="/gallery" element={<GalleryPage />} />
+          <Route path="/gallery/:id" element={<AlbumPage />} />
+          <Route path="/writers" element={<WritersPage />} />
+          <Route path="/writers/:id" element={<WriterPage />} />
+          <Route path="/contact" element={<ContactPage />} />
           <Route path="/about" element={<InfoPage page="about" />} />
           <Route path="/privacy" element={<InfoPage page="privacy" />} />
           <Route path="/terms" element={<InfoPage page="terms" />} />
