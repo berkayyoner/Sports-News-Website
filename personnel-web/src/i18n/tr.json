@@ -18,7 +18,9 @@
     "staff": "Personel hesapları",
     "groups": "Yetki grupları",
     "matches": "Maç takvimi",
-    "teams": "Takımlar"
+    "teams": "Takımlar",
+    "writers": "Yazarlar",
+    "albums": "Galeri"
   },
   "sectionHints": {
     "news": "Haber yaz, düzenle ve öne çıkar.",
@@ -27,7 +29,9 @@
     "staff": "Personel hesabı aç ve düzenle.",
     "groups": "Kimin neyi yapabileceğini belirle.",
     "matches": "Maçların tarihini ve yerini gir.",
-    "teams": "Takım adlarını ve logolarını yönet."
+    "teams": "Takım adlarını ve logolarını yönet.",
+    "writers": "Köşe yazarlarını ekle ve düzenle.",
+    "albums": "Fotoğraf albümleri oluştur."
   },
   "home": {
     "welcome": "Hoş geldin",
@@ -91,7 +95,13 @@
     "TEAM_IN_USE": "Bu takımın takvimde maçı var. Önce maçları sil.",
     "TEAM_NOT_FOUND": "Takım bulunamadı, silinmiş olabilir.",
     "MATCH_NOT_FOUND": "Maç bulunamadı, silinmiş olabilir.",
-    "SAME_TEAMS": "Ev sahibi ve deplasman takımı aynı olamaz."
+    "SAME_TEAMS": "Ev sahibi ve deplasman takımı aynı olamaz.",
+    "WRITER_NOT_FOUND": "Yazar bulunamadı.",
+    "WRITER_IN_USE": "Bu yazarın yazıları var, önce haberlerden kaldırılmalı.",
+    "ALBUM_NOT_FOUND": "Albüm bulunamadı.",
+    "FILE_EMPTY": "Lütfen bir fotoğraf seç.",
+    "FILE_TOO_LARGE": "Fotoğraf en fazla 6 MB olabilir.",
+    "UNSUPPORTED_FILE_TYPE": "Yalnızca JPEG, PNG veya WebP fotoğraf yüklenebilir."
   },
   "confirm": {
     "title": "Emin misin?",
@@ -117,7 +127,9 @@
       "STAFF": "Personel hesapları",
       "GROUPS": "Yetki grupları",
       "MATCHES": "Maç takvimi",
-      "TEAMS": "Takımlar"
+      "TEAMS": "Takımlar",
+      "WRITERS": "Yazarlar",
+      "ALBUMS": "Galeri"
     },
     "actions": {
       "READ": "Okuma",
@@ -191,7 +203,8 @@
     "unpin": "Kaldır",
     "moveUp": "Yukarı taşı",
     "moveDown": "Aşağı taşı",
-    "confirmDelete": "\"{title}\" haberi silinecek."
+    "confirmDelete": "\"{title}\" haberi silinecek.",
+    "imageUpload": "Fotoğraf yükle"
   },
   "teams": {
     "add": "Yeni takım",
@@ -216,5 +229,30 @@
     "stadium": "Stadyum",
     "needTeams": "Maç eklemek için en az iki takım gerekli.",
     "confirmDelete": "{home} - {away} maçı takvimden silinecek."
+  },
+  "upload": {
+    "choose": "Fotoğraf yükle",
+    "busy": "Yükleniyor...",
+    "remove": "Fotoğrafı kaldır"
+  },
+  "writers": {
+    "add": "Yeni yazar",
+    "edit": "Yazarı düzenle",
+    "name": "Ad soyad",
+    "bio": "Kısa tanıtım",
+    "confirmDelete": "\"{name}\" yazarı silinecek.",
+    "none": "Yazar yok",
+    "label": "Yazar",
+    "hint": "İsteğe bağlı. Seçilirse haber o yazarın yazısı olarak gösterilir."
+  },
+  "albums": {
+    "add": "Yeni albüm",
+    "edit": "Albümü düzenle",
+    "title": "Albüm adı",
+    "pictures": "Fotoğraflar",
+    "created": "Oluşturma",
+    "addPictures": "Fotoğraf ekle",
+    "coverHint": "İlk fotoğraf albümün kapağı olur.",
+    "confirmDelete": "\"{title}\" albümü silinecek."
   }
 }

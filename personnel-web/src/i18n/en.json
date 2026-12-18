@@ -18,7 +18,9 @@
     "staff": "Staff accounts",
     "groups": "Permission groups",
     "matches": "Match calendar",
-    "teams": "Teams"
+    "teams": "Teams",
+    "writers": "Writers",
+    "albums": "Gallery"
   },
   "sectionHints": {
     "news": "Write, edit and pin news.",
@@ -27,7 +29,9 @@
     "staff": "Create and edit staff accounts.",
     "groups": "Decide who can do what.",
     "matches": "Enter when and where matches are played.",
-    "teams": "Manage team names and logos."
+    "teams": "Manage team names and logos.",
+    "writers": "Add and edit columnists.",
+    "albums": "Create photo albums."
   },
   "home": {
     "welcome": "Welcome",
@@ -91,7 +95,13 @@
     "TEAM_IN_USE": "This team has matches in the calendar. Delete the matches first.",
     "TEAM_NOT_FOUND": "Team not found, it may have been deleted.",
     "MATCH_NOT_FOUND": "Match not found, it may have been deleted.",
-    "SAME_TEAMS": "Home and away teams cannot be the same."
+    "SAME_TEAMS": "Home and away teams cannot be the same.",
+    "WRITER_NOT_FOUND": "Writer not found.",
+    "WRITER_IN_USE": "This writer has columns, remove them from the news first.",
+    "ALBUM_NOT_FOUND": "Album not found.",
+    "FILE_EMPTY": "Please choose a picture.",
+    "FILE_TOO_LARGE": "A picture can be 6 MB at most.",
+    "UNSUPPORTED_FILE_TYPE": "Only JPEG, PNG or WebP pictures can be uploaded."
   },
   "confirm": {
     "title": "Are you sure?",
@@ -117,7 +127,9 @@
       "STAFF": "Staff accounts",
       "GROUPS": "Permission groups",
       "MATCHES": "Match calendar",
-      "TEAMS": "Teams"
+      "TEAMS": "Teams",
+      "WRITERS": "Writers",
+      "ALBUMS": "Gallery"
     },
     "actions": {
       "READ": "Read",
@@ -191,7 +203,8 @@
     "unpin": "Unpin",
     "moveUp": "Move up",
     "moveDown": "Move down",
-    "confirmDelete": "The article \"{title}\" will be deleted."
+    "confirmDelete": "The article \"{title}\" will be deleted.",
+    "imageUpload": "Upload picture"
   },
   "teams": {
     "add": "New team",
@@ -216,5 +229,30 @@
     "stadium": "Stadium",
     "needTeams": "You need at least two teams to add a match.",
     "confirmDelete": "{home} - {away} will be removed from the calendar."
+  },
+  "upload": {
+    "choose": "Upload picture",
+    "busy": "Uploading...",
+    "remove": "Remove picture"
+  },
+  "writers": {
+    "add": "New writer",
+    "edit": "Edit writer",
+    "name": "Full name",
+    "bio": "Short bio",
+    "confirmDelete": "The writer \"{name}\" will be deleted.",
+    "none": "No writer",
+    "label": "Writer",
+    "hint": "Optional. When chosen the news is shown as a column of that writer."
+  },
+  "albums": {
+    "add": "New album",
+    "edit": "Edit album",
+    "title": "Album name",
+    "pictures": "Pictures",
+    "created": "Created",
+    "addPictures": "Add pictures",
+    "coverHint": "The first picture is the cover of the album.",
+    "confirmDelete": "The album \"{title}\" will be deleted."
   }
 }
