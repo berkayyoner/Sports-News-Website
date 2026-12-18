@@ -17,11 +17,19 @@ import org.springframework.web.multipart.MultipartFile;
 public class PhotoStorage {
 
     static final long MAX_BYTES = 2 * 1024 * 1024;
+    // news and gallery pictures are usually bigger than avatars
+    static final long MAX_IMAGE_BYTES = 6 * 1024 * 1024;
 
+    private final Path root;
     private final Path folder;
 
     public PhotoStorage(@Value("${app.uploads.dir}") String uploadsDir) {
-        this.folder = Path.of(uploadsDir, "profiles").toAbsolutePath().normalize();
+        this.root = Path.of(uploadsDir).toAbsolutePath().normalize();
+        this.folder = root.resolve("profiles");
+    }
+
+    public Path root() {
+        return root;
     }
 
     public Path folder() {
@@ -31,8 +39,18 @@ public class PhotoStorage {
     // Saves the file and returns its new name. Only JPEG, PNG and WebP are accepted,
     // checked by the first bytes of the file, not by what the browser claims.
     public String save(Long userId, MultipartFile file) {
+        return store(folder, "user-" + userId, MAX_BYTES, file);
+    }
+
+    // news, gallery and writer pictures uploaded from the staff panel; returns the public address
+    public String saveImage(MultipartFile file) {
+        String name = store(root.resolve("images"), "img", MAX_IMAGE_BYTES, file);
+        return "/api/uploads/images/" + name;
+    }
+
+    private String store(Path target, String prefix, long maxBytes, MultipartFile file) {
         if (file.isEmpty()) throw new IllegalArgumentException("FILE_EMPTY");
-        if (file.getSize() > MAX_BYTES) throw new IllegalArgumentException("FILE_TOO_LARGE");
+        if (file.getSize() > maxBytes) throw new IllegalArgumentException("FILE_TOO_LARGE");
 
         try {
             byte[] head = new byte[12];
@@ -43,10 +61,10 @@ public class PhotoStorage {
             String extension = extension(head, read);
             if (extension == null) throw new IllegalArgumentException("UNSUPPORTED_FILE_TYPE");
 
-            Files.createDirectories(folder);
-            String name = "user-" + userId + "-" + UUID.randomUUID().toString().substring(0, 8) + "." + extension;
+            Files.createDirectories(target);
+            String name = prefix + "-" + UUID.randomUUID().toString().substring(0, 8) + "." + extension;
             try (InputStream in = file.getInputStream()) {
-                Files.copy(in, folder.resolve(name), StandardCopyOption.REPLACE_EXISTING);
+                Files.copy(in, target.resolve(name), StandardCopyOption.REPLACE_EXISTING);
             }
             return name;
         } catch (IOException e) {

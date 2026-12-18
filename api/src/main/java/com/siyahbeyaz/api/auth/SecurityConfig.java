@@ -45,7 +45,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/health", "/api/auth/register", "/api/auth/login", "/error").permitAll()
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/news/**", "/api/categories/**", "/api/matches/**", "/api/profiles/*", "/api/uploads/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/news/**", "/api/categories/**", "/api/matches/**", "/api/profiles/*", "/api/uploads/**",
+                        "/api/writers/**", "/api/albums/**").permitAll()
                 .anyRequest().authenticated())
             .oauth2ResourceServer(oauth -> oauth
                 .jwt(jwt -> jwt.jwtAuthenticationConverter(accounts::fromToken)));

@@ -64,7 +64,7 @@ public class CategoryService {
         category.setSlug(category.getSlug() + "~" + category.getId());
     }
 
-    Category find(Long id) {
+    public Category find(Long id) {
         return categories.findById(id).orElseThrow(() -> new NotFoundException("CATEGORY_NOT_FOUND"));
     }
 

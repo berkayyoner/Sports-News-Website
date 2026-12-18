@@ -24,10 +24,11 @@ public class NewsController {
     public PageResponse<NewsSummary> list(
             @RequestParam(required = false) String lang,
             @RequestParam(required = false) String category,
+            @RequestParam(required = false) Long writer,
             @RequestParam(defaultValue = "newest") String sort,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
-        return news.list(Language.of(lang), category, sort, page, size);
+        return news.list(Language.of(lang), category, writer, sort, page, size);
     }
 
     @GetMapping("/pinned")

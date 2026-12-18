@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.siyahbeyaz.api.common.NotFoundException;
 import com.siyahbeyaz.api.common.PageResponse;
+import com.siyahbeyaz.api.writer.WriterService;
 
 // write side used by the staff panel, sees drafts too
 @Service
@@ -23,11 +24,14 @@ public class NewsAdminService {
 
     private final NewsRepository news;
     private final CategoryService categories;
+    private final WriterService writers;
     private final ElasticNewsIndex elastic; // null unless Elasticsearch is switched on
 
-    public NewsAdminService(NewsRepository news, CategoryService categories, ObjectProvider<ElasticNewsIndex> elastic) {
+    public NewsAdminService(NewsRepository news, CategoryService categories, WriterService writers,
+            ObjectProvider<ElasticNewsIndex> elastic) {
         this.news = news;
         this.categories = categories;
+        this.writers = writers;
         this.elastic = elastic.getIfAvailable();
     }
 
@@ -104,6 +108,7 @@ public class NewsAdminService {
         Translations.check(request.translations(), NewsText::language);
 
         item.setCategory(categories.find(request.categoryId()));
+        item.setWriter(request.writerId() == null ? null : writers.find(request.writerId()));
         item.setImageUrl(blankToNull(request.imageUrl()));
         item.setStatus(request.status());
         if (item.isPublished() && item.getPublishedAt() == null) {

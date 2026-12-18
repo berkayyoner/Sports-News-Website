@@ -10,6 +10,8 @@ public record NewsSummary(
         String summary,
         String imageUrl,
         CategoryResponse category,
+        Long writerId,
+        String writerName,
         Instant publishedAt) implements Serializable {
 
     static NewsSummary from(News news, Language language) {
@@ -20,6 +22,8 @@ public record NewsSummary(
                 text.getSummary(),
                 news.getImageUrl(),
                 CategoryResponse.from(news.getCategory(), language),
+                news.getWriter() == null ? null : news.getWriter().getId(),
+                news.getWriter() == null ? null : news.getWriter().getName(),
                 news.getPublishedAt());
     }
 }

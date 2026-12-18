@@ -7,6 +7,7 @@ import java.util.List;
 import org.hibernate.annotations.SQLRestriction;
 
 import com.siyahbeyaz.api.common.BaseEntity;
+import com.siyahbeyaz.api.writer.Writer;
 
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
@@ -27,6 +28,11 @@ public class News extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "category_id")
     private Category category;
+
+    // set when the news is a column
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "writer_id")
+    private Writer writer;
 
     @Column(length = 500)
     private String imageUrl;
@@ -50,6 +56,9 @@ public class News extends BaseEntity {
 
     public Category getCategory() { return category; }
     public void setCategory(Category category) { this.category = category; }
+
+    public Writer getWriter() { return writer; }
+    public void setWriter(Writer writer) { this.writer = writer; }
 
     public String getImageUrl() { return imageUrl; }
     public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }

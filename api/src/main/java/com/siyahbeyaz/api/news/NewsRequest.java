@@ -9,6 +9,7 @@ import jakarta.validation.constraints.Size;
 
 public record NewsRequest(
         @NotNull Long categoryId,
+        Long writerId,
         @Size(max = 500) String imageUrl,
         @NotNull NewsStatus status,
         @NotEmpty List<@Valid NewsText> translations) {

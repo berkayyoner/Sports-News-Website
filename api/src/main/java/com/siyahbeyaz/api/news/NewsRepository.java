@@ -20,7 +20,11 @@ public interface NewsRepository extends JpaRepository<News, Long> {
 
     Optional<News> findByIdAndStatus(Long id, NewsStatus status);
 
+    Page<News> findByStatusAndWriterId(NewsStatus status, Long writerId, Pageable pageable);
+
     boolean existsByCategoryId(Long categoryId);
+
+    boolean existsByWriterId(Long writerId);
 
     // pattern is already folded by SearchText, so this is accent and case insensitive
     @Query("""

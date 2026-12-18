@@ -9,6 +9,8 @@ public record NewsDetail(
         String content,
         String imageUrl,
         CategoryResponse category,
+        Long writerId,
+        String writerName,
         Instant publishedAt,
         Instant updatedAt) {
 
@@ -21,6 +23,8 @@ public record NewsDetail(
                 text.getContent(),
                 news.getImageUrl(),
                 CategoryResponse.from(news.getCategory(), language),
+                news.getWriter() == null ? null : news.getWriter().getId(),
+                news.getWriter() == null ? null : news.getWriter().getName(),
                 news.getPublishedAt(),
                 news.getUpdatedAt());
     }

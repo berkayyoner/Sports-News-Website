@@ -7,6 +7,7 @@ import java.util.List;
 public record NewsForm(
         Long id,
         Long categoryId,
+        Long writerId,
         String imageUrl,
         NewsStatus status,
         Integer pinOrder,
@@ -19,6 +20,7 @@ public record NewsForm(
         return new NewsForm(
                 news.getId(),
                 news.getCategory().getId(),
+                news.getWriter() == null ? null : news.getWriter().getId(),
                 news.getImageUrl(),
                 news.getStatus(),
                 news.getPinOrder(),

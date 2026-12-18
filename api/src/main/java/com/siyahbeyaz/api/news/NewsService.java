@@ -48,12 +48,17 @@ public class NewsService {
         this.elastic = elastic.getIfAvailable();
     }
 
-    public PageResponse<NewsSummary> list(Language language, String category, String sort, int page, int size) {
+    public PageResponse<NewsSummary> list(Language language, String category, Long writer, String sort, int page, int size) {
         Pageable pageable = PageRequest.of(Math.max(page, 0), Math.clamp(size, 1, MAX_PAGE_SIZE),
                 "oldest".equals(sort) ? OLDEST : NEWEST);
-        Page<News> result = category == null || category.isBlank()
-                ? news.findByStatus(NewsStatus.PUBLISHED, pageable)
-                : news.findByStatusAndCategorySlug(NewsStatus.PUBLISHED, category, pageable);
+        Page<News> result;
+        if (writer != null) {
+            result = news.findByStatusAndWriterId(NewsStatus.PUBLISHED, writer, pageable);
+        } else if (category == null || category.isBlank()) {
+            result = news.findByStatus(NewsStatus.PUBLISHED, pageable);
+        } else {
+            result = news.findByStatusAndCategorySlug(NewsStatus.PUBLISHED, category, pageable);
+        }
         return PageResponse.of(result, n -> NewsSummary.from(n, language));
     }
 
