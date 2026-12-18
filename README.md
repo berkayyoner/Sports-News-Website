@@ -2,6 +2,8 @@
 
 A sports team news site built as a lecture project for the Information Technologies track within the Computer Engineering department at Yıldız Technical University, 2026.
 
+<img width="2542" height="1268" alt="image" src="https://github.com/user-attachments/assets/e7970adb-220a-4982-b663-bf2cb0cdd91e" />
+
 The site has two web applications backed by a single API:
 
 * **user-web:** public site where visitors read news and signed-in users comment and manage a profile.
