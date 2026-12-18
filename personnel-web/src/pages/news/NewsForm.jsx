@@ -5,6 +5,7 @@ import api from '../../api/client'
 import errorCode from '../../api/errorCode'
 import { useLoad } from '../../hooks'
 import useT from '../../i18n/useT'
+import ImageUpload, { Thumb } from '../../components/ImageUpload'
 
 const EMPTY_TEXT = { title: '', summary: '', content: '' }
 
@@ -13,7 +14,7 @@ export default function NewsForm() {
   const { id } = useParams()
   const navigate = useNavigate()
   const lang = useSelector((s) => s.settings.lang)
-  const [form, setForm] = useState({ categoryId: '', status: 'DRAFT', imageUrl: '' })
+  const [form, setForm] = useState({ categoryId: '', writerId: '', status: 'DRAFT', imageUrl: '' })
   const [texts, setTexts] = useState({ tr: EMPTY_TEXT, en: EMPTY_TEXT })
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState(null)
@@ -25,10 +26,12 @@ export default function NewsForm() {
   // the public list is enough here and needs no category permission
   const categories = useLoad(() => api.get('/api/categories', { params: { lang } }).then((r) => r.data), [lang])
 
+  const writers = useLoad(() => api.get('/api/manage/writers/all').then((r) => r.data).catch(() => []), [])
+
   useEffect(() => {
     const news = existing.data
     if (!news) return
-    setForm({ categoryId: String(news.categoryId), status: news.status, imageUrl: news.imageUrl ?? '' })
+    setForm({ categoryId: String(news.categoryId), writerId: news.writerId ? String(news.writerId) : '', status: news.status, imageUrl: news.imageUrl ?? '' })
     const byLang = { tr: EMPTY_TEXT, en: EMPTY_TEXT }
     news.translations.forEach((x) => {
       byLang[x.language] = { title: x.title, summary: x.summary ?? '', content: x.content }
@@ -53,7 +56,7 @@ export default function NewsForm() {
     setError(null)
     const translations = [{ language: 'tr', ...texts.tr }]
     if (enUsed) translations.push({ language: 'en', ...texts.en })
-    const body = { ...form, categoryId: Number(form.categoryId), translations }
+    const body = { ...form, categoryId: Number(form.categoryId), writerId: form.writerId ? Number(form.writerId) : null, translations }
     try {
       if (id) await api.put(`/api/manage/news/${id}`, body)
       else await api.post('/api/manage/news', body)
@@ -91,9 +94,23 @@ export default function NewsForm() {
             </select>
           </label>
         </div>
+        {writers.data?.length > 0 && (
+          <label>
+            {t('writers.label')}
+            <select name="writerId" value={form.writerId} onChange={change}>
+              <option value="">{t('writers.none')}</option>
+              {writers.data.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
+            </select>
+            <small className="muted">{t('writers.hint')}</small>
+          </label>
+        )}
         <label>
           {t('news.imageUrl')}
-          <input type="url" name="imageUrl" value={form.imageUrl} onChange={change} maxLength={500} placeholder="https://" />
+          <span className="logo-field">
+            <Thumb url={form.imageUrl} />
+            <input type="text" name="imageUrl" value={form.imageUrl} onChange={change} maxLength={500} placeholder="https://" />
+            <ImageUpload onUploaded={(url) => setForm((f) => ({ ...f, imageUrl: url }))} />
+          </span>
           <small className="muted">{t('news.imageHint')}</small>
         </label>
 

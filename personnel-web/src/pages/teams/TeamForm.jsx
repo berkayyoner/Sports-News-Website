@@ -5,6 +5,7 @@ import errorCode from '../../api/errorCode'
 import { useLoad } from '../../hooks'
 import useT from '../../i18n/useT'
 import TeamLogo from '../../components/TeamLogo'
+import ImageUpload from '../../components/ImageUpload'
 
 export default function TeamForm() {
   const t = useT()
@@ -60,7 +61,8 @@ export default function TeamForm() {
           <span className="logo-field">
             {/* key resets the broken state when the address changes */}
             <TeamLogo key={form.logoUrl} team={form} size={44} />
-            <input type="url" name="logoUrl" value={form.logoUrl} onChange={change} maxLength={500} placeholder="https://" />
+            <input type="text" name="logoUrl" value={form.logoUrl} onChange={change} maxLength={500} placeholder="https://" />
+            <ImageUpload onUploaded={(url) => setForm((f) => ({ ...f, logoUrl: url }))} />
           </span>
           <small className="muted">{t('teams.logoHint')}</small>
         </label>
