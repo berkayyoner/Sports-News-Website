@@ -15,6 +15,7 @@ export default function NewsCard({ news }) {
             <time dateTime={news.publishedAt}>{formatDate(news.publishedAt, lang)}</time>
           </p>
           <h3>{news.title}</h3>
+          {news.writerName && <p className="news-writer">{news.writerName}</p>}
           {news.summary && <p className="news-summary">{news.summary}</p>}
         </div>
       </Link>

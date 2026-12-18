@@ -29,6 +29,11 @@ export default function NewsPage() {
         <time dateTime={news.publishedAt}>{formatDate(news.publishedAt, lang)}</time>
       </p>
       <h1>{news.title}</h1>
+      {news.writerName && (
+        <p className="news-writer">
+          {t('writers.by')}: <Link to={`/writers/${news.writerId}`}>{news.writerName}</Link>
+        </p>
+      )}
       {news.summary && <p className="article-summary">{news.summary}</p>}
       <NewsImage url={news.imageUrl} />
       <div className="article-text">
