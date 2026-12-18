@@ -1,6 +1,6 @@
-# Siyah Beyaz Haber
+# Sports News
 
-An independent Beşiktaş fan news site built as a lecture project for the Information Technologies track within the Computer Engineering department at Yıldız Technical University, 2026.
+A sports team news site built as a lecture project for the Information Technologies track within the Computer Engineering department at Yıldız Technical University, 2026.
 
 The site has two web applications backed by a single API:
 
@@ -55,8 +55,8 @@ The first start creates the tables and the default categories (see "Database mig
 
 | Account | Password | Can do |
 |---------|----------|--------|
-| `admin@siyahbeyaz.local` | `admin1903` | everything (super user) |
-| `editor@siyahbeyaz.local` | `editor1903` | manage news, read categories |
+| `admin@sportsnews.local` | `admin1234` | everything (super user) |
+| `editor@sportsnews.local` | `editor1234` | manage news, read categories |
 
 These accounts exist only in the `local` profile.
 
@@ -80,9 +80,9 @@ The staff panel starts the same way inside `personnel-web` and opens on `http://
 docker compose up --build
 ```
 
-The public site opens on `http://localhost:3000`, the staff panel on `http://localhost:3001` and the API on `http://localhost:8080`. The first Oracle start takes a minute; the API waits until the database is healthy. The super user is `admin@siyahbeyaz.local` / `admin1903` unless `SUPER_USER_EMAIL` and `SUPER_USER_PASSWORD` are set.
+The public site opens on `http://localhost:3000`, the staff panel on `http://localhost:3001` and the API on `http://localhost:8080`. The first Oracle start takes a minute; the API waits until the database is healthy. The super user is `admin@sportsnews.local` / `admin1234` unless `SUPER_USER_EMAIL` and `SUPER_USER_PASSWORD` are set.
 
-The compose file has defaults for the database password, `JWT_SECRET` and the super user so it runs as is on one machine. Put your own values in a `.env` file next to it before running it anywhere else. The tables are created by the Flyway migrations on the first start. The compose project is called `siyahbeyaz`, so its volumes (`siyahbeyaz_oracle-data`, `siyahbeyaz_uploads`, ...) are separate from any earlier compose project in the same folder. `docker compose down -v` removes them together with all entered data.
+The compose file has defaults for the database password, `JWT_SECRET` and the super user so it runs as is on one machine. Put your own values in a `.env` file next to it before running it anywhere else. The tables are created by the Flyway migrations on the first start. The compose project is called `sports-news`, so its volumes (`sports-news_oracle-data`, `sports-news_uploads`, ...) are separate from any earlier compose project in the same folder. `docker compose down -v` removes them together with all entered data.
 
 ## Postman
 
@@ -113,7 +113,7 @@ All planned phases are done, and the project has since been extended with:
 
 * API skeleton, user registration, login and JWT authentication.
 * Profiles: description, profile photo upload and social links (one per platform).
-* News API: categories and news with Turkish and English texts, drafts and publishing, soft delete, paging, up to three pinned news, latest news, sorting, and search that ignores case and Turkish accents ("besiktas" finds "BEŞİKTAŞ"). Staff endpoints live under `/api/manage`.
+* News API: categories and news with Turkish and English texts, drafts and publishing, soft delete, paging, up to three pinned news, latest news, sorting, and search that ignores case and Turkish accents ("sampiyon" finds "ŞAMPİYON"). Staff endpoints live under `/api/manage`.
 * Comments API: anyone can read the comments of a news item (`/api/news/{id}/comments`), signed-in users write comments and delete their own.
 * Match calendar API: teams (name and logo address) and matches (home and away team, kickoff in Turkey time, league or cup, stadium). `/api/matches?month=2026-12` lists a month, `/api/matches/next` gives the match being played or the closest one ahead.
 * `user-web`: navigation bar (search box, login, theme and language), light/dark theme, Turkish and English texts, login and sign-up pages, profile page and an edit profile page. The user menu shows the profile photo with "Profile" and "Log out".
@@ -132,7 +132,7 @@ All planned phases are done, and the project has since been extended with:
 
 ## Authorization
 
-This section describes how the API decides who may do what. The code is in `api/src/main/java/com/siyahbeyaz/api/auth` and `.../staff`.
+This section describes how the API decides who may do what. The code is in `api/src/main/java/com/sportsnews/api/auth` and `.../staff`.
 
 ### Accounts and roles
 

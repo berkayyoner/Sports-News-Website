@@ -11,7 +11,7 @@
 		<relativePath/>
 	</parent>
 
-	<groupId>com.siyahbeyaz</groupId>
+	<groupId>com.sportsnews</groupId>
 	<artifactId>api</artifactId>
 	<version>0.1.0</version>
 	<name>api</name>

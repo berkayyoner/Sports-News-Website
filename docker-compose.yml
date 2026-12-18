@@ -1,4 +1,4 @@
-name: siyahbeyaz
+name: sports-news
 
 # Runs the whole site with the production profile: Oracle, Redis, Elasticsearch, the API and both web apps.
 # Values below are fine for trying it out on one machine; change the secrets before putting it anywhere else.
@@ -8,8 +8,8 @@ services:
     image: gvenzl/oracle-free:23-slim-faststart
     environment:
       ORACLE_PASSWORD: ${ORACLE_PASSWORD:-sportsnews-root}
-      APP_USER: ${DB_USER:-siyahbeyaz}
-      APP_USER_PASSWORD: ${DB_PASSWORD:-sportsnews1903}
+      APP_USER: ${DB_USER:-sportsnews}
+      APP_USER_PASSWORD: ${DB_PASSWORD:-sportsnews1234}
     ports:
       - "1521:1521"
     volumes:
@@ -49,14 +49,14 @@ services:
     environment:
       DB_HOST: oracle
       DB_SERVICE: FREEPDB1
-      DB_USER: ${DB_USER:-siyahbeyaz}
-      DB_PASSWORD: ${DB_PASSWORD:-sportsnews1903}
+      DB_USER: ${DB_USER:-sportsnews}
+      DB_PASSWORD: ${DB_PASSWORD:-sportsnews1234}
       REDIS_HOST: redis
       ELASTICSEARCH_URL: http://elasticsearch:9200
       JWT_SECRET: ${JWT_SECRET:-compose-secret-key-change-me-0123456789abcdef}
       CORS_ORIGINS: http://localhost:3000,http://localhost:3001
-      SUPER_USER_EMAIL: ${SUPER_USER_EMAIL:-admin@siyahbeyaz.local}
-      SUPER_USER_PASSWORD: ${SUPER_USER_PASSWORD:-admin1903}
+      SUPER_USER_EMAIL: ${SUPER_USER_EMAIL:-admin@sportsnews.local}
+      SUPER_USER_PASSWORD: ${SUPER_USER_PASSWORD:-admin1234}
       UPLOAD_DIR: /data/uploads
     ports:
       - "8080:8080"

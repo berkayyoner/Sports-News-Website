@@ -1,7 +1,7 @@
 spring:
   datasource:
     # a file, so what is entered in the staff panel is still there after a restart
-    url: jdbc:h2:file:./data/siyahbeyaz
+    url: jdbc:h2:file:./data/sportsnews
     username: sa
     password:
   h2:
@@ -21,9 +21,9 @@ app:
     dir: ./uploads
   # full access account for the staff panel, created on startup
   super-user:
-    email: admin@siyahbeyaz.local
-    password: admin1903
+    email: admin@sportsnews.local
+    password: admin1234
   # staff account that can only work on news
   seed:
-    editor-email: editor@siyahbeyaz.local
-    editor-password: editor1903
+    editor-email: editor@sportsnews.local
+    editor-password: editor1234

@@ -11,11 +11,11 @@
     },
     {
       "key": "staffEmail",
-      "value": "admin@siyahbeyaz.local"
+      "value": "admin@sportsnews.local"
     },
     {
       "key": "staffPassword",
-      "value": "admin1903"
+      "value": "admin1234"
     },
     {
       "key": "userEmail",
@@ -23,7 +23,7 @@
     },
     {
       "key": "userPassword",
-      "value": "kartal1903"
+      "value": "kupa1234"
     },
     {
       "key": "staffToken",
@@ -268,7 +268,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"fullName\": \"Deneme Taraftar\",\n  \"bio\": \"1903'ten beri.\",\n  \"socialLinks\": [\n    {\n      \"platform\": \"INSTAGRAM\",\n      \"url\": \"https://instagram.com/ornek\"\n    }\n  ]\n}"
+              "raw": "{\n  \"fullName\": \"Deneme Taraftar\",\n  \"bio\": \"Spor haberlerini takip ederim.\",\n  \"socialLinks\": [\n    {\n      \"platform\": \"INSTAGRAM\",\n      \"url\": \"https://instagram.com/ornek\"\n    }\n  ]\n}"
             },
             "auth": {
               "type": "bearer",
@@ -1848,7 +1848,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"fullName\": \"Takvim Sorumlusu\",\n  \"email\": \"takvim@siyahbeyaz.local\",\n  \"password\": \"takvim1903\",\n  \"groupIds\": [\n    {{groupId}}\n  ]\n}"
+                  "raw": "{\n  \"fullName\": \"Takvim Sorumlusu\",\n  \"email\": \"takvim@sportsnews.local\",\n  \"password\": \"takvim1234\",\n  \"groupIds\": [\n    {{groupId}}\n  ]\n}"
                 },
                 "auth": {
                   "type": "bearer",
@@ -1927,7 +1927,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"fullName\": \"Takvim Sorumlusu\",\n  \"email\": \"takvim@siyahbeyaz.local\",\n  \"password\": null,\n  \"groupIds\": [\n    {{groupId}}\n  ]\n}"
+                  "raw": "{\n  \"fullName\": \"Takvim Sorumlusu\",\n  \"email\": \"takvim@sportsnews.local\",\n  \"password\": null,\n  \"groupIds\": [\n    {{groupId}}\n  ]\n}"
                 },
                 "auth": {
                   "type": "bearer",

@@ -27,8 +27,8 @@ export default function NavBar() {
     <header className="nav">
       <div className="nav-inner">
         <Link to="/" className="nav-logo">
-          <img src="/logo.svg" alt="Siyah Beyaz Haber" />
-          <span>Siyah Beyaz Haber</span>
+          <img src="/logo.svg" alt="Sports News" />
+          <span>Sports News</span>
         </Link>
 
         <form className="nav-search" onSubmit={search} role="search">

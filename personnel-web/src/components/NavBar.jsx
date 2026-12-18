@@ -17,7 +17,7 @@ export default function NavBar() {
     <header className="nav">
       <Link to="/" className="nav-logo">
         <img src="/logo.svg" alt="" />
-        <span>Siyah Beyaz Haber</span>
+        <span>Sports News</span>
         <small>{t('nav.staff')}</small>
       </Link>
 

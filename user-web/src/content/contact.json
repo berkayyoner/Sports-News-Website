@@ -3,7 +3,7 @@
     "title": "İletişim",
     "intro": "Soru, öneri veya düzeltme istekleriniz için bize yazabilirsiniz.",
     "rows": [
-      { "label": "E-posta", "value": "iletisim@siyahbeyaz.example", "href": "mailto:iletisim@siyahbeyaz.example" }
+      { "label": "E-posta", "value": "iletisim@sportsnews.example", "href": "mailto:iletisim@sportsnews.example" }
     ],
     "note": "Mesajlara genellikle 2-3 iş günü içinde dönüş yapılır."
   },
@@ -11,7 +11,7 @@
     "title": "Contact",
     "intro": "Write to us for questions, suggestions or corrections.",
     "rows": [
-      { "label": "Email", "value": "iletisim@siyahbeyaz.example", "href": "mailto:iletisim@siyahbeyaz.example" }
+      { "label": "Email", "value": "iletisim@sportsnews.example", "href": "mailto:iletisim@sportsnews.example" }
     ],
     "note": "We usually answer within 2-3 working days."
   }
