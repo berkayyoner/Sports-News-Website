@@ -16,8 +16,8 @@ export default function NavBar() {
   return (
     <header className="nav">
       <Link to="/" className="nav-logo">
-        <img src="/logo.png" alt="" />
-        <span>Sadece Beşiktaş</span>
+        <img src="/logo.svg" alt="" />
+        <span>Siyah Beyaz Haber</span>
         <small>{t('nav.staff')}</small>
       </Link>
 

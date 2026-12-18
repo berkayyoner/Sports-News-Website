@@ -22,7 +22,7 @@ export default function LoginPage() {
   return (
     <main className="login">
       <section className="auth-card">
-        <img src="/logo.png" alt="" />
+        <img src="/logo.svg" alt="" />
         <h1>{t('auth.title')}</h1>
 
         <form onSubmit={submit} className="form">

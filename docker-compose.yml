@@ -6,7 +6,7 @@ services:
     image: gvenzl/oracle-free:23-slim-faststart
     environment:
       ORACLE_PASSWORD: ${ORACLE_PASSWORD:-sportsnews-root}
-      APP_USER: ${DB_USER:-sadecebesiktas}
+      APP_USER: ${DB_USER:-siyahbeyaz}
       APP_USER_PASSWORD: ${DB_PASSWORD:-sportsnews1903}
     ports:
       - "1521:1521"
@@ -47,7 +47,7 @@ services:
     environment:
       DB_HOST: oracle
       DB_SERVICE: FREEPDB1
-      DB_USER: ${DB_USER:-sadecebesiktas}
+      DB_USER: ${DB_USER:-siyahbeyaz}
       DB_PASSWORD: ${DB_PASSWORD:-sportsnews1903}
       # production validates the schema; an empty database needs the tables created once
       SPRING_JPA_HIBERNATE_DDL_AUTO: ${DDL_AUTO:-update}
@@ -55,7 +55,7 @@ services:
       ELASTICSEARCH_URL: http://elasticsearch:9200
       JWT_SECRET: ${JWT_SECRET:-compose-secret-key-change-me-0123456789abcdef}
       CORS_ORIGINS: http://localhost:3000,http://localhost:3001
-      SUPER_USER_EMAIL: ${SUPER_USER_EMAIL:-admin@sadecebesiktas.local}
+      SUPER_USER_EMAIL: ${SUPER_USER_EMAIL:-admin@siyahbeyaz.local}
       SUPER_USER_PASSWORD: ${SUPER_USER_PASSWORD:-admin1903}
       UPLOAD_DIR: /data/uploads
     ports:

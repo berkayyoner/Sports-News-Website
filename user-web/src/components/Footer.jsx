@@ -10,8 +10,8 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer-inner">
         <Link to="/" className="footer-brand">
-          <img src="/logo.png" alt="" />
-          <span>Sadece Beşiktaş</span>
+          <img src="/logo.svg" alt="" />
+          <span>Siyah Beyaz Haber</span>
         </Link>
         <nav className="footer-links" aria-label={t('footer.links')}>
           {Object.entries(INFO_PAGES).map(([page, content]) => (
@@ -19,7 +19,7 @@ export default function Footer() {
           ))}
         </nav>
         <p className="footer-note">
-          © {new Date().getFullYear()} Sadece Beşiktaş. {t('footer.note')}
+          © {new Date().getFullYear()} Siyah Beyaz Haber. {t('footer.note')}
         </p>
       </div>
     </footer>

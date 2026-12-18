@@ -53,8 +53,8 @@ On every local start the in-memory database is filled with a few sample news, fo
 
 | Account | Password | Can do |
 |---------|----------|--------|
-| `admin@sadecebesiktas.local` | `admin1903` | everything (super user) |
-| `editor@sadecebesiktas.local` | `editor1903` | manage news, read categories |
+| `admin@siyahbeyaz.local` | `admin1903` | everything (super user) |
+| `editor@siyahbeyaz.local` | `editor1903` | manage news, read categories |
 
 These accounts exist only in the `local` profile.
 
@@ -78,7 +78,7 @@ The staff panel starts the same way inside `personnel-web` and opens on `http://
 docker compose up --build
 ```
 
-The public site opens on `http://localhost:3000`, the staff panel on `http://localhost:3001` and the API on `http://localhost:8080`. The first Oracle start takes a minute; the API waits until the database is healthy. The super user is `admin@sadecebesiktas.local` / `admin1903` unless `SUPER_USER_EMAIL` and `SUPER_USER_PASSWORD` are set.
+The public site opens on `http://localhost:3000`, the staff panel on `http://localhost:3001` and the API on `http://localhost:8080`. The first Oracle start takes a minute; the API waits until the database is healthy. The super user is `admin@siyahbeyaz.local` / `admin1903` unless `SUPER_USER_EMAIL` and `SUPER_USER_PASSWORD` are set.
 
 The compose file has defaults for the database password, `JWT_SECRET` and the super user so it runs as is on one machine. Put your own values in a `.env` file next to it before running it anywhere else. Hibernate creates the tables on the first start (`DDL_AUTO=update`); set `DDL_AUTO=validate` once the schema is in place.
 

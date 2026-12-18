@@ -23,9 +23,9 @@ app:
     dir: ./uploads
   # full access account for the staff panel, created on startup
   super-user:
-    email: admin@sadecebesiktas.local
+    email: admin@siyahbeyaz.local
     password: admin1903
   # staff account that can only work on news
   seed:
-    editor-email: editor@sadecebesiktas.local
+    editor-email: editor@siyahbeyaz.local
     editor-password: editor1903

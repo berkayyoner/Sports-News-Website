@@ -27,7 +27,7 @@ export default function HomePage() {
 
   return (
     <>
-      <h1 className="visually-hidden">Sadece Beşiktaş</h1>
+      <h1 className="visually-hidden">Siyah Beyaz Haber</h1>
       {pinned.data?.length > 0 && <PinnedSlider news={pinned.data} />}
 
       <section className="fixtures" aria-label={t('matches.title')}>

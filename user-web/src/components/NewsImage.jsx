@@ -5,7 +5,7 @@ export default function NewsImage({ url, className = '' }) {
   if (url) return <img className={`news-image ${className}`} src={fileUrl(url)} alt="" />
   return (
     <span className={`news-image news-image-empty ${className}`}>
-      <img src="/logo.png" alt="" />
+      <img src="/logo.svg" alt="" />
     </span>
   )
 }

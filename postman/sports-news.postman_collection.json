@@ -11,7 +11,7 @@
     },
     {
       "key": "staffEmail",
-      "value": "admin@sadecebesiktas.local"
+      "value": "admin@siyahbeyaz.local"
     },
     {
       "key": "staffPassword",
@@ -1848,7 +1848,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"fullName\": \"Takvim Sorumlusu\",\n  \"email\": \"takvim@sadecebesiktas.local\",\n  \"password\": \"takvim1903\",\n  \"groupIds\": [\n    {{groupId}}\n  ]\n}"
+                  "raw": "{\n  \"fullName\": \"Takvim Sorumlusu\",\n  \"email\": \"takvim@siyahbeyaz.local\",\n  \"password\": \"takvim1903\",\n  \"groupIds\": [\n    {{groupId}}\n  ]\n}"
                 },
                 "auth": {
                   "type": "bearer",
@@ -1927,7 +1927,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"fullName\": \"Takvim Sorumlusu\",\n  \"email\": \"takvim@sadecebesiktas.local\",\n  \"password\": null,\n  \"groupIds\": [\n    {{groupId}}\n  ]\n}"
+                  "raw": "{\n  \"fullName\": \"Takvim Sorumlusu\",\n  \"email\": \"takvim@siyahbeyaz.local\",\n  \"password\": null,\n  \"groupIds\": [\n    {{groupId}}\n  ]\n}"
                 },
                 "auth": {
                   "type": "bearer",
