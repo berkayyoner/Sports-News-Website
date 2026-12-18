@@ -19,6 +19,11 @@ const KNOWN_ERRORS = [
   'NEWS_NOT_FOUND',
   'NEWS_NOT_PUBLISHED',
   'TOO_MANY_PINNED',
+  'TEAM_NAME_TAKEN',
+  'TEAM_IN_USE',
+  'TEAM_NOT_FOUND',
+  'MATCH_NOT_FOUND',
+  'SAME_TEAMS',
 ]
 
 // Turn an axios error into a code the pages can translate.

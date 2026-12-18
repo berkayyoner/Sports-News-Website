@@ -16,14 +16,18 @@
     "categories": "Categories",
     "users": "User accounts",
     "staff": "Staff accounts",
-    "groups": "Permission groups"
+    "groups": "Permission groups",
+    "matches": "Match calendar",
+    "teams": "Teams"
   },
   "sectionHints": {
     "news": "Write, edit and pin news.",
     "categories": "Manage categories and their translations.",
     "users": "See the people registered on the site.",
     "staff": "Create and edit staff accounts.",
-    "groups": "Decide who can do what."
+    "groups": "Decide who can do what.",
+    "matches": "Enter when and where matches are played.",
+    "teams": "Manage team names and logos."
   },
   "home": {
     "welcome": "Welcome",
@@ -82,7 +86,12 @@
     "DUPLICATE_LANGUAGE": "A language can only be added once.",
     "NEWS_NOT_FOUND": "News not found, it may have been deleted.",
     "NEWS_NOT_PUBLISHED": "Only published news can be pinned.",
-    "TOO_MANY_PINNED": "At most 3 news can be pinned."
+    "TOO_MANY_PINNED": "At most 3 news can be pinned.",
+    "TEAM_NAME_TAKEN": "A team with this name already exists.",
+    "TEAM_IN_USE": "This team has matches in the calendar. Delete the matches first.",
+    "TEAM_NOT_FOUND": "Team not found, it may have been deleted.",
+    "MATCH_NOT_FOUND": "Match not found, it may have been deleted.",
+    "SAME_TEAMS": "Home and away teams cannot be the same."
   },
   "confirm": {
     "title": "Are you sure?",
@@ -106,7 +115,9 @@
       "CATEGORIES": "Categories",
       "USERS": "User accounts",
       "STAFF": "Staff accounts",
-      "GROUPS": "Permission groups"
+      "GROUPS": "Permission groups",
+      "MATCHES": "Match calendar",
+      "TEAMS": "Teams"
     },
     "actions": {
       "READ": "Read",
@@ -181,5 +192,29 @@
     "moveUp": "Move up",
     "moveDown": "Move down",
     "confirmDelete": "The article \"{title}\" will be deleted."
+  },
+  "teams": {
+    "add": "New team",
+    "edit": "Edit team",
+    "name": "Team name",
+    "logoUrl": "Logo address",
+    "logoHint": "Optional. A square image or one with a transparent background looks best.",
+    "confirmDelete": "The team \"{name}\" will be deleted."
+  },
+  "matches": {
+    "add": "New match",
+    "edit": "Edit match",
+    "upcoming": "Upcoming",
+    "past": "Played",
+    "kickoff": "Date and time",
+    "kickoffHint": "In Turkey time.",
+    "teams": "Match",
+    "home": "Home",
+    "away": "Away",
+    "pickTeam": "Pick a team",
+    "competition": "League / cup",
+    "stadium": "Stadium",
+    "needTeams": "You need at least two teams to add a match.",
+    "confirmDelete": "{home} - {away} will be removed from the calendar."
   }
 }

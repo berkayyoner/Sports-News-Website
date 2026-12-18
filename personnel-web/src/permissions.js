@@ -1,6 +1,6 @@
 // Permissions are named AREA_ACTION on the API, e.g. NEWS_EDIT.
 // The group form shows them as a table with an area on every row.
-export const AREAS = ['NEWS', 'CATEGORIES', 'USERS', 'STAFF', 'GROUPS']
+export const AREAS = ['NEWS', 'CATEGORIES', 'MATCHES', 'TEAMS', 'USERS', 'STAFF', 'GROUPS']
 export const ACTIONS = ['READ', 'ADD', 'EDIT', 'DELETE']
 
 // people sign up on the public site, so there is no USERS_ADD

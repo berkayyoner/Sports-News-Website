@@ -1,6 +1,8 @@
-import { BadgeIcon, NewsIcon, ShieldIcon, TagIcon, UsersIcon } from './components/Icons'
+import { BadgeIcon, CalendarIcon, NewsIcon, ShieldIcon, ShirtIcon, TagIcon, UsersIcon } from './components/Icons'
 import NewsPage from './pages/news/NewsPage'
 import CategoriesPage from './pages/categories/CategoriesPage'
+import MatchesPage from './pages/matches/MatchesPage'
+import TeamsPage from './pages/teams/TeamsPage'
 import UsersPage from './pages/UsersPage'
 import StaffPage from './pages/staff/StaffPage'
 import GroupsPage from './pages/groups/GroupsPage'
@@ -10,6 +12,8 @@ import GroupsPage from './pages/groups/GroupsPage'
 const sections = [
   { key: 'news', path: '/news', permission: 'NEWS_READ', Icon: NewsIcon, Page: NewsPage },
   { key: 'categories', path: '/categories', permission: 'CATEGORIES_READ', Icon: TagIcon, Page: CategoriesPage },
+  { key: 'matches', path: '/matches', permission: 'MATCHES_READ', Icon: CalendarIcon, Page: MatchesPage },
+  { key: 'teams', path: '/teams', permission: 'TEAMS_READ', Icon: ShirtIcon, Page: TeamsPage },
   { key: 'users', path: '/users', permission: 'USERS_READ', Icon: UsersIcon, Page: UsersPage },
   { key: 'staff', path: '/staff', permission: 'STAFF_READ', Icon: BadgeIcon, Page: StaffPage },
   { key: 'groups', path: '/groups', permission: 'GROUPS_READ', Icon: ShieldIcon, Page: GroupsPage },

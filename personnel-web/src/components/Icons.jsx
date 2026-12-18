@@ -172,3 +172,20 @@ export function ArrowDownIcon(props) {
     </Icon>
   )
 }
+
+export function ShirtIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M9 3 4 5.5 2.5 10l3 1.2V21h13v-9.8l3-1.2L20 5.5 15 3a3 3 0 0 1-6 0z" />
+    </Icon>
+  )
+}
+
+export function CalendarIcon(props) {
+  return (
+    <Icon {...props}>
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
+      <path d="M3.5 10h17M8 3v4M16 3v4" />
+    </Icon>
+  )
+}

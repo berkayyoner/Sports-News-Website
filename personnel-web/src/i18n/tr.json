@@ -16,14 +16,18 @@
     "categories": "Kategoriler",
     "users": "Kullanıcı hesapları",
     "staff": "Personel hesapları",
-    "groups": "Yetki grupları"
+    "groups": "Yetki grupları",
+    "matches": "Maç takvimi",
+    "teams": "Takımlar"
   },
   "sectionHints": {
     "news": "Haber yaz, düzenle ve öne çıkar.",
     "categories": "Kategorileri ve çevirilerini yönet.",
     "users": "Siteye kayıtlı kullanıcıları gör.",
     "staff": "Personel hesabı aç ve düzenle.",
-    "groups": "Kimin neyi yapabileceğini belirle."
+    "groups": "Kimin neyi yapabileceğini belirle.",
+    "matches": "Maçların tarihini ve yerini gir.",
+    "teams": "Takım adlarını ve logolarını yönet."
   },
   "home": {
     "welcome": "Hoş geldin",
@@ -82,7 +86,12 @@
     "DUPLICATE_LANGUAGE": "Bir dil yalnızca bir kez eklenebilir.",
     "NEWS_NOT_FOUND": "Haber bulunamadı, silinmiş olabilir.",
     "NEWS_NOT_PUBLISHED": "Yalnızca yayındaki haberler öne çıkarılabilir.",
-    "TOO_MANY_PINNED": "En fazla 3 haber öne çıkarılabilir."
+    "TOO_MANY_PINNED": "En fazla 3 haber öne çıkarılabilir.",
+    "TEAM_NAME_TAKEN": "Bu isimde bir takım zaten var.",
+    "TEAM_IN_USE": "Bu takımın takvimde maçı var. Önce maçları sil.",
+    "TEAM_NOT_FOUND": "Takım bulunamadı, silinmiş olabilir.",
+    "MATCH_NOT_FOUND": "Maç bulunamadı, silinmiş olabilir.",
+    "SAME_TEAMS": "Ev sahibi ve deplasman takımı aynı olamaz."
   },
   "confirm": {
     "title": "Emin misin?",
@@ -106,7 +115,9 @@
       "CATEGORIES": "Kategoriler",
       "USERS": "Kullanıcı hesapları",
       "STAFF": "Personel hesapları",
-      "GROUPS": "Yetki grupları"
+      "GROUPS": "Yetki grupları",
+      "MATCHES": "Maç takvimi",
+      "TEAMS": "Takımlar"
     },
     "actions": {
       "READ": "Okuma",
@@ -181,5 +192,29 @@
     "moveUp": "Yukarı taşı",
     "moveDown": "Aşağı taşı",
     "confirmDelete": "\"{title}\" haberi silinecek."
+  },
+  "teams": {
+    "add": "Yeni takım",
+    "edit": "Takımı düzenle",
+    "name": "Takım adı",
+    "logoUrl": "Logo adresi",
+    "logoHint": "İsteğe bağlı. Kare ya da şeffaf arka planlı bir görsel en iyi sonucu verir.",
+    "confirmDelete": "\"{name}\" takımı silinecek."
+  },
+  "matches": {
+    "add": "Yeni maç",
+    "edit": "Maçı düzenle",
+    "upcoming": "Gelecek maçlar",
+    "past": "Oynanan maçlar",
+    "kickoff": "Tarih ve saat",
+    "kickoffHint": "Türkiye saatiyle.",
+    "teams": "Maç",
+    "home": "Ev sahibi",
+    "away": "Deplasman",
+    "pickTeam": "Takım seç",
+    "competition": "Lig / turnuva",
+    "stadium": "Stadyum",
+    "needTeams": "Maç eklemek için en az iki takım gerekli.",
+    "confirmDelete": "{home} - {away} maçı takvimden silinecek."
   }
 }
