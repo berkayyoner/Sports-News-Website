@@ -9,12 +9,20 @@ import ImageUpload, { Thumb } from '../../components/ImageUpload'
 
 const EMPTY_TEXT = { title: '', summary: '', content: '' }
 
+// ISO time from the API -> value of a datetime-local input, in the browser's time zone
+function toInput(iso) {
+  if (!iso) return ''
+  const d = new Date(iso)
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset())
+  return d.toISOString().slice(0, 16)
+}
+
 export default function NewsForm() {
   const t = useT()
   const { id } = useParams()
   const navigate = useNavigate()
   const lang = useSelector((s) => s.settings.lang)
-  const [form, setForm] = useState({ categoryId: '', writerId: '', status: 'DRAFT', imageUrl: '' })
+  const [form, setForm] = useState({ categoryId: '', writerId: '', status: 'DRAFT', imageUrl: '', publishedAt: '' })
   const [texts, setTexts] = useState({ tr: EMPTY_TEXT, en: EMPTY_TEXT })
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState(null)
@@ -31,7 +39,7 @@ export default function NewsForm() {
   useEffect(() => {
     const news = existing.data
     if (!news) return
-    setForm({ categoryId: String(news.categoryId), writerId: news.writerId ? String(news.writerId) : '', status: news.status, imageUrl: news.imageUrl ?? '' })
+    setForm({ categoryId: String(news.categoryId), writerId: news.writerId ? String(news.writerId) : '', status: news.status, imageUrl: news.imageUrl ?? '', publishedAt: toInput(news.publishedAt) })
     const byLang = { tr: EMPTY_TEXT, en: EMPTY_TEXT }
     news.translations.forEach((x) => {
       byLang[x.language] = { title: x.title, summary: x.summary ?? '', content: x.content }
@@ -56,7 +64,8 @@ export default function NewsForm() {
     setError(null)
     const translations = [{ language: 'tr', ...texts.tr }]
     if (enUsed) translations.push({ language: 'en', ...texts.en })
-    const body = { ...form, categoryId: Number(form.categoryId), writerId: form.writerId ? Number(form.writerId) : null, translations }
+    const body = { ...form, categoryId: Number(form.categoryId), writerId: form.writerId ? Number(form.writerId) : null,
+      publishedAt: form.status === 'PUBLISHED' && form.publishedAt ? new Date(form.publishedAt).toISOString() : null, translations }
     try {
       if (id) await api.put(`/api/manage/news/${id}`, body)
       else await api.post('/api/manage/news', body)
@@ -94,6 +103,13 @@ export default function NewsForm() {
             </select>
           </label>
         </div>
+        {form.status === 'PUBLISHED' && (
+          <label>
+            {t('news.publishedAt')}
+            <input type="datetime-local" name="publishedAt" value={form.publishedAt} onChange={change} />
+            <small className="muted">{t('news.publishedAtHint')}</small>
+          </label>
+        )}
         {writers.data?.length > 0 && (
           <label>
             {t('writers.label')}

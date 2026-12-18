@@ -204,7 +204,9 @@
     "moveUp": "Yukarı taşı",
     "moveDown": "Aşağı taşı",
     "confirmDelete": "\"{title}\" haberi silinecek.",
-    "imageUpload": "Fotoğraf yükle"
+    "imageUpload": "Fotoğraf yükle",
+    "publishedAt": "Yayın tarihi",
+    "publishedAtHint": "İsteğe bağlı. Boş bırakılırsa haber ilk yayınlandığı an yayımlanmış sayılır."
   },
   "teams": {
     "add": "Yeni takım",

@@ -1,3 +1,5 @@
+name: siyahbeyaz
+
 # Runs the whole site with the production profile: Oracle, Redis, Elasticsearch, the API and both web apps.
 # Values below are fine for trying it out on one machine; change the secrets before putting it anywhere else.
 

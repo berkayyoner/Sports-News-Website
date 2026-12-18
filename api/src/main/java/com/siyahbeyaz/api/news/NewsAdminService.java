@@ -114,6 +114,9 @@ public class NewsAdminService {
         if (item.isPublished() && item.getPublishedAt() == null) {
             item.setPublishedAt(Instant.now());
         }
+        if (item.isPublished() && request.publishedAt() != null) {
+            item.setPublishedAt(request.publishedAt());
+        }
         if (!item.isPublished()) {
             item.setPinOrder(null);
         }

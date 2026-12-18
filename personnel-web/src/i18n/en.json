@@ -204,7 +204,9 @@
     "moveUp": "Move up",
     "moveDown": "Move down",
     "confirmDelete": "The article \"{title}\" will be deleted.",
-    "imageUpload": "Upload picture"
+    "imageUpload": "Upload picture",
+    "publishedAt": "Publish date",
+    "publishedAtHint": "Optional. Left empty, the news counts as published the first time it goes live."
   },
   "teams": {
     "add": "New team",
